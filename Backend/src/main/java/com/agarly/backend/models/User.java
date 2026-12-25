@@ -1,6 +1,7 @@
 package com.agarly.backend.models;
 
 import com.agarly.backend.models.Enums.AuthProvider;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -20,6 +21,7 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String username;
+    @JsonIgnore
     @Column(nullable = true)
     private String password;
     private String email;
@@ -32,6 +34,7 @@ public class User {
     private double rating;
     @Column(columnDefinition = "TEXT")
     private String profileImageUrl;
+    @JsonIgnore
     private String otp;
     private Boolean verified;
     @Enumerated(EnumType.STRING)

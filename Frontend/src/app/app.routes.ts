@@ -3,7 +3,6 @@ import { HomeComponent } from './pages/home/home.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { ItemDetailsComponent } from './pages/item-details/item-details.component';
-import { PlaceholderComponent } from './pages/placeholder/placeholder.component';
 import { LoginComponent } from './pages/login/login.component';
 import { RegisterComponent } from './pages/register/register.component';
 import { AdminLoginComponent } from './pages/admin-login/admin-login.component';
@@ -20,7 +19,7 @@ import { EditProfileComponent } from './pages/edit-profile/edit-profile.componen
 import { SearchResultsComponent } from './pages/search-results/search-results.component';
 import { RequestItemComponent } from './pages/request-item/request-item.component';
 import { VerifyEmailComponent } from './pages/verify-email/verify-email.component';
-import { AuthGuard } from './services/auth-gaurd';
+import { AuthGuard } from './services/auth.guard';
 import { AdminAuthGuard } from './services/admin-auth.guard';
 import { GuestGuard } from './services/guest.guard';
 import { PasswordChange } from './pages/password-change/password-change';
