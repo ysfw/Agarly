@@ -1,4 +1,4 @@
-<div class="min-h-screen w-full bg-gradient-to-br from-slate-50 via-blue-50 to-[#E8EAF6]">
+<div class="min-h-screen w-full bg-gradient-to-br from-slate-50 via-blue-50 to-brand-50">
   @if (auth()) {
   <app-navbar-logged-in></app-navbar-logged-in>
   } @else {
@@ -7,10 +7,10 @@
   <div class="max-w-6xl mx-auto px-6 py-8">
     <!-- Header -->
     <div class="flex items-center justify-between mb-8">
-      <h1 class="text-3xl font-bold bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] bg-clip-text text-transparent">My
+      <h1 class="text-3xl font-bold bg-gradient-to-r from-brand-600 to-brand-400 bg-clip-text text-transparent">My
         Dashboard</h1>
       <button (click)="navigateToAddItem()"
-        class="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white rounded-xl font-semibold shadow-lg shadow-[#C5CAE9] hover:shadow-xl hover:-translate-y-0.5 transition-all">
+        class="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-brand-600 to-brand-400 text-white rounded-xl font-semibold shadow-lg shadow-brand-100 hover:shadow-xl hover:-translate-y-0.5 transition-all">
         <lucide-icon [img]="PlusIcon" class="w-5 h-5"></lucide-icon>
         Add Item
       </button>
@@ -20,12 +20,12 @@
     <div class="flex gap-2 mb-8 overflow-x-auto pb-2 scrollbar-hide">
       <button (click)="activeTab = 'myitems'"
         class="flex-none px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300"
-        [ngClass]="activeTab === 'myitems' ? 'bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white shadow-lg shadow-[#C5CAE9]' : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
+        [ngClass]="activeTab === 'myitems' ? 'bg-gradient-to-r from-brand-600 to-brand-400 text-white shadow-lg shadow-brand-100' : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
         📦 My Items
       </button>
       <button (click)="activeTab = 'pending'"
         class="flex-none px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 relative"
-        [ngClass]="activeTab === 'pending' ? 'bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white shadow-lg shadow-[#C5CAE9]' : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
+        [ngClass]="activeTab === 'pending' ? 'bg-gradient-to-r from-brand-600 to-brand-400 text-white shadow-lg shadow-brand-100' : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
         ⏳ Pending
         @if (pendingItems().length > 0) {
         <span
@@ -35,17 +35,17 @@
       </button>
       <button (click)="activeTab = 'borrowed'"
         class="flex-none px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300"
-        [ngClass]="activeTab === 'borrowed' ? 'bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white shadow-lg shadow-[#C5CAE9]' : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
+        [ngClass]="activeTab === 'borrowed' ? 'bg-gradient-to-r from-brand-600 to-brand-400 text-white shadow-lg shadow-brand-100' : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
         🛒 Borrowed
       </button>
       <button (click)="activeTab = 'lent'"
         class="flex-none px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300"
-        [ngClass]="activeTab === 'lent' ? 'bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white shadow-lg shadow-[#C5CAE9]' : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
+        [ngClass]="activeTab === 'lent' ? 'bg-gradient-to-r from-brand-600 to-brand-400 text-white shadow-lg shadow-brand-100' : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
         📤 Lent Out
       </button>
       <button (click)="activeTab = 'requestsReceived'"
         class="relative flex-none px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300"
-        [ngClass]="activeTab === 'requestsReceived' ? 'bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white shadow-lg shadow-[#C5CAE9]' : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
+        [ngClass]="activeTab === 'requestsReceived' ? 'bg-gradient-to-r from-brand-600 to-brand-400 text-white shadow-lg shadow-brand-100' : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
         📥 Requests Received
         @if (getPendingReceivedCount() > 0) {
         <span
@@ -56,12 +56,12 @@
       </button>
       <button (click)="activeTab = 'requestsSent'"
         class="flex-none px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300"
-        [ngClass]="activeTab === 'requestsSent' ? 'bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white shadow-lg shadow-[#C5CAE9]' : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
+        [ngClass]="activeTab === 'requestsSent' ? 'bg-gradient-to-r from-brand-600 to-brand-400 text-white shadow-lg shadow-brand-100' : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
         🚀 Requests Sent
       </button>
       <button (click)="activeTab = 'wallet'"
         class="flex-none px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300"
-        [ngClass]="activeTab === 'wallet' ? 'bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white shadow-lg shadow-[#C5CAE9]' : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
+        [ngClass]="activeTab === 'wallet' ? 'bg-gradient-to-r from-brand-600 to-brand-400 text-white shadow-lg shadow-brand-100' : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
         💰 Wallet
       </button>
     </div>
@@ -69,7 +69,7 @@
     <!-- Loading State -->
     @if (loading()) {
     <div class="flex items-center justify-center py-12">
-      <div class="w-8 h-8 border-4 border-[#3949AB] border-t-transparent rounded-full animate-spin"></div>
+      <div class="w-8 h-8 border-4 border-brand-600 border-t-transparent rounded-full animate-spin"></div>
     </div>
     }
 
@@ -83,7 +83,7 @@
         <h3 class="text-xl font-bold text-gray-800 mb-2">No items listed yet</h3>
         <p class="text-gray-500 mb-6">Start sharing items with your neighbors!</p>
         <button (click)="navigateToAddItem()"
-          class="px-6 py-3 bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white rounded-xl font-semibold hover:shadow-lg transition-all">
+          class="px-6 py-3 bg-gradient-to-r from-brand-600 to-brand-400 text-white rounded-xl font-semibold hover:shadow-lg transition-all">
           Add Your First Item
         </button>
       </div>
@@ -105,7 +105,7 @@
             </div>
             <p class="text-gray-500 text-sm mb-2 line-clamp-1">{{ item.description }}</p>
             <div class="flex items-center gap-4 text-sm text-gray-500">
-              <span class="font-semibold text-[#3949AB]">{{ item.pricePerDay | currency:'EGP':'symbol-narrow' }}/{{
+              <span class="font-semibold text-brand-600">{{ item.pricePerDay | currency:'EGP':'symbol-narrow' }}/{{
                 item.priceUnit.toLowerCase()
                 }}</span>
               <span>{{ item.location }}</span>
@@ -115,7 +115,7 @@
           <!-- Actions -->
           <div class="flex items-center gap-2">
             <button (click)="viewItem(item)"
-              class="p-3 text-gray-400 hover:text-[#3949AB] hover:bg-[#E8EAF6] rounded-xl transition-all" title="View">
+              class="p-3 text-gray-400 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all" title="View">
               <lucide-icon [img]="EyeIcon" class="w-5 h-5"></lucide-icon>
             </button>
             <button (click)="editItem(item)"
@@ -172,7 +172,7 @@
 
             @if (item.status === 'REJECTED') {
             <button (click)="editItem(item)"
-              class="px-4 py-2 bg-[#E8EAF6] text-indigo-700 rounded-xl font-semibold text-sm hover:bg-[#C5CAE9] transition-colors">
+              class="px-4 py-2 bg-brand-50 text-indigo-700 rounded-xl font-semibold text-sm hover:bg-brand-100 transition-colors">
               Edit & Resubmit
             </button>
             }
@@ -213,7 +213,7 @@
           </div>
         </div>
         <button
-          class="px-5 py-2.5 bg-[#E8EAF6] text-indigo-700 rounded-xl font-semibold hover:bg-[#3949AB] hover:text-white transition-all duration-300">
+          class="px-5 py-2.5 bg-brand-50 text-indigo-700 rounded-xl font-semibold hover:bg-brand-600 hover:text-white transition-all duration-300">
           Contact Owner
         </button>
       </div>
@@ -251,7 +251,7 @@
           </div>
         </div>
         <button
-          class="px-5 py-2.5 bg-[#E8EAF6] text-indigo-700 rounded-xl font-semibold hover:bg-[#3949AB] hover:text-white transition-all duration-300">
+          class="px-5 py-2.5 bg-brand-50 text-indigo-700 rounded-xl font-semibold hover:bg-brand-600 hover:text-white transition-all duration-300">
           Contact
         </button>
         @if (isItemMarkedReturned(item) || returningItemId() === item.id) {
@@ -317,12 +317,12 @@
             }
           </div>
           @if (request.notes) {
-          <p class="text-sm text-gray-600 bg-[#F5F7FA] rounded-xl px-4 py-3">{{ request.notes }}</p>
+          <p class="text-sm text-gray-600 bg-surface rounded-xl px-4 py-3">{{ request.notes }}</p>
           }
         </div>
         <div class="flex flex-col gap-2 ml-2">
           <button (click)="openRequestModal(request)"
-            class="px-4 py-2 bg-[#E8EAF6] text-indigo-700 rounded-xl text-sm font-semibold hover:bg-[#3949AB] hover:text-white transition-all"
+            class="px-4 py-2 bg-brand-50 text-indigo-700 rounded-xl text-sm font-semibold hover:bg-brand-600 hover:text-white transition-all"
             title="View request details">
             View
           </button>
@@ -389,7 +389,7 @@
             }
           </div>
           @if (request.notes) {
-          <p class="text-sm text-gray-600 bg-[#F5F7FA] rounded-xl px-4 py-3">{{ request.notes }}</p>
+          <p class="text-sm text-gray-600 bg-surface rounded-xl px-4 py-3">{{ request.notes }}</p>
           }
         </div>
       </div>
@@ -401,7 +401,7 @@
       @if (activeTab === 'wallet' && !loading()) {
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
         <div
-          class="bg-gradient-to-br from-[#3949AB] to-[#5C6BC0] rounded-2xl p-6 text-white shadow-lg shadow-[#C5CAE9]">
+          class="bg-gradient-to-br from-brand-600 to-brand-400 rounded-2xl p-6 text-white shadow-lg shadow-brand-100">
           <div class="flex items-center gap-3 mb-3">
             <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
               <lucide-icon [img]="WalletIcon" class="w-5 h-5"></lucide-icon>
@@ -470,7 +470,8 @@
 
 <!-- Delete Confirmation Modal -->
 @if (showDeleteModal) {
-<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+<div role="dialog" aria-modal="true" aria-label="Delete item confirmation"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
   <div class="bg-white rounded-3xl p-8 shadow-2xl w-full max-w-md animate-fadeIn">
     <div class="text-center">
       <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -492,12 +493,13 @@
 
 <!-- Review Modal -->
 @if (showReturnConfirmModal()) {
-<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+<div role="dialog" aria-modal="true" aria-label="Confirm item return"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
   <div class="bg-white rounded-3xl p-8 shadow-2xl w-full max-w-md animate-fadeIn">
     <h2 class="text-2xl font-bold text-gray-800 mb-3 text-center">Confirm Item Return</h2>
     <p class="text-gray-600 text-center mb-8">
       Are you sure you received
-      <span class="font-semibold text-[#3949AB]">{{ returnConfirmationItem()?.title }}</span>
+      <span class="font-semibold text-brand-600">{{ returnConfirmationItem()?.title }}</span>
       back?
     </p>
     <div class="flex gap-4">
@@ -506,7 +508,7 @@
         Cancel
       </button>
       <button (click)="confirmReturn()"
-        class="flex-1 px-6 py-3 bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white rounded-xl font-semibold hover:shadow-lg transition-all">
+        class="flex-1 px-6 py-3 bg-gradient-to-r from-brand-600 to-brand-400 text-white rounded-xl font-semibold hover:shadow-lg transition-all">
         Yes, Continue
       </button>
     </div>
@@ -515,9 +517,10 @@
 }
 
 @if (showReviewModal) {
-<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+<div role="dialog" aria-modal="true" aria-label="Submit review"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
   <div class="bg-white rounded-3xl p-8 shadow-2xl w-full max-w-md relative animate-fadeIn">
-    <button
+    <button aria-label="Close review modal"
       class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
       (click)="closeReviewModal()">✕</button>
     <h2 class="text-2xl font-bold text-gray-800 mb-2">Rate {{ reviewBorrowerName }}</h2>
@@ -539,7 +542,7 @@
       }
     </div>
     <button
-      class="w-full px-6 py-4 bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white rounded-xl font-bold text-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+      class="w-full px-6 py-4 bg-gradient-to-r from-brand-600 to-brand-400 text-white rounded-xl font-bold text-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0"
       (click)="submitReview()" [disabled]="reviewStars === 0">
       Submit Review
     </button>
@@ -549,9 +552,10 @@
 
 <!-- Booking Request Detail Modal -->
 @if (showRequestModal()) {
-<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+<div role="dialog" aria-modal="true" aria-label="Booking request details"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
   <div class="bg-white rounded-3xl p-8 shadow-2xl w-full max-w-2xl relative animate-fadeIn">
-    <button
+    <button aria-label="Close request details modal"
       class="absolute top-4 right-4 w-9 h-9 flex items-center justify-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
       (click)="closeRequestModal()">✕</button>
     <div class="flex flex-col md:flex-row gap-6">
@@ -571,32 +575,32 @@
         </div>
         <div class="grid gap-3 text-sm text-gray-600">
           <div class="flex items-center gap-2">
-            <lucide-icon [img]="UserIcon" class="w-4 h-4 text-[#3949AB]"></lucide-icon>
+            <lucide-icon [img]="UserIcon" class="w-4 h-4 text-brand-600"></lucide-icon>
             <span>
               Borrower: {{ selectedRequest() ? getBorrowerName(selectedRequest()!) : '' }}
             </span>
           </div>
           @if (selectedRequest() && getBorrowerEmail(selectedRequest()!)) {
           <div class="flex items-center gap-2">
-            <lucide-icon [img]="MailIcon" class="w-4 h-4 text-[#3949AB]"></lucide-icon>
+            <lucide-icon [img]="MailIcon" class="w-4 h-4 text-brand-600"></lucide-icon>
             <span>{{ getBorrowerEmail(selectedRequest()!) }}</span>
           </div>
           }
           <div class="flex items-center gap-2">
-            <lucide-icon [img]="CalendarIcon" class="w-4 h-4 text-[#3949AB]"></lucide-icon>
+            <lucide-icon [img]="CalendarIcon" class="w-4 h-4 text-brand-600"></lucide-icon>
             <span>{{ selectedRequest() ? formatDateRange(selectedRequest()!.startDate, selectedRequest()!.endDate) : ''
               }}</span>
           </div>
           @if (selectedRequest()?.createdAt) {
           <div class="flex items-center gap-2">
-            <lucide-icon [img]="ClockIcon" class="w-4 h-4 text-[#3949AB]"></lucide-icon>
+            <lucide-icon [img]="ClockIcon" class="w-4 h-4 text-brand-600"></lucide-icon>
             <span>Requested on {{ formatDate(selectedRequest()!.createdAt!) }}</span>
           </div>
           }
         </div>
         @if (selectedRequest()?.notes) {
-        <div class="bg-[#F5F7FA] rounded-2xl p-4 text-sm text-gray-700">
-          <p class="font-semibold text-[#1A237E] mb-2">Borrower Notes</p>
+        <div class="bg-surface rounded-2xl p-4 text-sm text-gray-700">
+          <p class="font-semibold text-brand-900 mb-2">Borrower Notes</p>
           <p>{{ selectedRequest()!.notes }}</p>
         </div>
         }
@@ -605,7 +609,7 @@
     <div class="mt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
       <div class="flex gap-3">
         <button (click)="selectedRequest() ? goToBorrowerProfile(selectedRequest()!) : null"
-          class="px-5 py-3 bg-[#E8EAF6] text-[#3949AB] rounded-xl font-semibold hover:bg-[#3949AB] hover:text-white transition-all">
+          class="px-5 py-3 bg-brand-50 text-brand-600 rounded-xl font-semibold hover:bg-brand-600 hover:text-white transition-all">
           View Profile
         </button>
         <button (click)="closeRequestModal()"

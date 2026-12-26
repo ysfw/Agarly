@@ -1,5 +1,5 @@
 <div
-  class="min-h-screen w-full bg-gradient-to-br from-[#F5F7FA] via-[#E8EAF6] to-[#C5CAE9] flex items-center justify-center p-6">
+  class="min-h-screen w-full bg-gradient-to-br from-surface via-brand-50 to-brand-100 flex items-center justify-center p-6">
   <div class="max-w-lg w-full">
     <!-- Logo Section -->
     <div class="text-center mb-6">
@@ -12,13 +12,13 @@
         <!-- First Name & Last Name -->
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-sm font-semibold text-[#1A237E] mb-2">First Name</label>
+            <label class="block text-sm font-semibold text-brand-900 mb-2">First Name</label>
             <div class="relative">
               <lucide-icon [img]="UserIcon"
                 class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
               <input type="text" [(ngModel)]="formData.firstName" (ngModelChange)="ngOnChange('firstName')"
                 name="firstName" placeholder="John"
-                class="w-full pl-14 pr-4 py-3 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:outline-none focus:ring-2 focus:ring-[#3949AB]/20 text-[#1A237E] transition-all"
+                class="w-full pl-14 pr-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 text-brand-900 transition-all"
                 required />
             </div>
             @if (errors.firstName) {
@@ -26,13 +26,13 @@
             }
           </div>
           <div>
-            <label class="block text-sm font-semibold text-[#1A237E] mb-2">Last Name</label>
+            <label class="block text-sm font-semibold text-brand-900 mb-2">Last Name</label>
             <div class="relative">
               <lucide-icon [img]="UserIcon"
                 class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
               <input type="text" [(ngModel)]="formData.lastName" (ngModelChange)="ngOnChange('lastName')"
                 name="lastName" placeholder="Doe"
-                class="w-full pl-14 pr-4 py-3 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:outline-none focus:ring-2 focus:ring-[#3949AB]/20 text-[#1A237E] transition-all"
+                class="w-full pl-14 pr-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 text-brand-900 transition-all"
                 required />
             </div>
             @if (errors.lastName) {
@@ -43,13 +43,13 @@
 
         <!-- Username -->
         <div>
-          <label class="block text-sm font-semibold text-[#1A237E] mb-2">Username</label>
+          <label class="block text-sm font-semibold text-brand-900 mb-2">Username</label>
           <div class="relative">
             <lucide-icon [img]="AtSignIcon"
               class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
             <input type="text" [(ngModel)]="formData.username" (ngModelChange)="ngOnChange('username')" name="username"
               placeholder="johndoe123"
-              class="w-full pl-14 pr-4 py-3 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:outline-none focus:ring-2 focus:ring-[#3949AB]/20 text-[#1A237E] transition-all"
+              class="w-full pl-14 pr-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 text-brand-900 transition-all"
               required />
           </div>
           @if (errors.username) {
@@ -59,13 +59,13 @@
 
         <!-- Phone Number -->
         <div>
-          <label class="block text-sm font-semibold text-[#1A237E] mb-2">Phone Number</label>
+          <label class="block text-sm font-semibold text-brand-900 mb-2">Phone Number</label>
           <div class="relative">
             <lucide-icon [img]="PhoneIcon"
               class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
             <input type="tel" [(ngModel)]="formData.phoneNumber" (ngModelChange)="ngOnChange('phoneNumber')"
               name="phoneNumber" placeholder="01xxxxxxxxx"
-              class="w-full pl-14 pr-4 py-3 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:outline-none focus:ring-2 focus:ring-[#3949AB]/20 text-[#1A237E] transition-all"
+              class="w-full pl-14 pr-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 text-brand-900 transition-all"
               required />
           </div>
           @if (errors.phoneNumber) {
@@ -75,13 +75,13 @@
 
         <!-- Email -->
         <div>
-          <label class="block text-sm font-semibold text-[#1A237E] mb-2">Email</label>
+          <label class="block text-sm font-semibold text-brand-900 mb-2">Email</label>
           <div class="relative">
             <lucide-icon [img]="MailIcon"
               class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
             <input type="email" [(ngModel)]="formData.email" (ngModelChange)="ngOnChange('email')" name="email"
               placeholder="your@email.com"
-              class="w-full pl-14 pr-4 py-3 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:outline-none focus:ring-2 focus:ring-[#3949AB]/20 text-[#1A237E] transition-all"
+              class="w-full pl-14 pr-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 text-brand-900 transition-all"
               required />
           </div>
           @if (errors.email) {
@@ -91,13 +91,13 @@
 
         <!-- Address -->
         <div>
-          <label class="block text-sm font-semibold text-[#1A237E] mb-2">Address</label>
+          <label class="block text-sm font-semibold text-brand-900 mb-2">Address</label>
           <div class="relative">
             <lucide-icon [img]="MapPinIcon"
               class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
             <input type="text" [(ngModel)]="formData.address" (ngModelChange)="ngOnChange('address')" name="address"
               placeholder="123 Main Street, Downtown"
-              class="w-full pl-14 pr-4 py-3 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:outline-none focus:ring-2 focus:ring-[#3949AB]/20 text-[#1A237E] transition-all"
+              class="w-full pl-14 pr-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 text-brand-900 transition-all"
               required />
           </div>
           @if (errors.address) {
@@ -107,16 +107,16 @@
 
         <!-- Password -->
         <div>
-          <label class="block text-sm font-semibold text-[#1A237E] mb-2">Password</label>
+          <label class="block text-sm font-semibold text-brand-900 mb-2">Password</label>
           <div class="relative">
             <lucide-icon [img]="LockIcon"
               class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
             <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="formData.password"
               (ngModelChange)="ngOnChange('password')" name="password" placeholder="Create a strong password"
-              class="w-full pl-14 pr-12 py-3 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:outline-none focus:ring-2 focus:ring-[#3949AB]/20 text-[#1A237E] transition-all"
+              class="w-full pl-14 pr-12 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 text-brand-900 transition-all"
               required />
             <button type="button" (click)="togglePassword()"
-              class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-[#3949AB] transition-colors">
+              class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-brand-600 transition-colors">
               <lucide-icon [img]="showPassword ? EyeOffIcon : EyeIcon" class="w-5 h-5"></lucide-icon>
             </button>
           </div>
@@ -127,16 +127,16 @@
 
         <!-- Confirm Password -->
         <div>
-          <label class="block text-sm font-semibold text-[#1A237E] mb-2">Confirm Password</label>
+          <label class="block text-sm font-semibold text-brand-900 mb-2">Confirm Password</label>
           <div class="relative">
             <lucide-icon [img]="LockIcon"
               class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
             <input [type]="showConfirmPassword ? 'text' : 'password'" [(ngModel)]="formData.confirmPassword"
               (ngModelChange)="ngOnChange('confirmPassword')" name="confirmPassword" placeholder="Confirm your password"
-              class="w-full pl-14 pr-12 py-3 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:outline-none focus:ring-2 focus:ring-[#3949AB]/20 text-[#1A237E] transition-all"
+              class="w-full pl-14 pr-12 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 text-brand-900 transition-all"
               required />
             <button type="button" (click)="toggleConfirmPassword()"
-              class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-[#3949AB] transition-colors">
+              class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-brand-600 transition-colors">
               <lucide-icon [img]="showConfirmPassword ? EyeOffIcon : EyeIcon" class="w-5 h-5"></lucide-icon>
             </button>
           </div>
@@ -147,7 +147,7 @@
 
         <!-- Submit -->
         <button type="submit" class="w-full py-4 rounded-xl font-bold text-white transition-all shadow-lg flex items-center justify-center gap-3 mt-6
-                 bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] hover:from-[#1A237E] hover:to-[#3949AB] hover:shadow-xl
+                 bg-gradient-to-r from-brand-600 to-brand-400 hover:from-brand-900 hover:to-brand-600 hover:shadow-xl
                  disabled:opacity-50 disabled:cursor-not-allowed" [disabled]="loading">
           @if (!loading) {
           <span>Create Account</span>
@@ -174,7 +174,7 @@
       <div class="mt-6 text-center">
         <p class="text-gray-600">
           Already have an account?
-          <button routerLink="/login" class="text-[#3949AB] font-semibold hover:underline ml-1">Log In</button>
+          <button routerLink="/login" class="text-brand-600 font-semibold hover:underline ml-1">Log In</button>
         </p>
       </div>
     </div>

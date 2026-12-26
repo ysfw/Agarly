@@ -1,13 +1,13 @@
-<div class="min-h-screen w-full bg-gradient-to-br from-slate-50 via-blue-50 to-[#E8EAF6]">
+<div class="min-h-screen w-full bg-gradient-to-br from-slate-50 via-blue-50 to-brand-50">
   <div class="max-w-4xl mx-auto px-6 py-8">
     <!-- Header -->
     <div class="flex items-center gap-4 mb-8">
       <button (click)="location.back()"
-        class="w-12 h-12 flex items-center justify-center bg-white hover:bg-[#E8EAF6] rounded-2xl shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-x-1">
-        <lucide-icon [img]="ArrowLeftIcon" class="w-5 h-5 text-[#3949AB]"></lucide-icon>
+        class="w-12 h-12 flex items-center justify-center bg-white hover:bg-brand-50 rounded-2xl shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-x-1">
+        <lucide-icon [img]="ArrowLeftIcon" class="w-5 h-5 text-brand-600"></lucide-icon>
       </button>
       <div>
-        <h1 class="text-3xl font-bold bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] bg-clip-text text-transparent">
+        <h1 class="text-3xl font-bold bg-gradient-to-r from-brand-600 to-brand-400 bg-clip-text text-transparent">
           Checkout</h1>
         <p class="text-gray-500 text-sm">Secure payment processing</p>
       </div>
@@ -18,10 +18,10 @@
       <div class="lg:col-span-3 space-y-6">
 
         <!-- Payment Method Selection -->
-        <div class="bg-white rounded-3xl p-6 shadow-lg shadow-[#E8EAF6]/50">
+        <div class="bg-white rounded-3xl p-6 shadow-lg shadow-brand-50/50">
           <div class="flex items-center gap-3 mb-6">
             <div
-              class="w-10 h-10 bg-gradient-to-br from-[#3949AB] to-[#5C6BC0] rounded-xl flex items-center justify-center">
+              class="w-10 h-10 bg-gradient-to-br from-brand-600 to-brand-400 rounded-xl flex items-center justify-center">
               <lucide-icon [img]="WalletIcon" class="w-5 h-5 text-white"></lucide-icon>
             </div>
             <h2 class="text-xl font-bold text-gray-800">Choose Payment Method</h2>
@@ -33,13 +33,13 @@
             <button (click)="selectPaymentMethod('INTERNAL_WALLET')"
               class="flex flex-col items-center gap-2 p-4 rounded-2xl border-2 transition-all duration-300 col-span-2"
               [ngClass]="selectedPaymentMethod() === 'INTERNAL_WALLET' 
-                ? 'border-[#3949AB] bg-[#E8EAF6] shadow-lg shadow-[#E8EAF6]' 
-                : 'border-gray-100 hover:border-[#C5CAE9] hover:bg-gray-50'">
+                ? 'border-brand-600 bg-brand-50 shadow-lg shadow-brand-50' 
+                : 'border-gray-100 hover:border-brand-100 hover:bg-gray-50'">
               <lucide-icon [img]="WalletIcon" class="w-8 h-8"
-                [ngClass]="selectedPaymentMethod() === 'INTERNAL_WALLET' ? 'text-[#3949AB]' : 'text-gray-400'"></lucide-icon>
+                [ngClass]="selectedPaymentMethod() === 'INTERNAL_WALLET' ? 'text-brand-600' : 'text-gray-400'"></lucide-icon>
               <div class="text-center">
                 <span class="block text-sm font-semibold"
-                  [ngClass]="selectedPaymentMethod() === 'INTERNAL_WALLET' ? 'text-[#3949AB]' : 'text-gray-600'">Agarly
+                  [ngClass]="selectedPaymentMethod() === 'INTERNAL_WALLET' ? 'text-brand-600' : 'text-gray-600'">Agarly
                   Wallet</span>
                 <span class="text-xs text-gray-500">Balance: {{ walletBalance() | currency:'EGP':'symbol-narrow'
                   }}</span>
@@ -48,12 +48,12 @@
             <!-- Card Option -->
             <button (click)="selectPaymentMethod('CARD')"
               class="flex flex-col items-center gap-2 p-4 rounded-2xl border-2 transition-all duration-300" [ngClass]="selectedPaymentMethod() === 'CARD' 
-                ? 'border-[#3949AB] bg-[#E8EAF6] shadow-lg shadow-[#E8EAF6]' 
-                : 'border-gray-100 hover:border-[#C5CAE9] hover:bg-gray-50'">
+                ? 'border-brand-600 bg-brand-50 shadow-lg shadow-brand-50' 
+                : 'border-gray-100 hover:border-brand-100 hover:bg-gray-50'">
               <lucide-icon [img]="CreditCardIcon" class="w-8 h-8"
-                [ngClass]="selectedPaymentMethod() === 'CARD' ? 'text-[#3949AB]' : 'text-gray-400'"></lucide-icon>
+                [ngClass]="selectedPaymentMethod() === 'CARD' ? 'text-brand-600' : 'text-gray-400'"></lucide-icon>
               <span class="text-sm font-semibold"
-                [ngClass]="selectedPaymentMethod() === 'CARD' ? 'text-[#3949AB]' : 'text-gray-600'">Card</span>
+                [ngClass]="selectedPaymentMethod() === 'CARD' ? 'text-brand-600' : 'text-gray-600'">Card</span>
             </button>
 
             <!-- Vodafone Cash Option -->
@@ -81,7 +81,7 @@
 
           <!-- Card Payment Section -->
           @if (selectedPaymentMethod() === 'CARD') {
-          <div class="p-4 bg-[#E8EAF6] rounded-2xl border border-[#C5CAE9]">
+          <div class="p-4 bg-brand-50 rounded-2xl border border-brand-100">
             <p class="text-sm text-gray-700">
               Card details are entered securely inside the hosted <strong>Paymob</strong> checkout form after clicking Pay.
             </p>
@@ -144,7 +144,7 @@
 
         <!-- Paymob Iframe -->
         @if (showPaymobIframe() && paymobIframeUrl()) {
-        <div class="bg-white rounded-3xl p-6 shadow-lg shadow-[#E8EAF6]/50">
+        <div class="bg-white rounded-3xl p-6 shadow-lg shadow-brand-50/50">
           <div class="flex items-center justify-between mb-4">
             <h2 class="text-xl font-bold text-gray-800">Complete Payment</h2>
             <button (click)="closeIframe()" class="text-gray-400 hover:text-gray-600">✕</button>
@@ -157,7 +157,7 @@
 
       <!-- Right Column: Summary -->
       <div class="lg:col-span-2 space-y-6">
-        <div class="bg-white rounded-3xl p-6 shadow-lg shadow-[#E8EAF6]/50 sticky top-8">
+        <div class="bg-white rounded-3xl p-6 shadow-lg shadow-brand-50/50 sticky top-8">
           <h2 class="text-lg font-bold text-gray-800 mb-5">Order Summary</h2>
 
           <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-2xl mb-6">
@@ -179,7 +179,7 @@
             <div class="h-px bg-gray-200 my-2"></div>
             <div class="flex justify-between text-xl font-bold text-gray-800">
               <span>Total</span>
-              <span class="bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] bg-clip-text text-transparent">EGP {{
+              <span class="bg-gradient-to-r from-brand-600 to-brand-400 bg-clip-text text-transparent">EGP {{
                 totalAmount().toFixed(2) }}</span>
             </div>
           </div>
@@ -205,7 +205,7 @@
 
           <button (click)="handleSubmit()"
             [disabled]="isProcessing() || (selectedPaymentMethod() === 'WALLET' && !walletPhoneNumber())"
-            class="w-full py-4 bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white rounded-2xl font-bold text-lg shadow-lg shadow-[#9FA8DA]/50 hover:shadow-xl hover:shadow-[#7986CB]/50 hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-lg flex items-center justify-center gap-2">
+            class="w-full py-4 bg-gradient-to-r from-brand-600 to-brand-400 text-white rounded-2xl font-bold text-lg shadow-lg shadow-brand-200/50 hover:shadow-xl hover:shadow-[#7986CB]/50 hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-lg flex items-center justify-center gap-2">
             @if (isProcessing()) {
             <div class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
             <span>Processing...</span>

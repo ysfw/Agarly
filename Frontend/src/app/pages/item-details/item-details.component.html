@@ -1,12 +1,12 @@
 @if (item) {
-<div class="min-h-screen w-full bg-[#F5F7FA]">
+<div class="min-h-screen w-full bg-surface">
   <div class="max-w-4xl mx-auto">
     <!-- Image Gallery -->
     <div class="bg-white relative">
       <button (click)="goBack()"
         class="absolute top-6 left-6 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md hover:bg-gray-50 z-10"
         aria-label="Go back">
-        <lucide-icon [img]="ArrowLeftIcon" class="w-5 h-5 text-[#1A237E]"></lucide-icon>
+        <lucide-icon [img]="ArrowLeftIcon" class="w-5 h-5 text-brand-900"></lucide-icon>
       </button>
 
       <!-- Main Image -->
@@ -17,12 +17,12 @@
       <button (click)="previousImage()"
         class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/80 hover:bg-white rounded-full flex items-center justify-center shadow-md transition-all"
         aria-label="Previous image">
-        <lucide-icon [img]="ChevronLeftIcon" class="w-6 h-6 text-[#1A237E]"></lucide-icon>
+        <lucide-icon [img]="ChevronLeftIcon" class="w-6 h-6 text-brand-900"></lucide-icon>
       </button>
       <button (click)="nextImage()"
         class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/80 hover:bg-white rounded-full flex items-center justify-center shadow-md transition-all"
         aria-label="Next image">
-        <lucide-icon [img]="ChevronRightIcon" class="w-6 h-6 text-[#1A237E]"></lucide-icon>
+        <lucide-icon [img]="ChevronRightIcon" class="w-6 h-6 text-brand-900"></lucide-icon>
       </button>
 
       <!-- Image Counter -->
@@ -49,7 +49,7 @@
       @for (img of item.imageUrls; track img; let i = $index) {
       <button (click)="goToImage(i)" [class]="
             'flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-all ' +
-            (currentImageIndex() === i ? 'border-[#3949AB] shadow-md' : 'border-transparent opacity-70 hover:opacity-100')
+            (currentImageIndex() === i ? 'border-brand-600 shadow-md' : 'border-transparent opacity-70 hover:opacity-100')
           ">
         <img [src]="img" [alt]="'Image ' + (i + 1)" class="w-full h-full object-cover" />
       </button>
@@ -60,23 +60,23 @@
     <div class="p-8">
       <div class="flex items-start justify-between mb-6">
         <div>
-          <h1 class="text-3xl font-bold text-[#1A237E] mb-2">{{ item.title }}</h1>
+          <h1 class="text-3xl font-bold text-brand-900 mb-2">{{ item.title }}</h1>
           <div class="flex items-center gap-2 text-gray-600">
             <lucide-icon [img]="MapPinIcon" class="w-4 h-4"></lucide-icon>
             <span>{{ item.location }}</span>
           </div>
-          <div class="mt-2 text-xl font-bold text-[#3949AB]">
+          <div class="mt-2 text-xl font-bold text-brand-600">
             {{ item.pricePerDay | currency:'EGP':'symbol-narrow' }} / {{ item.priceUnit }}
           </div>
         </div>
-        <span class="px-4 py-2 bg-[#C6FF00] text-[#1A237E] rounded-full font-semibold">
+        <span class="px-4 py-2 bg-[#C6FF00] text-brand-900 rounded-full font-semibold">
           {{ item.condition }}
         </span>
       </div>
 
       @if (item.description) {
       <div class="bg-white rounded-2xl p-6 shadow-sm mb-6">
-        <h2 class="text-xl font-semibold text-[#1A237E] mb-4">Description</h2>
+        <h2 class="text-xl font-semibold text-brand-900 mb-4">Description</h2>
         <p class="text-gray-700 leading-relaxed">
           {{ item.description }}
         </p>
@@ -85,7 +85,7 @@
 
       @if (item.location) {
       <div class="bg-white rounded-2xl p-6 shadow-sm mb-6">
-        <h2 class="text-xl font-semibold text-[#1A237E] mb-4">Location</h2>
+        <h2 class="text-xl font-semibold text-brand-900 mb-4">Location</h2>
 
         @if (item.latitude && item.longitude) {
         <div (click)="openMap()"
@@ -94,18 +94,18 @@
           <app-map-display [lat]="item.latitude" [lng]="item.longitude"></app-map-display>
         </div>
         } @else {
-        <div class="bg-[#F5F7FA] rounded-xl h-64 flex items-center justify-center mb-4">
+        <div class="bg-surface rounded-xl h-64 flex items-center justify-center mb-4">
           <div class="text-center">
-            <lucide-icon [img]="MapPinIcon" class="w-12 h-12 text-[#3949AB] mx-auto mb-3"></lucide-icon>
-            <p class="text-[#1A237E] font-semibold mb-1">{{ item.location }}</p>
+            <lucide-icon [img]="MapPinIcon" class="w-12 h-12 text-brand-600 mx-auto mb-3"></lucide-icon>
+            <p class="text-brand-900 font-semibold mb-1">{{ item.location }}</p>
           </div>
         </div>
         }
 
         <div class="flex items-start gap-3 text-gray-700">
-          <lucide-icon [img]="MapPinIcon" class="w-5 h-5 text-[#3949AB] flex-shrink-0 mt-0.5"></lucide-icon>
+          <lucide-icon [img]="MapPinIcon" class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5"></lucide-icon>
           <div>
-            <p class="font-semibold text-[#1A237E] mb-1">General Area</p>
+            <p class="font-semibold text-brand-900 mb-1">General Area</p>
             <p class="text-sm">Exact address will be shared after request is accepted</p>
           </div>
         </div>
@@ -114,14 +114,14 @@
 
       @if (item.owner) {
       <div class="bg-white rounded-2xl p-6 shadow-sm mb-6">
-        <h2 class="text-xl font-semibold text-[#1A237E] mb-4">Owner</h2>
+        <h2 class="text-xl font-semibold text-brand-900 mb-4">Owner</h2>
         <div (click)="viewOwnerProfile()"
           class="flex items-center gap-4 cursor-pointer hover:bg-gray-50 -m-2 p-2 rounded-xl transition-colors">
           @if (item.owner.profileImageUrl) {
           <img [src]="item.owner.profileImageUrl" alt="Owner" class="w-16 h-16 rounded-full object-cover">
           } @else {
           <div
-            class="w-16 h-16 bg-[#90CAF9] rounded-full flex items-center justify-center text-2xl font-bold text-[#3949AB]">
+            class="w-16 h-16 bg-[#90CAF9] rounded-full flex items-center justify-center text-2xl font-bold text-brand-600">
             @if (item.owner.firstName) {
             {{ item.owner.firstName.charAt(0) }}{{ item.owner.lastName?.charAt(0) || '' }}
             } @else if (item.owner.name) {
@@ -133,7 +133,7 @@
           }
           <div class="flex-1">
             <div class="flex items-center gap-2">
-              <p class="font-semibold text-[#1A237E]">
+              <p class="font-semibold text-brand-900">
                 @if (item.owner.firstName) {
                 {{ item.owner.firstName }} {{ item.owner.lastName }}
                 } @else if (item.owner.name) {
@@ -143,13 +143,13 @@
                 }
               </p>
               @if (item.owner.verified) {
-              <lucide-icon [img]="CheckCircleIcon" class="w-5 h-5 text-[#3949AB]"></lucide-icon>
+              <lucide-icon [img]="CheckCircleIcon" class="w-5 h-5 text-brand-600"></lucide-icon>
               }
             </div>
             @if (item.owner.verified) {
             <p class="text-sm text-gray-600">Address Verified</p>
             }
-            <p class="text-sm text-[#3949AB] mt-1">View Profile →</p>
+            <p class="text-sm text-brand-600 mt-1">View Profile →</p>
           </div>
         </div>
       </div>
@@ -159,11 +159,11 @@
         @if (!isOwner) {
         <!-- Non-owner: Show Book Now and Message buttons -->
         <button (click)="navigateToBook()"
-          class="flex-1 px-6 py-4 bg-[#3949AB] text-white rounded-xl font-semibold text-lg hover:bg-[#1A237E] transition-colors shadow-md">
+          class="flex-1 px-6 py-4 bg-brand-600 text-white rounded-xl font-semibold text-lg hover:bg-brand-900 transition-colors shadow-md">
           Book Now
         </button>
         <button (click)="router.navigate(['/chat/1'])"
-          class="px-6 py-4 bg-gray-200 text-[#1A237E] rounded-xl font-semibold hover:bg-gray-300 transition-colors flex items-center gap-2">
+          class="px-6 py-4 bg-gray-200 text-brand-900 rounded-xl font-semibold hover:bg-gray-300 transition-colors flex items-center gap-2">
           <lucide-icon [img]="MessageCircleIcon" class="w-5 h-5"></lucide-icon>
           Message
         </button>
@@ -171,7 +171,7 @@
         <!-- Owner: Show Edit button (if pending) or message (if approved) -->
         @if (canEdit) {
         <button (click)="editItem()"
-          class="flex-1 px-6 py-4 bg-[#3949AB] text-white rounded-xl font-semibold text-lg hover:bg-[#1A237E] transition-colors shadow-md flex items-center justify-center gap-2">
+          class="flex-1 px-6 py-4 bg-brand-600 text-white rounded-xl font-semibold text-lg hover:bg-brand-900 transition-colors shadow-md flex items-center justify-center gap-2">
           <lucide-icon [img]="EditIcon" class="w-5 h-5"></lucide-icon>
           Edit Item
         </button>
@@ -192,7 +192,7 @@
   </div>
 </div>
 } @else {
-<div class="min-h-screen w-full bg-[#F5F7FA] flex items-center justify-center">
-  <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-[#3949AB]"></div>
+<div class="min-h-screen w-full bg-surface flex items-center justify-center">
+  <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-600"></div>
 </div>
 }

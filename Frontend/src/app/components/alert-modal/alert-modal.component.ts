@@ -30,7 +30,7 @@ import { CommonModule } from '@angular/common';
               </button>
             }
             <button (click)="onConfirm()"
-                    class="px-4 py-2 text-white bg-[#3949AB] rounded-lg hover:bg-[#1A237E] transition-colors font-medium">
+                    class="px-4 py-2 text-white bg-brand-600 rounded-lg hover:bg-brand-900 transition-colors font-medium">
               {{ confirmText }}
             </button>
           </div>

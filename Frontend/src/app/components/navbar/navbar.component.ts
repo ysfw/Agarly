@@ -14,25 +14,25 @@ import { AuthService } from '../../services/auth.service';
           <img src="assets/agarlyblu.png" alt="Agarly" class="h-10 cursor-pointer" (click)="navigate('/home')">
 
           <div class="flex gap-2">
-            <button (click)="navigate('/home')" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors text-[#1A237E] hover:bg-gray-100">
+            <button (click)="navigate('/home')" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors text-brand-900 hover:bg-gray-100">
               <lucide-icon [img]="HomeIcon" class="w-5 h-5"></lucide-icon>
               <span class="hidden sm:inline">Home</span>
             </button>
-            <button (click)="navigate('/requests')" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors text-[#1A237E] hover:bg-gray-100">
+            <button (click)="navigate('/requests')" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors text-brand-900 hover:bg-gray-100">
               <lucide-icon [img]="ClipboardListIcon" class="w-5 h-5"></lucide-icon>
               <span class="hidden sm:inline">Requests</span>
             </button>
-            <button (click)="navigate('/dashboard')" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors text-[#1A237E] hover:bg-gray-100">
+            <button (click)="navigate('/dashboard')" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors text-brand-900 hover:bg-gray-100">
               <lucide-icon [img]="LayoutDashboardIcon" class="w-5 h-5"></lucide-icon>
               <span class="hidden sm:inline">My Items</span>
             </button>
             @if (authService.isLoggedIn()) {
-              <button (click)="navigate('/profile')" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors text-[#1A237E] hover:bg-gray-100">
+              <button (click)="navigate('/profile')" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors text-brand-900 hover:bg-gray-100">
                 <lucide-icon [img]="UserIcon" class="w-5 h-5"></lucide-icon>
                 <span class="hidden sm:inline">Profile</span>
               </button>
             } @else {
-              <button (click)="navigate('/login')" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors text-[#1A237E] hover:bg-gray-100">
+              <button (click)="navigate('/login')" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors text-brand-900 hover:bg-gray-100">
                 <lucide-icon [img]="LogInIcon" class="w-5 h-5"></lucide-icon>
                 <span class="hidden sm:inline">Login</span>
               </button>

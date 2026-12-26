@@ -152,7 +152,7 @@ export class LocationPickerComponent implements OnInit, OnDestroy {
     this.map = L.map('map').setView([this.selectedLat, this.selectedLng], 13);
 
     // Use Google Maps Standard Road Map tiles
-    L.tileLayer('http://mt0.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+    L.tileLayer('https://mt0.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
       attribution: '&copy; <a href="https://www.google.com/maps">Google Maps</a>',
       maxZoom: 20
     }).addTo(this.map);

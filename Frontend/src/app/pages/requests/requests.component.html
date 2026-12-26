@@ -1,4 +1,4 @@
-<div class="min-h-screen w-full bg-[#F5F7FA]">
+<div class="min-h-screen w-full bg-surface">
   @if (auth()) {
   <app-navbar-logged-in></app-navbar-logged-in>
   } @else {
@@ -7,11 +7,11 @@
   <div class="max-w-5xl mx-auto px-6 py-8">
     <div class="flex items-center justify-between mb-8">
       <div>
-        <h1 class="text-3xl font-bold text-[#1A237E] mb-2">Item Requests</h1>
+        <h1 class="text-3xl font-bold text-brand-900 mb-2">Item Requests</h1>
         <p class="text-gray-600">Help your neighbors by offering items they need</p>
       </div>
       <button (click)="router.navigate(['/request-item'])"
-        class="flex items-center gap-2 px-6 py-3 bg-[#3949AB] text-white rounded-xl font-semibold hover:bg-[#1A237E] transition-colors shadow-md">
+        class="flex items-center gap-2 px-6 py-3 bg-brand-600 text-white rounded-xl font-semibold hover:bg-brand-900 transition-colors shadow-md">
         <lucide-icon [img]="PlusIcon" class="w-5 h-5"></lucide-icon>
         Post Request
       </button>
@@ -21,21 +21,21 @@
       <button (click)="selectTab('all')"
         class="px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300"
         [ngClass]="activeTab() === 'all'
-          ? 'bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white shadow-md'
+          ? 'bg-gradient-to-r from-brand-600 to-brand-400 text-white shadow-md'
           : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
         All Requests
       </button>
       <button (click)="selectTab('mine')"
         class="px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300"
         [ngClass]="activeTab() === 'mine'
-          ? 'bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white shadow-md'
+          ? 'bg-gradient-to-r from-brand-600 to-brand-400 text-white shadow-md'
           : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
         My Requests
       </button>
       <button (click)="selectTab('offers')"
         class="px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300"
         [ngClass]="activeTab() === 'offers'
-          ? 'bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white shadow-md'
+          ? 'bg-gradient-to-r from-brand-600 to-brand-400 text-white shadow-md'
           : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
         My Offers
       </button>
@@ -44,7 +44,7 @@
     <!-- Loading State -->
     @if (loading()) {
     <div class="flex flex-col items-center justify-center py-16">
-      <lucide-icon [img]="LoaderIcon" class="w-12 h-12 text-[#3949AB] animate-spin mb-4"></lucide-icon>
+      <lucide-icon [img]="LoaderIcon" class="w-12 h-12 text-brand-600 animate-spin mb-4"></lucide-icon>
       <p class="text-gray-600">Loading requests...</p>
     </div>
     }
@@ -75,7 +75,7 @@
           <div class="flex items-start justify-between mb-4">
             <div class="flex-1">
               <div class="flex items-center gap-3 mb-2">
-                <h3 class="text-xl font-semibold text-[#1A237E]">{{ getOfferRequestTitle(offer) }}</h3>
+                <h3 class="text-xl font-semibold text-brand-900">{{ getOfferRequestTitle(offer) }}</h3>
                 @if (offer.request?.category) {
                 <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs font-semibold">
                   {{ offer.request?.category }}
@@ -110,7 +110,7 @@
             </span>
             <button
               type="button"
-              class="px-4 py-2 bg-[#3949AB] text-white rounded-lg font-semibold hover:bg-[#1A237E] transition-colors"
+              class="px-4 py-2 bg-brand-600 text-white rounded-lg font-semibold hover:bg-brand-900 transition-colors"
               (click)="openOfferRequest(offer, $event)">
               View Request
             </button>
@@ -133,7 +133,7 @@
           <div class="flex items-start justify-between mb-4">
             <div class="flex-1">
               <div class="flex items-center gap-3 mb-2">
-                <h3 class="text-xl font-semibold text-[#1A237E]">{{request.title}}</h3>
+                <h3 class="text-xl font-semibold text-brand-900">{{request.title}}</h3>
                 <span class="px-3 py-1 rounded-full text-xs font-semibold" [class]="getUrgencyColor(request.urgency)">
                   {{getUrgencyText(request.urgency)}}
                 </span>
@@ -160,7 +160,7 @@
             <div class="flex items-center gap-3 text-sm text-gray-600">
               <span>{{request.status || 'PENDING'}}</span>
               @if (activeTab() === 'mine') {
-              <span class="px-3 py-1 bg-[#E8EAF6] text-[#3949AB] rounded-full text-xs font-semibold">
+              <span class="px-3 py-1 bg-brand-50 text-brand-600 rounded-full text-xs font-semibold">
                 {{ getOfferCount(request) }} {{ getOfferCount(request) === 1 ? 'Offer' : 'Offers' }}
               </span>
               }
@@ -168,14 +168,14 @@
             @if (activeTab() === 'mine') {
             <button
               type="button"
-              class="px-4 py-2 bg-[#3949AB] text-white rounded-lg font-semibold hover:bg-[#1A237E] transition-colors"
+              class="px-4 py-2 bg-brand-600 text-white rounded-lg font-semibold hover:bg-brand-900 transition-colors"
               (click)="openRequestDetails(request, $event)">
               View
             </button>
             } @else {
             <button
               type="button"
-              class="px-4 py-2 bg-[#C6FF00] text-[#1A237E] rounded-lg font-semibold hover:bg-[#B0E600] transition-colors"
+              class="px-4 py-2 bg-[#C6FF00] text-brand-900 rounded-lg font-semibold hover:bg-[#B0E600] transition-colors"
               (click)="openRequestDetails(request, $event)">
               Offer Item
             </button>

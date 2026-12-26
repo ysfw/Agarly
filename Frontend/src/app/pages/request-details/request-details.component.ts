@@ -150,7 +150,7 @@ export class RequestDetailsComponent implements OnInit {
       case 'soon':
         return 'bg-orange-100 text-orange-700';
       default:
-        return 'bg-[#E8EAF6] text-[#3949AB]';
+        return 'bg-brand-50 text-brand-600';
     }
   }
 

@@ -2,7 +2,7 @@
   <div class="bg-white rounded-2xl w-full max-w-4xl h-[80vh] flex flex-col shadow-2xl overflow-hidden">
     <!-- Header -->
     <div class="p-4 border-b flex items-center justify-between bg-white z-10">
-      <h3 class="text-xl font-bold text-[#1A237E]">Pick Location</h3>
+      <h3 class="text-xl font-bold text-brand-900">Pick Location</h3>
       <button (click)="close()" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
         <lucide-icon [img]="XIcon" class="w-6 h-6 text-gray-500"></lucide-icon>
       </button>
@@ -33,7 +33,7 @@
               class="w-full text-left px-4 py-3 hover:bg-gray-50 flex items-start gap-3 transition-colors border-b border-gray-50 last:border-0">
               <lucide-icon [img]="MapPinIcon" class="w-4 h-4 text-gray-400 mt-0.5 shrink-0"></lucide-icon>
               <div class="flex-1 min-w-0">
-                <div class="text-sm font-medium text-[#1A237E] truncate">{{ suggestion.display_name.split(',')[0] }}
+                <div class="text-sm font-medium text-brand-900 truncate">{{ suggestion.display_name.split(',')[0] }}
                 </div>
                 <div class="text-xs text-gray-500 truncate">{{ suggestion.display_name }}</div>
               </div>
@@ -47,7 +47,7 @@
     <!-- Footer -->
     <div class="p-4 border-t bg-white flex justify-between items-center">
       <div class="text-sm text-gray-600">
-        <span *ngIf="selectedAddress" class="font-medium text-[#1A237E]">
+        <span *ngIf="selectedAddress" class="font-medium text-brand-900">
           Selected: {{ selectedAddress }}
         </span>
         <span *ngIf="!selectedAddress && selectedLat">
@@ -61,7 +61,7 @@
           Cancel
         </button>
         <button (click)="confirm()" [disabled]="!selectedLat"
-          class="px-6 py-2.5 rounded-xl bg-[#3949AB] text-white font-semibold hover:bg-[#1A237E] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+          class="px-6 py-2.5 rounded-xl bg-brand-600 text-white font-semibold hover:bg-brand-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
           Confirm Location
         </button>
       </div>

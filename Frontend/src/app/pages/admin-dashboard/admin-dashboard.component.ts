@@ -262,7 +262,7 @@ export class AdminDashboardComponent implements OnInit {
             case 'PENDING':
                 return 'bg-amber-100 text-amber-700';
             case 'OPEN':
-                return 'bg-[#E8EAF6] text-[#3949AB]';
+                return 'bg-brand-50 text-brand-600';
             case 'CLOSED':
                 return 'bg-emerald-100 text-emerald-700';
             default:

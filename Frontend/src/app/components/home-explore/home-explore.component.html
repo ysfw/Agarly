@@ -55,7 +55,7 @@
                         <lucide-icon [img]="MapPinIcon" class="w-4 h-4 mr-1"></lucide-icon>
                         <span>{{ item.location }}</span>
                     </div>
-                    <div class="mt-2 font-bold text-[#3949AB]">
+                    <div class="mt-2 font-bold text-brand-600">
                         {{ item.pricePerDay | currency:'EGP' }} / {{ item.priceUnit }}
                     </div>
                 </div>
@@ -65,7 +65,7 @@
     </div>
 
     <button (click)="handleAddItem()"
-        class="lg:hidden fixed bottom-6 right-6 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-colors hover:bg-[#303F9F]"
+        class="lg:hidden fixed bottom-6 right-6 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-colors hover:bg-brand-700"
         style="background-color: #3949AB;">
         <lucide-icon [img]="PlusIcon" class="w-6 h-6"></lucide-icon>
     </button>

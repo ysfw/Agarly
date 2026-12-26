@@ -61,7 +61,7 @@ export class MapDisplayComponent implements OnChanges, OnDestroy {
             keyboard: false
         }).setView([this.lat, this.lng], 15);
 
-        L.tileLayer('http://mt0.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        L.tileLayer('https://mt0.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
             attribution: '&copy; <a href="https://www.google.com/maps">Google Maps</a>',
             maxZoom: 20
         }).addTo(this.map);

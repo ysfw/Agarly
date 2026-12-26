@@ -1,5 +1,5 @@
 <div
-  class="min-h-screen w-full bg-gradient-to-br from-[#F5F7FA] via-[#E8EAF6] to-[#C5CAE9]"
+  class="min-h-screen w-full bg-gradient-to-br from-surface via-brand-50 to-brand-100"
 >
   <div class="max-w-4xl mx-auto px-6 py-8">
     <div class="flex items-center gap-4 mb-8">
@@ -9,11 +9,11 @@
       >
         <lucide-icon
           [img]="ArrowLeftIcon"
-          class="w-5 h-5 text-[#1A237E]"
+          class="w-5 h-5 text-brand-900"
         ></lucide-icon>
       </button>
       <div>
-        <h1 class="text-3xl font-bold text-[#1A237E]">My Support Tickets</h1>
+        <h1 class="text-3xl font-bold text-brand-900">My Support Tickets</h1>
         <p class="text-gray-600 text-sm">
           Review your requests and track progress
         </p>
@@ -29,7 +29,7 @@
       </div>
       <div
         *ngIf="isLoading()"
-        class="bg-blue-100/80 border border-blue-200 text-[#1A237E] px-4 py-3 rounded-2xl shadow-md"
+        class="bg-blue-100/80 border border-blue-200 text-brand-900 px-4 py-3 rounded-2xl shadow-md"
       >
         Loading tickets...
       </div>
@@ -46,14 +46,14 @@
         class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg border border-white/60 overflow-hidden"
       >
         <div
-          class="px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-[#3949AB]/5 to-transparent"
+          class="px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-brand-600/5 to-transparent"
         >
-          <h2 class="text-lg font-semibold text-[#1A237E]">Ticket Overview</h2>
+          <h2 class="text-lg font-semibold text-brand-900">Ticket Overview</h2>
         </div>
         <div class="overflow-x-auto">
           <table class="min-w-full divide-y divide-gray-100">
             <thead class="bg-white/70">
-              <tr class="text-left text-sm font-semibold text-[#1A237E]">
+              <tr class="text-left text-sm font-semibold text-brand-900">
                 <th class="px-6 py-3">ID</th>
                 <th class="px-6 py-3">Subject</th>
                 <th class="px-6 py-3">Status</th>
@@ -64,15 +64,15 @@
             <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
               <tr
                 *ngFor="let ticket of tickets(); trackBy: trackTicket"
-                class="hover:bg-[#E8EAF6]/40 transition-colors"
+                class="hover:bg-brand-50/40 transition-colors"
               >
-                <td class="px-6 py-4 font-medium text-[#1A237E]">
+                <td class="px-6 py-4 font-medium text-brand-900">
                   #{{ ticket.id }}
                 </td>
                 <td class="px-6 py-4">{{ ticket.subject }}</td>
                 <td class="px-6 py-4">
                   <span
-                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8EAF6] text-[#3949AB] text-xs font-semibold"
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-600 text-xs font-semibold"
                     [ngClass]="statusClass(ticket.status)"
                   >
                     {{ ticket.status | titlecase }}
@@ -84,7 +84,7 @@
                 <td class="px-6 py-4 text-right">
                   <button
                     type="button"
-                    class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-[#3949AB] text-[#3949AB] font-medium text-xs hover:bg-[#E8EAF6] transition-colors"
+                    class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-brand-600 text-brand-600 font-medium text-xs hover:bg-brand-50 transition-colors"
                     (click)="viewTicket(ticket)"
                   >
                     View
@@ -102,42 +102,42 @@
       >
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h2 class="text-xl font-semibold text-[#1A237E]">Ticket Details</h2>
+            <h2 class="text-xl font-semibold text-brand-900">Ticket Details</h2>
             <p class="text-sm text-gray-500">Information about your request</p>
           </div>
           <button
             type="button"
-            class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#E8EAF6] transition-colors"
+            class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-brand-50 transition-colors"
             (click)="selectedTicket.set(null)"
           >
             <lucide-icon
               [img]="ArrowLeftIcon"
-              class="w-5 h-5 text-[#1A237E]"
+              class="w-5 h-5 text-brand-900"
             ></lucide-icon>
           </button>
         </div>
         <div class="space-y-3 text-sm text-gray-700">
           <p class="flex justify-between">
-            <span class="font-semibold text-[#1A237E]">ID</span>
+            <span class="font-semibold text-brand-900">ID</span>
             <span>#{{ selectedTicket()?.id }}</span>
           </p>
           <p class="flex justify-between">
-            <span class="font-semibold text-[#1A237E]">Subject</span>
+            <span class="font-semibold text-brand-900">Subject</span>
             <span>{{ selectedTicket()?.subject }}</span>
           </p>
           <p class="flex justify-between">
-            <span class="font-semibold text-[#1A237E]">Status</span>
+            <span class="font-semibold text-brand-900">Status</span>
             <span>{{ selectedTicket()?.status | titlecase }}</span>
           </p>
           <p class="flex justify-between">
-            <span class="font-semibold text-[#1A237E]">Created</span>
+            <span class="font-semibold text-brand-900">Created</span>
             <span>{{ selectedTicket()?.createdAt | date: 'long' }}</span>
           </p>
         </div>
         <div class="mt-6 flex justify-end">
           <button
             type="button"
-            class="px-5 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] hover:from-[#303F9F] hover:to-[#3949AB] transition-colors"
+            class="px-5 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-400 hover:from-brand-700 hover:to-brand-600 transition-colors"
             (click)="selectedTicket.set(null)"
           >
             Close

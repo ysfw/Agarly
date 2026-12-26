@@ -1,4 +1,4 @@
-<div class="min-h-screen w-full bg-[#F5F7FA]">
+<div class="min-h-screen w-full bg-surface">
   @if (auth()) {
   <app-navbar-logged-in></app-navbar-logged-in>
   } @else {
@@ -6,7 +6,7 @@
   }
 
   <!-- Hero Section -->
-  <div class="relative bg-[#9FA8DA] overflow-hidden">
+  <div class="relative bg-brand-200 overflow-hidden">
     <div class="max-w-7xl mx-auto px-6 py-24 md:py-32 relative z-10">
       <div class="max-w-2xl text-center mx-auto text-white">
         <h1 class="text-3xl md:text-4xl font-bold mb-4">Share with Your Community</h1>
@@ -22,8 +22,8 @@
       class="absolute top-0 right-0 h-full aspect-square bg-[#C6FF00] rounded-bl-full flex items-center justify-center hover:scale-105 transition-transform cursor-pointer group z-20 shadow-lg border-none outline-none">
       <div class="flex flex-col items-center justify-center ml-10 mb-10">
         <lucide-icon [img]="PlusIcon"
-          class="w-8 h-8 text-[#1A237E] mb-1 group-hover:rotate-90 transition-transform duration-300"></lucide-icon>
-        <span class="text-[#1A237E] font-medium text-lg">Add Item</span>
+          class="w-8 h-8 text-brand-900 mb-1 group-hover:rotate-90 transition-transform duration-300"></lucide-icon>
+        <span class="text-brand-900 font-medium text-lg">Add Item</span>
       </div>
     </button>
   </div>
@@ -36,7 +36,7 @@
           <!-- What Input -->
           <div
             class="flex-1 w-full relative group px-6 py-2 hover:bg-gray-50 rounded-full transition-colors cursor-text">
-            <label class="block text-xs font-bold text-[#1A237E] uppercase tracking-wider mb-0.5 ml-1">What</label>
+            <label class="block text-xs font-bold text-brand-900 uppercase tracking-wider mb-0.5 ml-1">What</label>
             <input type="text" placeholder="Search for items..." [(ngModel)]="searchQuery"
               class="w-full bg-transparent border-none p-0 text-gray-800 placeholder-gray-400 focus:ring-0 focus:outline-none text-lg font-medium"
               (keyup.enter)="handleSearch()">
@@ -48,21 +48,21 @@
           <div
             class="flex-1 w-full relative group px-6 py-2 hover:bg-gray-50 rounded-full transition-colors cursor-pointer"
             (click)="openMap()">
-            <label class="block text-xs font-bold text-[#1A237E] uppercase tracking-wider mb-0.5 ml-1">Where</label>
+            <label class="block text-xs font-bold text-brand-900 uppercase tracking-wider mb-0.5 ml-1">Where</label>
             <input type="text" placeholder="Location" [(ngModel)]="searchLocation" readonly
               class="w-full bg-transparent border-none p-0 text-gray-800 placeholder-gray-400 focus:ring-0 focus:outline-none text-lg font-medium cursor-pointer">
           </div>
 
           <!-- Search Button -->
           <button (click)="handleSearch()"
-            class="bg-[#3949AB] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-[#1A237E] hover:scale-105 transition-all duration-300 shrink-0 md:mr-1">
+            class="bg-brand-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-brand-900 hover:scale-105 transition-all duration-300 shrink-0 md:mr-1">
             <lucide-icon [img]="SearchIcon" class="w-6 h-6"></lucide-icon>
           </button>
         </div>
       </div>
     </div>
 
-    <div class="bg-gradient-to-r from-[#3949AB] to-[#5E35B1] rounded-2xl p-6 mb-8 shadow-md">
+    <div class="bg-gradient-to-r from-brand-600 to-[#5E35B1] rounded-2xl p-6 mb-8 shadow-md">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-4">
           <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
@@ -78,7 +78,7 @@
           </div>
         </div>
         <button (click)="navigateToRequestItem()"
-          class="px-6 py-3 bg-white text-[#3949AB] rounded-xl font-semibold hover:bg-gray-100 transition-colors">
+          class="px-6 py-3 bg-white text-brand-600 rounded-xl font-semibold hover:bg-gray-100 transition-colors">
           Post Request
         </button>
       </div>
@@ -87,7 +87,7 @@
       @for (category of categories; track category.name) {
         <button (click)="toggleCategory(category.value)"
                 class="flex items-center gap-2 px-6 py-3 rounded-full font-semibold whitespace-nowrap transition-colors"
-                [ngClass]="selectedCategory === category.value ? 'bg-[#3949AB] text-white' : 'bg-white text-[#1A237E] hover:bg-gray-50'">
+                [ngClass]="selectedCategory === category.value ? 'bg-brand-600 text-white' : 'bg-white text-brand-900 hover:bg-gray-50'">
           <lucide-icon [img]="category.icon" class="w-5 h-5"></lucide-icon>
           {{ category.name }}
         </button>
@@ -99,7 +99,7 @@
       <app-item-card [item]="item"></app-item-card>
       }
       <button (click)="scrollToTop()"
-        class="fixed bottom-8 right-8 w-14 h-14 bg-[#3949AB] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform z-50 opacity-60 hover:opacity-100">
+        class="fixed bottom-8 right-8 w-14 h-14 bg-brand-600 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform z-50 opacity-60 hover:opacity-100">
         <lucide-icon [img]="ArrowUpIcon" class="w-8 h-8 text-white"></lucide-icon>
       </button>
     </div>

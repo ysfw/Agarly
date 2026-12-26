@@ -1,12 +1,12 @@
-<div class="min-h-screen w-full bg-[#F5F7FA]">
+<div class="min-h-screen w-full bg-surface">
     <app-navbar-logged-in></app-navbar-logged-in>
 
     <!-- Loading State -->
     @if (loading()) {
     <div class="flex items-center justify-center min-h-[60vh]">
         <div class="text-center">
-            <lucide-icon [img]="LoaderIcon" class="w-12 h-12 text-[#3949AB] animate-spin mx-auto mb-4"></lucide-icon>
-            <p class="text-[#1A237E] font-medium">Loading profile...</p>
+            <lucide-icon [img]="LoaderIcon" class="w-12 h-12 text-brand-600 animate-spin mx-auto mb-4"></lucide-icon>
+            <p class="text-brand-900 font-medium">Loading profile...</p>
         </div>
     </div>
     } @else {
@@ -17,22 +17,22 @@
                     <!-- Profile Image -->
                     @if (profile().profileImageUrl) {
                     <img [src]="profile().profileImageUrl" alt="Profile"
-                        class="w-32 h-32 rounded-full object-cover ring-4 ring-[#3949AB]/20">
+                        class="w-32 h-32 rounded-full object-cover ring-4 ring-brand-600/20">
                     } @else {
                     <div
-                        class="w-32 h-32 rounded-full bg-gradient-to-br from-[#3949AB] to-[#5C6BC0] flex items-center justify-center text-white text-4xl font-bold ring-4 ring-[#3949AB]/20">
+                        class="w-32 h-32 rounded-full bg-gradient-to-br from-brand-600 to-brand-400 flex items-center justify-center text-white text-4xl font-bold ring-4 ring-brand-600/20">
                         {{ getInitials() }}
                     </div>
                     }
                     <!-- Verification Badge Icon -->
                     @if (authService.isVerified()) {
                     <div
-                        class="absolute bottom-0 right-0 w-10 h-10 bg-[#4CAF50] rounded-full border-4 border-white flex items-center justify-center">
+                        class="absolute bottom-0 right-0 w-10 h-10 bg-accent-green rounded-full border-4 border-white flex items-center justify-center">
                         <lucide-icon [img]="ShieldCheckIcon" class="w-5 h-5 text-white"></lucide-icon>
                     </div>
                     } @else {
                     <div
-                        class="absolute bottom-0 right-0 w-10 h-10 bg-[#FFB300] rounded-full border-4 border-white flex items-center justify-center">
+                        class="absolute bottom-0 right-0 w-10 h-10 bg-accent-amber rounded-full border-4 border-white flex items-center justify-center">
                         <lucide-icon [img]="AlertIcon" class="w-5 h-5 text-white"></lucide-icon>
                     </div>
                     }
@@ -40,13 +40,13 @@
 
                 <div class="flex-1 text-center md:text-left">
                     <div class="flex items-center justify-center md:justify-start gap-3 mb-2">
-                        <h1 class="text-3xl font-bold text-[#1A237E]">{{ getFullName() }}</h1>
+                        <h1 class="text-3xl font-bold text-brand-900">{{ getFullName() }}</h1>
                         @if (authService.isVerified()) {
-                        <span class="px-3 py-1 bg-[#4CAF50] text-white text-sm rounded-full font-semibold">
+                        <span class="px-3 py-1 bg-accent-green text-white text-sm rounded-full font-semibold">
                             Verified
                         </span>
                         } @else {
-                        <span class="px-3 py-1 bg-[#FFB300] text-white text-sm rounded-full font-semibold">
+                        <span class="px-3 py-1 bg-accent-amber text-white text-sm rounded-full font-semibold">
                             Not Verified
                         </span>
                         }
@@ -60,27 +60,27 @@
                         <div class="flex items-center gap-1">
                             @for (star of [1, 2, 3, 4, 5]; track star) {
                             @if (star <= profile().averageRating) { <lucide-icon [img]="StarIcon"
-                                class="w-5 h-5 fill-[#FFB300] text-[#FFB300]"></lucide-icon>
+                                class="w-5 h-5 fill-accent-amber text-accent-amber"></lucide-icon>
                                 } @else if (star - 0.5 <= profile().averageRating) { <lucide-icon [img]="StarIcon"
-                                    class="w-5 h-5 fill-[#FFB300]/50 text-[#FFB300]"></lucide-icon>
+                                    class="w-5 h-5 fill-accent-amber/50 text-accent-amber"></lucide-icon>
                                     } @else {
                                     <lucide-icon [img]="StarIcon" class="w-5 h-5 text-gray-300"></lucide-icon>
                                     }
                                     }
                         </div>
-                        <span class="text-[#1A237E] font-semibold text-lg">{{ profile().averageRating.toFixed(1)
+                        <span class="text-brand-900 font-semibold text-lg">{{ profile().averageRating.toFixed(1)
                             }}</span>
                         <span class="text-gray-600">({{ profile().reviewCount }} reviews)</span>
                     </div>
 
                     <div class="flex gap-3 justify-center md:justify-start flex-wrap">
                         <button (click)="router.navigate(['/edit-profile'])"
-                            class="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white rounded-xl font-semibold hover:from-[#1A237E] hover:to-[#3949AB] transition-all shadow-md">
+                            class="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-brand-600 to-brand-400 text-white rounded-xl font-semibold hover:from-brand-900 hover:to-brand-600 transition-all shadow-md">
                             <lucide-icon [img]="EditIcon" class="w-4 h-4"></lucide-icon>
                             Edit Profile
                         </button>
                         <button (click)="router.navigate(['/settings'])"
-                            class="flex items-center gap-2 px-6 py-3 bg-gray-200 text-[#1A237E] rounded-xl font-semibold hover:bg-gray-300 transition-colors">
+                            class="flex items-center gap-2 px-6 py-3 bg-gray-200 text-brand-900 rounded-xl font-semibold hover:bg-gray-300 transition-colors">
                             <lucide-icon [img]="SettingsIcon" class="w-4 h-4"></lucide-icon>
                             Settings
                         </button>
@@ -97,15 +97,15 @@
         <div class="grid md:grid-cols-3 gap-6 mb-6">
             <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
                 <div class="flex items-center gap-3 mb-3">
-                    <div class="w-12 h-12 bg-[#E8EAF6] rounded-xl flex items-center justify-center">
-                        <lucide-icon [img]="PackageIcon" class="w-6 h-6 text-[#3949AB]"></lucide-icon>
+                    <div class="w-12 h-12 bg-brand-50 rounded-xl flex items-center justify-center">
+                        <lucide-icon [img]="PackageIcon" class="w-6 h-6 text-brand-600"></lucide-icon>
                     </div>
                     <div>
-                        <p class="text-2xl font-bold text-[#1A237E]">{{ profile().itemsShared }}</p>
+                        <p class="text-2xl font-bold text-brand-900">{{ profile().itemsShared }}</p>
                         <p class="text-gray-600 text-sm">Items Shared</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-1 text-[#4CAF50] text-sm">
+                <div class="flex items-center gap-1 text-accent-green text-sm">
                     <lucide-icon [img]="TrendingUpIcon" class="w-4 h-4"></lucide-icon>
                     <span>Keep sharing!</span>
                 </div>
@@ -113,15 +113,15 @@
 
             <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
                 <div class="flex items-center gap-3 mb-3">
-                    <div class="w-12 h-12 bg-[#E8EAF6] rounded-xl flex items-center justify-center">
-                        <lucide-icon [img]="PackageIcon" class="w-6 h-6 text-[#3949AB]"></lucide-icon>
+                    <div class="w-12 h-12 bg-brand-50 rounded-xl flex items-center justify-center">
+                        <lucide-icon [img]="PackageIcon" class="w-6 h-6 text-brand-600"></lucide-icon>
                     </div>
                     <div>
-                        <p class="text-2xl font-bold text-[#1A237E]">{{ profile().itemsBorrowed }}</p>
+                        <p class="text-2xl font-bold text-brand-900">{{ profile().itemsBorrowed }}</p>
                         <p class="text-gray-600 text-sm">Items Borrowed</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-1 text-[#4CAF50] text-sm">
+                <div class="flex items-center gap-1 text-accent-green text-sm">
                     <lucide-icon [img]="TrendingUpIcon" class="w-4 h-4"></lucide-icon>
                     <span>Eco-friendly!</span>
                 </div>
@@ -129,11 +129,11 @@
 
             <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
                 <div class="flex items-center gap-3 mb-3">
-                    <div class="w-12 h-12 bg-[#E8EAF6] rounded-xl flex items-center justify-center">
-                        <lucide-icon [img]="TrophyIcon" class="w-6 h-6 text-[#3949AB]"></lucide-icon>
+                    <div class="w-12 h-12 bg-brand-50 rounded-xl flex items-center justify-center">
+                        <lucide-icon [img]="TrophyIcon" class="w-6 h-6 text-brand-600"></lucide-icon>
                     </div>
                     <div>
-                        <p class="text-2xl font-bold text-[#1A237E]">{{ totalPoints() }}</p>
+                        <p class="text-2xl font-bold text-brand-900">{{ totalPoints() }}</p>
                         <p class="text-gray-600 text-sm">Achievement Points</p>
                     </div>
                 </div>
@@ -144,7 +144,7 @@
         <!-- Achievements Section -->
         <div class="bg-white rounded-2xl p-6 shadow-sm mb-6">
             <div class="flex items-center justify-between mb-4">
-                <h2 class="text-xl font-bold text-[#1A237E]">Achievements</h2>
+                <h2 class="text-xl font-bold text-brand-900">Achievements</h2>
                 @if (achievements().length > 0) {
                 <span class="text-sm text-gray-500">
                     {{ earnedCount() }} / {{ achievements().length }} unlocked
@@ -154,7 +154,7 @@
 
             @if (achievementsLoading()) {
             <div class="flex items-center justify-center py-8">
-                <lucide-icon [img]="LoaderIcon" class="w-8 h-8 text-[#3949AB] animate-spin"></lucide-icon>
+                <lucide-icon [img]="LoaderIcon" class="w-8 h-8 text-brand-600 animate-spin"></lucide-icon>
             </div>
             } @else if (achievements().length === 0) {
             <div class="text-center py-8">
@@ -166,7 +166,7 @@
                 @for (achievement of achievements(); track achievement.id) {
                 <div [class]="'relative text-center p-4 rounded-xl flex flex-col items-center transition-all ' +
                             (achievement.earned 
-                                ? 'bg-gradient-to-br from-[#F5F7FA] to-[#E8EAF6] hover:shadow-md' 
+                                ? 'bg-gradient-to-br from-surface to-brand-50 hover:shadow-md' 
                                 : 'bg-gray-50 opacity-60')">
 
                     <!-- Lock overlay for unearned -->
@@ -183,18 +183,18 @@
                         </lucide-icon>
                     </div>
 
-                    <p class="font-semibold text-[#1A237E] mb-1 text-sm">{{ achievement.name }}</p>
+                    <p class="font-semibold text-brand-900 mb-1 text-sm">{{ achievement.name }}</p>
                     <p class="text-xs text-gray-600 mb-2">{{ achievement.description }}</p>
 
                     @if (achievement.earned) {
-                    <span class="text-xs px-2 py-1 bg-[#4CAF50] text-white rounded-full font-medium">
+                    <span class="text-xs px-2 py-1 bg-accent-green text-white rounded-full font-medium">
                         +{{ achievement.points }} pts
                     </span>
                     } @else {
                     <!-- Progress bar -->
                     <div class="w-full">
                         <div class="w-full bg-gray-200 rounded-full h-2 mb-1">
-                            <div class="bg-[#3949AB] h-2 rounded-full transition-all"
+                            <div class="bg-brand-600 h-2 rounded-full transition-all"
                                 [style.width.%]="achievement.progressPercentage"></div>
                         </div>
                         <p class="text-xs text-gray-500">
@@ -209,34 +209,34 @@
         </div>
 
         <div class="bg-white rounded-2xl p-6 shadow-sm">
-            <h2 class="text-xl font-bold text-[#1A237E] mb-4">Recent Activity</h2>
+            <h2 class="text-xl font-bold text-brand-900 mb-4">Recent Activity</h2>
             <div class="space-y-4">
                 <div class="flex items-start gap-4 pb-4 border-b border-gray-200">
-                    <div class="w-10 h-10 bg-[#4CAF50] rounded-full flex items-center justify-center text-white">
+                    <div class="w-10 h-10 bg-accent-green rounded-full flex items-center justify-center text-white">
                         <lucide-icon [img]="CheckIcon" class="w-5 h-5"></lucide-icon>
                     </div>
                     <div class="flex-1">
-                        <p class="font-semibold text-[#1A237E]">Successfully returned Power Drill</p>
+                        <p class="font-semibold text-brand-900">Successfully returned Power Drill</p>
                         <p class="text-sm text-gray-600">2 days ago</p>
                     </div>
                 </div>
 
                 <div class="flex items-start gap-4 pb-4 border-b border-gray-200">
-                    <div class="w-10 h-10 bg-[#3949AB] rounded-full flex items-center justify-center text-white">
+                    <div class="w-10 h-10 bg-brand-600 rounded-full flex items-center justify-center text-white">
                         <lucide-icon [img]="PlusIcon" class="w-5 h-5"></lucide-icon>
                     </div>
                     <div class="flex-1">
-                        <p class="font-semibold text-[#1A237E]">Listed new item: Pressure Washer</p>
+                        <p class="font-semibold text-brand-900">Listed new item: Pressure Washer</p>
                         <p class="text-sm text-gray-600">5 days ago</p>
                     </div>
                 </div>
 
                 <div class="flex items-start gap-4">
-                    <div class="w-10 h-10 bg-[#FFB300] rounded-full flex items-center justify-center text-white">
+                    <div class="w-10 h-10 bg-accent-amber rounded-full flex items-center justify-center text-white">
                         <lucide-icon [img]="StarIcon" class="w-5 h-5 fill-current"></lucide-icon>
                     </div>
                     <div class="flex-1">
-                        <p class="font-semibold text-[#1A237E]">Received 5-star review from Sarah M.</p>
+                        <p class="font-semibold text-brand-900">Received 5-star review from Sarah M.</p>
                         <p class="text-sm text-gray-600">1 week ago</p>
                     </div>
                 </div>

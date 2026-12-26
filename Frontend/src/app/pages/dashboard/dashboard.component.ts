@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, OnDestroy, signal } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy, HostListener, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -392,7 +392,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     switch (type) {
       case 'PAYMENT': return 'text-red-500 bg-red-50';
       case 'PAYOUT': return 'text-emerald-500 bg-emerald-50';
-      case 'REFUND': return 'text-[#3949AB] bg-[#E8EAF6]';
+      case 'REFUND': return 'text-brand-600 bg-brand-50';
       case 'DEPOSIT': return 'text-amber-500 bg-amber-50';
       default: return 'text-gray-500 bg-gray-50';
     }
@@ -412,7 +412,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       case 'COMPLETED': return 'bg-emerald-100 text-emerald-700';
       case 'PENDING': return 'bg-amber-100 text-amber-700';
       case 'FAILED': return 'bg-red-100 text-red-700';
-      case 'REFUNDED': return 'bg-[#E8EAF6] text-[#3949AB]';
+      case 'REFUNDED': return 'bg-brand-50 text-brand-600';
       default: return 'bg-gray-100 text-gray-700';
     }
   }
@@ -601,6 +601,19 @@ export class DashboardComponent implements OnInit, OnDestroy {
       this.router.navigate(['/user', borrowerId]);
     } else {
       this.modalService.alert('Borrower profile is unavailable for this request.', 'Profile Unavailable');
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.showDeleteModal) {
+      this.cancelDelete();
+    } else if (this.showReturnConfirmModal()) {
+      this.cancelReturnConfirmation();
+    } else if (this.showReviewModal) {
+      this.closeReviewModal();
+    } else if (this.showRequestModal()) {
+      this.closeRequestModal();
     }
   }
 

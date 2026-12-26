@@ -1,11 +1,11 @@
-<div class="min-h-screen w-full bg-gradient-to-br from-[#F5F7FA] via-[#E8EAF6] to-[#C5CAE9]">
+<div class="min-h-screen w-full bg-gradient-to-br from-surface via-brand-50 to-brand-100">
   <div class="max-w-3xl mx-auto px-6 py-8">
     <div class="flex items-center gap-4 mb-8">
       <button (click)="goBack()"
         class="w-10 h-10 flex items-center justify-center hover:bg-white/50 rounded-full transition-colors">
-        <lucide-icon [img]="ArrowLeftIcon" class="w-5 h-5 text-[#1A237E]"></lucide-icon>
+        <lucide-icon [img]="ArrowLeftIcon" class="w-5 h-5 text-brand-900"></lucide-icon>
       </button>
-      <h1 class="text-3xl font-bold text-[#1A237E]">Privacy & Safety</h1>
+      <h1 class="text-3xl font-bold text-brand-900">Privacy & Safety</h1>
     </div>
 
     <!-- Success Message -->
@@ -27,21 +27,21 @@
     <div class="space-y-6">
       <!-- Privacy Controls -->
       <div class="bg-white/80 backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg border border-white/50">
-        <div class="px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-[#3949AB]/5 to-transparent">
-          <h2 class="text-lg font-semibold text-[#1A237E]">Privacy Controls</h2>
+        <div class="px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-brand-600/5 to-transparent">
+          <h2 class="text-lg font-semibold text-brand-900">Privacy Controls</h2>
         </div>
         <div class="px-6 py-4 flex items-center justify-between border-b border-gray-100">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-[#E8EAF6] rounded-xl flex items-center justify-center">
-              <lucide-icon [img]="EyeIcon" class="w-5 h-5 text-[#3949AB]"></lucide-icon>
+            <div class="w-10 h-10 bg-brand-50 rounded-xl flex items-center justify-center">
+              <lucide-icon [img]="EyeIcon" class="w-5 h-5 text-brand-600"></lucide-icon>
             </div>
             <div>
-              <p class="text-[#1A237E] font-medium">Profile Visibility</p>
+              <p class="text-brand-900 font-medium">Profile Visibility</p>
               <p class="text-sm text-gray-500">Who can see your profile</p>
             </div>
           </div>
           <select [(ngModel)]="privacySettings.profileVisibility" (change)="savePrivacySettings()"
-            class="px-4 py-2 rounded-xl border-2 border-gray-200 text-[#1A237E] focus:border-[#3949AB] focus:outline-none bg-white">
+            class="px-4 py-2 rounded-xl border-2 border-gray-200 text-brand-900 focus:border-brand-600 focus:outline-none bg-white">
             <option value="EVERYONE">Everyone</option>
             <option value="VERIFIED_ONLY">Verified Members Only</option>
             <option value="PRIVATE">Private</option>
@@ -49,11 +49,11 @@
         </div>
         <div class="px-6 py-4 flex items-center justify-between border-b border-gray-100">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-[#E8EAF6] rounded-xl flex items-center justify-center">
-              <lucide-icon [img]="LockIcon" class="w-5 h-5 text-[#3949AB]"></lucide-icon>
+            <div class="w-10 h-10 bg-brand-50 rounded-xl flex items-center justify-center">
+              <lucide-icon [img]="LockIcon" class="w-5 h-5 text-brand-600"></lucide-icon>
             </div>
             <div>
-              <p class="text-[#1A237E] font-medium">Contact Information</p>
+              <p class="text-brand-900 font-medium">Contact Information</p>
               <p class="text-sm text-gray-500">Show email and phone number</p>
             </div>
           </div>
@@ -61,17 +61,17 @@
             <input type="checkbox" class="sr-only peer" [checked]="privacySettings.showContactInfo"
               (change)="toggleShowContactInfo($event)" />
             <div
-              class="w-12 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-[#3949AB] peer-checked:to-[#5C6BC0] shadow-inner">
+              class="w-12 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-brand-600 peer-checked:to-brand-400 shadow-inner">
             </div>
           </label>
         </div>
         <div class="px-6 py-4 flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-[#E8EAF6] rounded-xl flex items-center justify-center">
-              <lucide-icon [img]="EyeOffIcon" class="w-5 h-5 text-[#3949AB]"></lucide-icon>
+            <div class="w-10 h-10 bg-brand-50 rounded-xl flex items-center justify-center">
+              <lucide-icon [img]="EyeOffIcon" class="w-5 h-5 text-brand-600"></lucide-icon>
             </div>
             <div>
-              <p class="text-[#1A237E] font-medium">Hide Address</p>
+              <p class="text-brand-900 font-medium">Hide Address</p>
               <p class="text-sm text-gray-500">Only show general area</p>
             </div>
           </div>
@@ -79,7 +79,7 @@
             <input type="checkbox" class="sr-only peer" [checked]="privacySettings.hideAddress"
               (change)="toggleHideAddress($event)" />
             <div
-              class="w-12 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-[#3949AB] peer-checked:to-[#5C6BC0] shadow-inner">
+              class="w-12 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-brand-600 peer-checked:to-brand-400 shadow-inner">
             </div>
           </label>
         </div>
@@ -87,16 +87,16 @@
 
       <!-- Safety Features -->
       <div class="bg-white/80 backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg border border-white/50">
-        <div class="px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-[#3949AB]/5 to-transparent">
-          <h2 class="text-lg font-semibold text-[#1A237E]">Safety Features</h2>
+        <div class="px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-brand-600/5 to-transparent">
+          <h2 class="text-lg font-semibold text-brand-900">Safety Features</h2>
         </div>
         <div class="px-6 py-4 flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-[#E8EAF6] rounded-xl flex items-center justify-center">
-              <lucide-icon [img]="ShieldCheckIcon" class="w-5 h-5 text-[#3949AB]"></lucide-icon>
+            <div class="w-10 h-10 bg-brand-50 rounded-xl flex items-center justify-center">
+              <lucide-icon [img]="ShieldCheckIcon" class="w-5 h-5 text-brand-600"></lucide-icon>
             </div>
             <div>
-              <p class="text-[#1A237E] font-medium">Verified Members Only</p>
+              <p class="text-brand-900 font-medium">Verified Members Only</p>
               <p class="text-sm text-gray-500">Only interact with verified users</p>
             </div>
           </div>
@@ -104,7 +104,7 @@
             <input type="checkbox" class="sr-only peer" [checked]="privacySettings.onlyVerifiedMembers"
               (change)="toggleOnlyVerifiedMembers($event)" />
             <div
-              class="w-12 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-[#3949AB] peer-checked:to-[#5C6BC0] shadow-inner">
+              class="w-12 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-brand-600 peer-checked:to-brand-400 shadow-inner">
             </div>
           </label>
         </div>
@@ -112,22 +112,22 @@
 
       <!-- Data & Account -->
       <div class="bg-white/80 backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg border border-white/50">
-        <div class="px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-[#3949AB]/5 to-transparent">
-          <h2 class="text-lg font-semibold text-[#1A237E]">Data & Account</h2>
+        <div class="px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-brand-600/5 to-transparent">
+          <h2 class="text-lg font-semibold text-brand-900">Data & Account</h2>
         </div>
         <button (click)="downloadData()" [disabled]="downloadingData"
-          class="w-full px-6 py-4 flex items-center justify-between hover:bg-[#E8EAF6]/50 transition-colors border-b border-gray-100 group disabled:opacity-50">
+          class="w-full px-6 py-4 flex items-center justify-between hover:bg-brand-50/50 transition-colors border-b border-gray-100 group disabled:opacity-50">
           <div class="flex items-center gap-3">
             <div
-              class="w-10 h-10 bg-[#E8EAF6] rounded-xl flex items-center justify-center group-hover:bg-[#C5CAE9] transition-colors">
-              <lucide-icon [img]="DownloadIcon" class="w-5 h-5 text-[#3949AB]"></lucide-icon>
+              class="w-10 h-10 bg-brand-50 rounded-xl flex items-center justify-center group-hover:bg-brand-100 transition-colors">
+              <lucide-icon [img]="DownloadIcon" class="w-5 h-5 text-brand-600"></lucide-icon>
             </div>
-            <span class="text-[#1A237E] font-medium">Download Your Data</span>
+            <span class="text-brand-900 font-medium">Download Your Data</span>
           </div>
           @if (downloadingData) {
-          <lucide-icon [img]="LoaderIcon" class="w-5 h-5 text-[#3949AB] animate-spin"></lucide-icon>
+          <lucide-icon [img]="LoaderIcon" class="w-5 h-5 text-brand-600 animate-spin"></lucide-icon>
           } @else {
-          <span class="text-[#3949AB] text-sm font-medium">Download JSON</span>
+          <span class="text-brand-600 text-sm font-medium">Download JSON</span>
           }
         </button>
         <button (click)="openDeleteModal()"
@@ -154,7 +154,7 @@
         <div class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
           <lucide-icon [img]="AlertTriangleIcon" class="w-8 h-8 text-red-600"></lucide-icon>
         </div>
-        <h3 class="text-xl font-bold text-[#1A237E] mb-2">Delete Account?</h3>
+        <h3 class="text-xl font-bold text-brand-900 mb-2">Delete Account?</h3>
         <p class="text-gray-600">This action is <strong>permanent</strong> and cannot be undone. All your data, items,
           and history will be deleted.</p>
       </div>
@@ -164,7 +164,7 @@
           Type <span class="font-mono bg-gray-100 px-2 py-1 rounded text-red-600">DELETE</span> to confirm:
         </label>
         <input type="text" [(ngModel)]="deleteConfirmText"
-          class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-red-500 focus:outline-none text-[#1A237E]"
+          class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-red-500 focus:outline-none text-brand-900"
           placeholder="Type DELETE here" />
 
         @if (errorMessage && showDeleteModal) {

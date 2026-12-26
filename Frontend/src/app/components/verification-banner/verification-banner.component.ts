@@ -10,7 +10,7 @@ import { AuthService } from '../../services/auth.service';
     imports: [CommonModule, LucideAngularModule],
     template: `
     @if (authService.isLoggedIn() && !authService.isVerified() && !isDismissed) {
-      <div class="bg-gradient-to-r from-[#FFB300] to-[#FFA000] text-white px-6 py-3 shadow-md">
+      <div class="bg-gradient-to-r from-accent-amber to-[#FFA000] text-white px-6 py-3 shadow-md">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div class="flex items-center gap-3 flex-1">
             <lucide-icon [img]="MailIcon" class="w-5 h-5 flex-shrink-0"></lucide-icon>

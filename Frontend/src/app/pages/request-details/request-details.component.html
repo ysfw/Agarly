@@ -1,10 +1,10 @@
-<div class="min-h-screen w-full bg-[#F5F7FA]">
+<div class="min-h-screen w-full bg-surface">
   <div class="max-w-4xl mx-auto px-6 py-8">
     <div class="flex items-center gap-4 mb-8">
       <button (click)="router.navigate(['/requests'])" class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-full">
-        <lucide-icon [img]="ArrowLeftIcon" class="w-5 h-5 text-[#1A237E]"></lucide-icon>
+        <lucide-icon [img]="ArrowLeftIcon" class="w-5 h-5 text-brand-900"></lucide-icon>
       </button>
-      <h1 class="text-3xl font-bold text-[#1A237E]">Request Details</h1>
+      <h1 class="text-3xl font-bold text-brand-900">Request Details</h1>
     </div>
     @if (loading()) {
       <div class="bg-white rounded-2xl p-8 shadow-sm text-center">
@@ -23,7 +23,7 @@
           <div class="flex items-start justify-between mb-6">
             <div class="flex-1">
               <div class="flex flex-wrap items-center gap-3 mb-3">
-                <h2 class="text-2xl font-bold text-[#1A237E]">{{ request()!.title }}</h2>
+                <h2 class="text-2xl font-bold text-brand-900">{{ request()!.title }}</h2>
                 <span class="px-3 py-1 rounded-full text-sm font-semibold" [ngClass]="getUrgencyBadgeClass(request()!.urgency)">
                   {{ getUrgencyText(request()!.urgency) }}
                 </span>
@@ -41,46 +41,46 @@
               </div>
             </div>
           </div>
-          <div class="bg-[#F5F7FA] rounded-xl p-6 mb-6">
-            <h3 class="text-lg font-semibold text-[#1A237E] mb-3">Description</h3>
+          <div class="bg-surface rounded-xl p-6 mb-6">
+            <h3 class="text-lg font-semibold text-brand-900 mb-3">Description</h3>
             <p class="text-gray-700 leading-relaxed">
               {{ request()!.description || 'No description provided.' }}
             </p>
           </div>
           <div class="grid md:grid-cols-2 gap-6 mb-6">
             <div class="flex items-start gap-3">
-              <lucide-icon [img]="CalendarIcon" class="w-5 h-5 text-[#3949AB] mt-0.5"></lucide-icon>
+              <lucide-icon [img]="CalendarIcon" class="w-5 h-5 text-brand-600 mt-0.5"></lucide-icon>
               <div>
-                <p class="font-semibold text-[#1A237E] mb-1">Dates Needed</p>
+                <p class="font-semibold text-brand-900 mb-1">Dates Needed</p>
                 <p class="text-gray-600">
                   {{ formatDate(request()!.startDate) }} - {{ formatDate(request()!.endDate) }}
                 </p>
               </div>
             </div>
             <div class="flex items-start gap-3">
-              <lucide-icon [img]="UserIcon" class="w-5 h-5 text-[#3949AB] mt-0.5"></lucide-icon>
+              <lucide-icon [img]="UserIcon" class="w-5 h-5 text-brand-600 mt-0.5"></lucide-icon>
               <div>
-                <p class="font-semibold text-[#1A237E] mb-1">Requested By</p>
+                <p class="font-semibold text-brand-900 mb-1">Requested By</p>
                 <div class="flex items-center gap-2">
                   <span class="text-gray-600">{{ getRequesterName(request()) }}</span>
-                  <lucide-icon [img]="CheckCircleIcon" class="w-4 h-4 text-[#3949AB]"></lucide-icon>
+                  <lucide-icon [img]="CheckCircleIcon" class="w-4 h-4 text-brand-600"></lucide-icon>
                 </div>
               </div>
             </div>
           </div>
           @if (!showOfferForm) {
-            <button (click)="showOfferForm = true" class="w-full px-6 py-4 bg-[#3949AB] text-white rounded-xl font-semibold hover:bg-[#1A237E] transition-colors shadow-md">
+            <button (click)="showOfferForm = true" class="w-full px-6 py-4 bg-brand-600 text-white rounded-xl font-semibold hover:bg-brand-900 transition-colors shadow-md">
               Offer Your Item
             </button>
           } @else {
             <form (ngSubmit)="handleSubmitOffer()" class="space-y-4">
               <div>
-                <label class="block text-sm font-semibold text-[#1A237E] mb-2">Your Message</label>
-                <textarea [(ngModel)]="offerMessage" name="offerMessage" placeholder="Let them know what you can offer and any details..." rows="4" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:outline-none text-[#1A237E] resize-none" required></textarea>
+                <label class="block text-sm font-semibold text-brand-900 mb-2">Your Message</label>
+                <textarea [(ngModel)]="offerMessage" name="offerMessage" placeholder="Let them know what you can offer and any details..." rows="4" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none text-brand-900 resize-none" required></textarea>
               </div>
               <div class="flex gap-4">
-                <button type="button" (click)="showOfferForm = false" class="flex-1 px-6 py-3 bg-gray-200 text-[#1A237E] rounded-xl font-semibold hover:bg-gray-300 transition-colors">Cancel</button>
-                <button type="submit" class="flex-1 px-6 py-3 bg-[#3949AB] text-white rounded-xl font-semibold hover:bg-[#1A237E] transition-colors shadow-md disabled:opacity-60 disabled:cursor-not-allowed" [disabled]="submittingOffer()">
+                <button type="button" (click)="showOfferForm = false" class="flex-1 px-6 py-3 bg-gray-200 text-brand-900 rounded-xl font-semibold hover:bg-gray-300 transition-colors">Cancel</button>
+                <button type="submit" class="flex-1 px-6 py-3 bg-brand-600 text-white rounded-xl font-semibold hover:bg-brand-900 transition-colors shadow-md disabled:opacity-60 disabled:cursor-not-allowed" [disabled]="submittingOffer()">
                   @if (submittingOffer()) {
                   Sending...
                   } @else {
@@ -93,7 +93,7 @@
         </div>
         <div class="bg-white rounded-2xl p-6 shadow-sm">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-lg font-semibold text-[#1A237E]">Offers</h3>
+            <h3 class="text-lg font-semibold text-brand-900">Offers</h3>
             <span class="text-sm text-gray-500">{{ request()!.responses ?? getOffers().length }} total</span>
           </div>
           @if (getOffers().length === 0) {
@@ -103,7 +103,7 @@
           } @else {
           <div class="space-y-4">
             @for (offer of getOffers(); track offer.id ?? offer.description) {
-            <div class="p-4 bg-[#F5F7FA] rounded-xl">
+            <div class="p-4 bg-surface rounded-xl">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 bg-[#90CAF9] rounded-full flex items-center justify-center text-white font-bold">
                   {{ getOfferInitials(offer) }}
@@ -111,8 +111,8 @@
                 <div class="flex-1">
                   <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
                     <div class="flex items-center gap-2">
-                      <p class="font-semibold text-[#1A237E]">{{ getOfferResponderName(offer) }}</p>
-                      <lucide-icon [img]="CheckCircleIcon" class="w-4 h-4 text-[#3949AB]"></lucide-icon>
+                      <p class="font-semibold text-brand-900">{{ getOfferResponderName(offer) }}</p>
+                      <lucide-icon [img]="CheckCircleIcon" class="w-4 h-4 text-brand-600"></lucide-icon>
                     </div>
                     <span class="px-3 py-1 rounded-full text-xs font-semibold" [ngClass]="getOfferStatusBadgeClass(offer.status)">
                       {{ getOfferStatusText(offer.status) }}
@@ -147,7 +147,7 @@
                       </button>
                     </div>
                     } @else {
-                    <p class="mt-4 text-xs font-semibold text-[#1A237E]">
+                    <p class="mt-4 text-xs font-semibold text-brand-900">
                       You have {{ getOfferStatusText(offer.status).toLowerCase() }} this offer.
                     </p>
                     }
