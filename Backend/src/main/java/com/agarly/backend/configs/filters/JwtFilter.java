@@ -66,7 +66,8 @@ public class JwtFilter extends OncePerRequestFilter {
         }
 
         if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-            UserDetails userDetails = loadPrincipal(username);
+            String role = jwtService.extractRole(jwtToken);
+            UserDetails userDetails = loadPrincipal(username, role);
             if (userDetails != null && jwtService.validateToken(jwtToken, userDetails)) {
                 UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
                         userDetails, null, userDetails.getAuthorities());
@@ -78,7 +79,14 @@ public class JwtFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 
-    private UserDetails loadPrincipal(String username) {
+    private UserDetails loadPrincipal(String username, String role) {
+        if ("ADMIN".equals(role)) {
+            return safeLoadAdmin(username);
+        }
+        if ("USER".equals(role)) {
+            return safeLoadUser(username);
+        }
+        // Fallback for tokens minted without a role claim.
         try {
             if (adminDetailsService.adminExists(username)) {
                 return adminDetailsService.loadUserByUsername(username);
@@ -88,7 +96,22 @@ public class JwtFilter extends OncePerRequestFilter {
         } catch (Exception e) {
             log.warn("Error checking admin table: {}", e.getMessage());
         }
+        return safeLoadUser(username);
+    }
 
+    private UserDetails safeLoadAdmin(String username) {
+        try {
+            return adminDetailsService.loadUserByUsername(username);
+        } catch (UsernameNotFoundException ignored) {
+            log.debug("Admin principal not found");
+            return null;
+        } catch (Exception e) {
+            log.warn("Error loading admin details: {}", e.getMessage());
+            return null;
+        }
+    }
+
+    private UserDetails safeLoadUser(String username) {
         try {
             return userDetailsService.loadUserByUsername(username);
         } catch (UsernameNotFoundException ignored) {

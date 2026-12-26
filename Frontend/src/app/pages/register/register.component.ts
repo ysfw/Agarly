@@ -1,7 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { LucideAngularModule, Mail, Lock, User, MapPin, Eye, EyeOff, Phone, AtSign, Loader2, Check } from 'lucide-angular';
+import { CommonModule } from '@angular/common';
+import { LucideAngularModule, Eye, EyeOff, Loader2, Check, ArrowLeft } from 'lucide-angular';
 
 import { ApiService } from '../../services/api.service';
 import { UserDTO } from 'src/app/models/user';
@@ -12,23 +13,17 @@ import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [FormsModule, RouterLink, LucideAngularModule],
+  imports: [CommonModule, FormsModule, RouterLink, LucideAngularModule],
   templateUrl: './register.component.html',
   styleUrl: './register.component.css',
 })
 export class RegisterComponent {
 
-  // Icons for the form 
-  readonly MailIcon = Mail;
-  readonly LockIcon = Lock;
-  readonly UserIcon = User;
-  readonly MapPinIcon = MapPin;
   readonly EyeIcon = Eye;
   readonly EyeOffIcon = EyeOff;
-  readonly PhoneIcon = Phone;
-  readonly AtSignIcon = AtSign;
   readonly LoaderIcon = Loader2;
   readonly CheckIcon = Check;
+  readonly ArrowLeftIcon = ArrowLeft;
 
   showPassword = false;
   togglePassword() {
@@ -63,6 +58,7 @@ export class RegisterComponent {
 
   // Reactive validation for each field
   ngOnChange(field: string) {
+    this.backendError = '';
     this.validateField(field);
   }
 
@@ -103,7 +99,7 @@ export class RegisterComponent {
           this.errors.email = 'Email must start with a letter or number';
         else if (!/[A-Za-z0-9]$/.test(email))
           this.errors.email = 'Email must end with a letter or number';
-        else if (!/^[A-Za-z0-9.]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email))
+        else if (!/^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email))
           this.errors.email = 'Email format is invalid';
         else if (!/\.(com|eg|org|edu|net|gov)$/i.test(email))
           this.errors.email =
@@ -150,7 +146,7 @@ export class RegisterComponent {
 
   validateForm() {
     // Validate all fields
-    ['name', 'username', 'firstName', 'lastName', 'phoneNumber', 'email', 'password', 'confirmPassword', 'address'].forEach((f) =>
+    ['username', 'firstName', 'lastName', 'phoneNumber', 'email', 'password', 'confirmPassword', 'address'].forEach((f) =>
       this.validateField(f)
     );
 
@@ -189,7 +185,6 @@ export class RegisterComponent {
     this.api.registerUser(userData).subscribe({
       next: (response: any) => {
         // a callback function called when the Observable emits a successful response
-        console.log("Response from backend: ", response)
         this.loading = false;
         this.success = true;
         // Don't call authService.login() here - user isn't logged in yet, just registered

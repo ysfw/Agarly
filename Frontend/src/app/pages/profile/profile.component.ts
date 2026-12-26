@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { NavbarLoggedInComponent } from '../../components/navbar-logged-in/navbar-logged-in.component';
 import { AuthService } from '../../services/auth.service';
+import { ModalService } from '../../services/modal.service';
 import { ProfileApiService, UserProfileDTO } from '../../services/profile-api.service';
 import { AchievementService, Achievement } from '../../services/achievement.service';
 import {
@@ -38,6 +39,7 @@ import {
   templateUrl: 'profile.component.html'
 })
 export class ProfileComponent implements OnInit {
+  private modalService = inject(ModalService);
   // Icons mapping
   readonly SettingsIcon = Settings;
   readonly ShieldCheckIcon = ShieldCheck;
@@ -212,7 +214,16 @@ export class ProfileComponent implements OnInit {
     return `${this.profile().firstName || ''} ${this.profile().lastName || ''}`.trim() || 'User';
   }
 
-  logout() {
-    this.authService.logout();
+  async logout() {
+    const confirmed = await this.modalService.show({
+      title: 'Log out?',
+      message: 'Are you sure you want to log out of your account?',
+      confirmText: 'Log out',
+      cancelText: 'Cancel',
+      showCancel: true,
+    });
+    if (confirmed) {
+      this.authService.logout();
+    }
   }
 }

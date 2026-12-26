@@ -1,40 +1,67 @@
 <div class="min-h-screen w-full bg-surface">
-  <div class="max-w-7xl mx-auto px-6 py-8">
-    <div class="flex items-center justify-between mb-8">
-      <div class="flex items-center gap-4">
-        <button (click)="goBack()" class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-full"
-          aria-label="Go back">
-          <lucide-icon [img]="ArrowLeftIcon" class="w-5 h-5 text-brand-900"></lucide-icon>
+  @if (auth()) {
+  <app-navbar-logged-in></app-navbar-logged-in>
+  } @else {
+  <app-navbar></app-navbar>
+  }
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+      <div class="flex items-center gap-3">
+        <button type="button" (click)="goBack()" aria-label="Go back"
+          class="w-10 h-10 flex items-center justify-center bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors shrink-0">
+          <lucide-icon [img]="ArrowLeftIcon" class="w-4 h-4 text-slate-700"></lucide-icon>
         </button>
         <div>
-          <h1 class="text-3xl font-bold text-brand-900">Search Results</h1>
-          <p class="text-gray-600">{{items.length}} items found</p>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Search results</h1>
+          <p class="text-slate-500 text-sm tabular-nums">
+            @if (loading) {
+            Searching listings...
+            } @else {
+            {{ items.length }} {{ items.length === 1 ? 'item' : 'items' }} found
+            }
+          </p>
         </div>
       </div>
-      <button (click)="showFilters = !showFilters"
-        class="flex items-center gap-2 px-6 py-3 bg-white rounded-xl font-semibold text-brand-900 hover:bg-gray-50 shadow-sm">
-        <lucide-icon [img]="SlidersHorizontalIcon" class="w-5 h-5"></lucide-icon>
-        Filters
+
+      <button type="button" (click)="showFilters = !showFilters"
+        class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 bg-white border rounded-lg text-sm font-semibold transition-colors"
+        [ngClass]="showFilters ? 'border-brand-600 text-brand-700 bg-brand-50' : 'border-slate-300 text-slate-700 hover:bg-slate-50'">
+        <lucide-icon [img]="SlidersHorizontalIcon" class="w-4 h-4"></lucide-icon>
+        <span>Filters</span>
       </button>
     </div>
 
     @if (showFilters) {
-    <div class="bg-white rounded-2xl p-6 shadow-sm mb-8">
-      <div class="flex justify-between items-center mb-6">
-        <h2 class="text-xl font-semibold text-brand-900">Filter Results</h2>
-        <button (click)="applyFilters()"
-          class="px-6 py-2 bg-brand-600 text-white rounded-xl font-semibold hover:bg-brand-900 transition-colors shadow-md flex items-center gap-2">
-          <lucide-icon [img]="SearchIcon" class="w-4 h-4"></lucide-icon>
-          Apply Filters
-        </button>
+    <section class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-200">
+        <h2 class="text-base font-semibold text-slate-900">Filter listings</h2>
+        <div class="flex items-center gap-2">
+          <button type="button" (click)="resetFilters()"
+            class="px-3.5 py-2 border border-slate-300 text-slate-700 rounded-lg text-xs font-semibold hover:bg-slate-50 transition-colors">
+            Reset
+          </button>
+          <button type="button" (click)="applyFilters()"
+            class="px-4 py-2 bg-brand-600 text-white rounded-lg text-xs font-semibold hover:bg-brand-700 transition-colors inline-flex items-center gap-1.5">
+            <lucide-icon [img]="SearchIcon" class="w-3.5 h-3.5"></lucide-icon>
+            <span>Apply filters</span>
+          </button>
+        </div>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         <div>
-          <label class="block text-sm font-semibold text-brand-900 mb-2">Category</label>
-          <select [(ngModel)]="filters.category"
-            class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none text-brand-900">
-            <option [ngValue]="undefined">All Categories</option>
+          <label for="sr-keyword" class="block text-xs font-semibold text-slate-700 mb-1.5">Keyword</label>
+          <input id="sr-keyword" type="text" [(ngModel)]="filters.keyword" (keyup.enter)="applyFilters()"
+            placeholder="Drill, camera, tent..."
+            class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20" />
+        </div>
+
+        <div>
+          <label for="sr-category" class="block text-xs font-semibold text-slate-700 mb-1.5">Category</label>
+          <select id="sr-category" [(ngModel)]="filters.category"
+            class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm text-slate-900 bg-white focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20">
+            <option [ngValue]="undefined">All categories</option>
             <option [value]="ItemCategory.TOOLS">Tools</option>
             <option [value]="ItemCategory.KITCHEN">Kitchen</option>
             <option [value]="ItemCategory.CLEANING">Cleaning</option>
@@ -45,110 +72,123 @@
           </select>
         </div>
 
-        <!-- Location Filter -->
-        <div class="space-y-3">
-          <label class="block text-sm font-semibold text-brand-900">Location</label>
+        <div>
+          <label for="sr-availability" class="block text-xs font-semibold text-slate-700 mb-1.5">Availability</label>
+          <select id="sr-availability" [(ngModel)]="filters.rentalStatus"
+            class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm text-slate-900 bg-white focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20">
+            <option [ngValue]="undefined">All items</option>
+            <option [value]="ItemRentalStatus.AVAILABLE">Available now</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Price range (EGP)</label>
+          <div class="grid grid-cols-3 gap-2">
+            <input type="number" [(ngModel)]="filters.minPrice" placeholder="Min" min="0"
+              class="px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-brand-600 focus:outline-none tabular-nums" />
+            <input type="number" [(ngModel)]="filters.maxPrice" placeholder="Max" min="0"
+              class="px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-brand-600 focus:outline-none tabular-nums" />
+            <select [(ngModel)]="filters.priceUnit"
+              class="px-2.5 py-2 rounded-lg border border-slate-300 text-sm text-slate-900 bg-white focus:border-brand-600 focus:outline-none">
+              <option [ngValue]="undefined">Any</option>
+              <option value="DAY">/ day</option>
+              <option value="HOUR">/ hour</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Sort</label>
+          <div class="grid grid-cols-2 gap-2">
+            <select [(ngModel)]="filters.sortBy"
+              class="px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-900 bg-white focus:border-brand-600 focus:outline-none">
+              <option [ngValue]="'newest'">Newest</option>
+              <option [ngValue]="'price'">Price</option>
+              <option [ngValue]="'rating'">Rating</option>
+              <option [ngValue]="'distance'">Distance</option>
+            </select>
+            <select [(ngModel)]="filters.sortDirection"
+              class="px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-900 bg-white focus:border-brand-600 focus:outline-none">
+              <option [ngValue]="'asc'">Ascending</option>
+              <option [ngValue]="'desc'">Descending</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-semibold text-slate-700">Location &amp; radius</label>
           <div class="flex gap-2">
-            <button (click)="useCurrentLocation()"
-              class="flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors" [ngClass]="{
-                'bg-brand-50 text-brand-600 hover:bg-brand-100': !isNearMeActive,
-                'bg-brand-600 text-white hover:bg-brand-900': isNearMeActive
-              }">
-              Near Me
+            <button type="button" (click)="useCurrentLocation()"
+              class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold border transition-colors"
+              [ngClass]="isNearMeActive
+                ? 'bg-brand-600 text-white border-brand-600'
+                : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'">
+              Near me
             </button>
-
-
-            <button (click)="openMap()"
-              class="flex-1 px-3 py-2 bg-brand-50 text-brand-600 rounded-lg text-sm font-medium hover:bg-brand-100 transition-colors">
-              Pick Map
+            <button type="button" (click)="openMap()"
+              class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition-colors">
+              Pick on map
             </button>
           </div>
-          <div *ngIf="filters.latitude && filters.longitude" class="text-xs font-medium flex items-center gap-1"
-            [ngClass]="{
-              'text-blue-600': isNearMeActive,
-              'text-green-600': !isNearMeActive
-            }">
-
-            <lucide-icon [img]="MapPinIcon" class="w-3 h-3"></lucide-icon>
-
-            <span *ngIf="isNearMeActive; else mapLocation">
-              Using your current location
+          @if (filters.latitude && filters.longitude) {
+          <div class="flex items-center justify-between text-xs pt-0.5">
+            <span class="inline-flex items-center gap-1 text-emerald-700 font-medium">
+              <lucide-icon [img]="MapPinIcon" class="w-3.5 h-3.5"></lucide-icon>
+              {{ isNearMeActive ? 'Using your location' : 'Custom map pin' }}
             </span>
-
-            <ng-template #mapLocation>
-              Location selected on map
-            </ng-template>
+            <button type="button" (click)="clearLocation()" class="text-red-600 hover:underline font-medium">
+              Clear
+            </button>
           </div>
-
-          <!-- Clear location -->
-          <button *ngIf="filters.latitude && filters.longitude" (click)="clearLocation()"
-            class="text-xs text-red-500 underline self-start hover:text-red-600">
-            Clear location
-          </button>
-
+          }
           <div>
-            <label class="text-xs text-gray-500 mb-1 block">Radius: {{filters.radius}} km</label>
-            <input type="range" min="1" max="50" [(ngModel)]="filters.radius" class="w-full accent-brand-600">
+            <div class="flex justify-between text-xs text-slate-500 mb-1 tabular-nums">
+              <span>Radius</span>
+              <span>{{ filters.radius }} km</span>
+            </div>
+            <input type="range" min="1" max="50" [(ngModel)]="filters.radius" class="w-full accent-brand-600" />
           </div>
-
-        </div>
-
-        <!-- Price Filter -->
-        <div>
-          <label class="block text-sm font-semibold text-brand-900 mb-2">Price Range</label>
-          <div class="flex gap-2 mb-2">
-            <input type="number" [(ngModel)]="filters.minPrice" placeholder="Min"
-              class="w-full px-3 py-2 rounded-lg border-2 border-gray-200 focus:border-brand-600 focus:outline-none text-sm">
-            <input type="number" [(ngModel)]="filters.maxPrice" placeholder="Max"
-              class="w-full px-3 py-2 rounded-lg border-2 border-gray-200 focus:border-brand-600 focus:outline-none text-sm">
-          </div>
-          <select [(ngModel)]="filters.priceUnit"
-            class="w-full px-3 py-2 rounded-lg border-2 border-gray-200 focus:border-brand-600 focus:outline-none text-sm">
-            <option [ngValue]="undefined">Any</option>
-            <option value="DAY">Per Day</option>
-            <option value="HOUR">Per Hour</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-sm font-semibold text-brand-900 mb-2">Availability</label>
-          <select [(ngModel)]="filters.rentalStatus"
-            class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none text-brand-900">
-            <option [ngValue]="undefined">All Items</option>
-            <option [value]="ItemRentalStatus.AVAILABLE">Available Now</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-sm font-semibold text-brand-900 mb-2">Sort By</label>
-          <select [(ngModel)]="filters.sortBy"
-            class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none text-brand-900">
-            <option [ngValue]="'newest'">Newest</option>
-            <option [ngValue]="'price'">Price</option>
-            <option [ngValue]="'rating'">Rating</option>
-            <option [ngValue]="'distance'">Distance</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-sm font-semibold text-brand-900 mb-2">Sort Direction</label>
-          <select [(ngModel)]="filters.sortDirection"
-            class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none text-brand-900">
-            <option [ngValue]="'asc'">Ascending</option>
-            <option [ngValue]="'desc'">Descending</option>
-          </select>
         </div>
       </div>
-    </div>
-
+    </section>
     }
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    @if (loading) {
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" aria-busy="true" aria-label="Loading search results">
+      @for (s of [1, 2, 3, 4, 5, 6]; track s) {
+      <div class="bg-white rounded-xl overflow-hidden border border-slate-200 animate-pulse">
+        <div class="aspect-[4/3] bg-slate-200"></div>
+        <div class="p-4 space-y-3">
+          <div class="h-4 bg-slate-200 rounded w-3/4"></div>
+          <div class="h-3 bg-slate-100 rounded w-1/3"></div>
+          <div class="pt-3 border-t border-slate-100 flex justify-between">
+            <div class="h-4 bg-slate-200 rounded w-20"></div>
+            <div class="h-3 bg-slate-100 rounded w-24"></div>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+    } @else if (items.length === 0) {
+    <div class="bg-white border border-slate-200 rounded-xl p-12 text-center">
+      <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-3">
+        <lucide-icon [img]="SearchIcon" class="w-6 h-6 text-slate-400"></lucide-icon>
+      </div>
+      <h2 class="text-base font-semibold text-slate-900 mb-1">No matching items found</h2>
+      <p class="text-sm text-slate-500 mb-5">Try widening your price range, clearing filters, or searching another term.</p>
+      <button type="button" (click)="resetFilters()"
+        class="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-semibold hover:bg-brand-700 transition-colors">
+        Reset filters
+      </button>
+    </div>
+    } @else {
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
       @for (item of items; track item.id) {
       <app-item-card [item]="item"></app-item-card>
       }
     </div>
-  </div>
+    }
+  </main>
 
   <app-location-picker [isOpen]="isMapOpen" [initialLat]="filters.latitude || undefined"
     [initialLng]="filters.longitude || undefined" (closePicker)="closeMap()"

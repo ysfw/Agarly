@@ -5,11 +5,12 @@ import { FormsModule } from '@angular/forms';
 import { LucideAngularModule, ArrowLeft, Bell, Shield, HelpCircle, LogOut, ChevronRight, User, CreditCard, Loader2 } from 'lucide-angular';
 import { AuthService } from '../../services/auth.service';
 import { UserPreferencesService, UserPreferences } from '../../services/user-preferences.service';
+import { NavbarLoggedInComponent } from '../../components/navbar-logged-in/navbar-logged-in.component';
 
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, LucideAngularModule],
+  imports: [CommonModule, FormsModule, LucideAngularModule, NavbarLoggedInComponent],
   templateUrl: './settings.component.html',
   styleUrl: './settings.component.css'
 })

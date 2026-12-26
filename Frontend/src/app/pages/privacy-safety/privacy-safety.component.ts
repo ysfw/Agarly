@@ -4,11 +4,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LucideAngularModule, ArrowLeft, Eye, EyeOff, Lock, ShieldCheck, AlertTriangle, Download, Trash2, Loader2 } from 'lucide-angular';
 import { UserPreferencesService, PrivacySettings } from '../../services/user-preferences.service';
+import { NavbarLoggedInComponent } from '../../components/navbar-logged-in/navbar-logged-in.component';
 
 @Component({
   selector: 'app-privacy-safety',
   standalone: true,
-  imports: [CommonModule, FormsModule, LucideAngularModule],
+  imports: [CommonModule, FormsModule, LucideAngularModule, NavbarLoggedInComponent],
   templateUrl: './privacy-safety.component.html',
   styleUrl: './privacy-safety.component.css'
 })

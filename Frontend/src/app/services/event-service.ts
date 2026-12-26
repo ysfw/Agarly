@@ -19,19 +19,16 @@ export class EventService {
     private route: ActivatedRoute) {
     // Listen for login events to initialize SSE
     this.authService.loginSuccess$.subscribe(() => {
-      console.log('Login detected, initializing SSE');
       this.initializeSSE();
     });
 
     // Check if ALREADY logged in (for page refresh case)
     if (this.authService.isLoggedIn()) {
-      console.log('User already logged in, initializing SSE immediately');
       this.initializeSSE();
     }
 
     // Listen for logout events to stop SSE
     this.authService.logout$.subscribe(() => {
-      console.log('Logout detected, stopping SSE');
       this.stopEvents();
     });
   }
@@ -57,11 +54,9 @@ export class EventService {
 
   public initializeSSE(): void {
     if (this.sseInitialized) {
-      console.log('SSE already initialized');
       return;
     }
     this.sseInitialized = true;
-    console.log('Initializing SSE connection');
     // Start the connection by subscribing to events
     this.createEventObservable().pipe(
       map((rawStringData: String) => {
@@ -77,7 +72,6 @@ export class EventService {
       })
     ).subscribe({
       next: (event) => {
-        console.log('SSE Event received in EventService:', event);
         // Events will be handled by components that subscribe to getEvents()
       },
       error: (err) => {
@@ -125,7 +119,6 @@ export class EventService {
       }
 
       return () => {
-        console.log('Closing SSE connection');
         this.stopEvents();
       };
     });

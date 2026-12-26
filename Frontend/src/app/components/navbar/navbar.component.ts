@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router } from '@angular/router';
 import { LucideAngularModule, Home, ClipboardList, LayoutDashboard, User, LogIn } from 'lucide-angular';
 import { AuthService } from '../../services/auth.service';
 
@@ -8,33 +8,40 @@ import { AuthService } from '../../services/auth.service';
   standalone: true,
   imports: [LucideAngularModule],
   template: `
-    <nav class="bg-white shadow-sm sticky top-0 z-50">
-      <div class="max-w-7xl mx-auto px-6">
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex items-center justify-between h-16">
-          <img src="assets/agarlyblu.png" alt="Agarly" class="h-10 cursor-pointer" (click)="navigate('/home')">
+          <button type="button" (click)="navigate('/home')" class="flex items-center gap-2 focus-visible:outline-none">
+            <img src="assets/agarlyblu.png" alt="Agarly" class="h-9 w-auto">
+          </button>
 
-          <div class="flex gap-2">
-            <button (click)="navigate('/home')" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors text-brand-900 hover:bg-gray-100">
-              <lucide-icon [img]="HomeIcon" class="w-5 h-5"></lucide-icon>
+          <div class="flex items-center gap-1 sm:gap-2">
+            <button type="button" (click)="navigate('/home')"
+              class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-900 hover:bg-slate-100 transition-colors">
+              <lucide-icon [img]="HomeIcon" class="w-4 h-4"></lucide-icon>
               <span class="hidden sm:inline">Home</span>
             </button>
-            <button (click)="navigate('/requests')" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors text-brand-900 hover:bg-gray-100">
-              <lucide-icon [img]="ClipboardListIcon" class="w-5 h-5"></lucide-icon>
+            <button type="button" (click)="navigate('/requests')"
+              class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-900 hover:bg-slate-100 transition-colors">
+              <lucide-icon [img]="ClipboardListIcon" class="w-4 h-4"></lucide-icon>
               <span class="hidden sm:inline">Requests</span>
             </button>
-            <button (click)="navigate('/dashboard')" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors text-brand-900 hover:bg-gray-100">
-              <lucide-icon [img]="LayoutDashboardIcon" class="w-5 h-5"></lucide-icon>
-              <span class="hidden sm:inline">My Items</span>
+            <button type="button" (click)="navigate('/dashboard')"
+              class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-900 hover:bg-slate-100 transition-colors">
+              <lucide-icon [img]="LayoutDashboardIcon" class="w-4 h-4"></lucide-icon>
+              <span class="hidden sm:inline">Dashboard</span>
             </button>
             @if (authService.isLoggedIn()) {
-              <button (click)="navigate('/profile')" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors text-brand-900 hover:bg-gray-100">
-                <lucide-icon [img]="UserIcon" class="w-5 h-5"></lucide-icon>
+              <button type="button" (click)="navigate('/profile')"
+                class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-900 hover:bg-slate-100 transition-colors">
+                <lucide-icon [img]="UserIcon" class="w-4 h-4"></lucide-icon>
                 <span class="hidden sm:inline">Profile</span>
               </button>
             } @else {
-              <button (click)="navigate('/login')" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors text-brand-900 hover:bg-gray-100">
-                <lucide-icon [img]="LogInIcon" class="w-5 h-5"></lucide-icon>
-                <span class="hidden sm:inline">Login</span>
+              <button type="button" (click)="navigate('/login')"
+                class="ml-1 flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 transition-colors">
+                <lucide-icon [img]="LogInIcon" class="w-4 h-4"></lucide-icon>
+                <span>Sign in</span>
               </button>
             }
           </div>
@@ -43,7 +50,7 @@ import { AuthService } from '../../services/auth.service';
     </nav>
   `
 })
-export class NavbarComponent {      // logged out navbar
+export class NavbarComponent {
   authService = inject(AuthService);
   router = inject(Router);
 
@@ -54,7 +61,7 @@ export class NavbarComponent {      // logged out navbar
   readonly LogInIcon = LogIn;
 
   navigate(path: string) {
-    if (!this.authService.isLoggedIn() && path !== '/login') {
+    if (!this.authService.isLoggedIn() && path !== '/login' && path !== '/home') {
       this.router.navigate(['/login']);
     } else {
       this.router.navigate([path]);

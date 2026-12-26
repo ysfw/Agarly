@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { LucideAngularModule, Search, Plus, Wrench, Utensils, Sparkles, Monitor, MessageSquare, ArrowUp, MapPin, Dumbbell, Sprout, Package } from 'lucide-angular';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
@@ -21,7 +21,7 @@ import { SSE_EVENT_TYPES } from '../../models/sse-event.model';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, FormsModule, LucideAngularModule, ItemCardComponent, NavbarLoggedInComponent, NavbarComponent, LocationPickerComponent],
+  imports: [CommonModule, FormsModule, RouterLink, LucideAngularModule, ItemCardComponent, NavbarLoggedInComponent, NavbarComponent, LocationPickerComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css']
 })
@@ -33,6 +33,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   private eventService = inject(EventService);
 
   private sseSubscription?: Subscription;
+  private filterSubscription?: Subscription;
 
   auth = this.authService.isLoggedIn;
 
@@ -43,6 +44,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   selectedCategory: ItemCategory | undefined = undefined;
   items: Item[] = [];
+  loading = true;
   isMapOpen = false;
 
   readonly SearchIcon = Search;
@@ -68,7 +70,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.sseSubscription = this.eventService.getEvents().subscribe({
       next: (event) => {
         if (event && event.type === SSE_EVENT_TYPES.ITEM_APPROVED) {
-          console.log('Item approved, refreshing feed...');
           this.loadItems();
         }
       },
@@ -79,18 +80,21 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    if (this.sseSubscription) {
-      this.sseSubscription.unsubscribe();
-    }
+    this.sseSubscription?.unsubscribe();
+    this.filterSubscription?.unsubscribe();
   }
 
   private loadItems() {
-    this.searchService.getFeed().subscribe({
+    this.loading = true;
+    this.filterSubscription?.unsubscribe();
+    this.filterSubscription = this.searchService.getFeed().subscribe({
       next: (items) => {
         this.items = items ?? [];
+        this.loading = false;
       },
       error: () => {
         this.items = [];
+        this.loading = false;
       }
     });
   }
@@ -135,9 +139,12 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.selectedCategory = this.selectedCategory === category ? undefined : category;
 
     if (!this.selectedCategory) {
-      this.ngOnInit();    // reload feed, (when double click certain category)
+      this.loadItems();
       return;
     }
+
+    this.loading = true;
+    this.filterSubscription?.unsubscribe();
 
     const criteria: SearchCriteria = {
       category: this.selectedCategory,
@@ -145,8 +152,15 @@ export class HomeComponent implements OnInit, OnDestroy {
       sortBy: 'newest',
       sortDirection: 'desc'
     };
-    this.searchService.search(criteria).subscribe(items => {
-      this.items = items;
+    this.filterSubscription = this.searchService.search(criteria).subscribe({
+      next: (items) => {
+        this.items = items ?? [];
+        this.loading = false;
+      },
+      error: () => {
+        this.items = [];
+        this.loading = false;
+      }
     });
   }
 

@@ -10,25 +10,22 @@ import { AuthService } from '../../services/auth.service';
     imports: [CommonModule, LucideAngularModule],
     template: `
     @if (authService.isLoggedIn() && !authService.isVerified() && !isDismissed) {
-      <div class="bg-gradient-to-r from-accent-amber to-[#FFA000] text-white px-6 py-3 shadow-md">
+      <div class="bg-amber-50 border-b border-amber-200 text-amber-950 px-4 sm:px-6 py-2.5">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          <div class="flex items-center gap-3 flex-1">
-            <lucide-icon [img]="MailIcon" class="w-5 h-5 flex-shrink-0"></lucide-icon>
-            <div class="flex-1">
-              <p class="font-semibold text-sm">Email Not Verified</p>
-              <p class="text-xs opacity-90">Please verify your email to access all features</p>
-            </div>
+          <div class="flex items-center gap-2.5 flex-1 min-w-0">
+            <lucide-icon [img]="MailIcon" class="w-4 h-4 text-amber-700 shrink-0"></lucide-icon>
+            <p class="text-xs sm:text-sm text-amber-900 truncate">
+              <strong class="font-semibold">Verify your email</strong> &mdash; confirm the 6-digit code to unlock the Verified badge.
+            </p>
           </div>
-          
-          <div class="flex items-center gap-2">
-            <button 
-              (click)="verifyNow()"
-              class="px-4 py-2 bg-white text-[#FF8F00] rounded-lg font-semibold text-sm hover:bg-gray-100 transition-colors">
-              Verify Now
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" (click)="verifyNow()"
+              class="px-3 py-1.5 bg-amber-600 text-white rounded-lg font-semibold text-xs hover:bg-amber-700 transition-colors">
+              Verify now
             </button>
-            <button 
-              (click)="dismiss()"
-              class="p-2 hover:bg-white/20 rounded-lg transition-colors">
+            <button type="button" (click)="dismiss()" aria-label="Dismiss verification notice"
+              class="p-1.5 text-amber-700 hover:bg-amber-100 rounded-lg transition-colors">
               <lucide-icon [img]="XIcon" class="w-4 h-4"></lucide-icon>
             </button>
           </div>

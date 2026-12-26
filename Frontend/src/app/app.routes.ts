@@ -6,7 +6,6 @@ import { ItemDetailsComponent } from './pages/item-details/item-details.componen
 import { LoginComponent } from './pages/login/login.component';
 import { RegisterComponent } from './pages/register/register.component';
 import { AdminLoginComponent } from './pages/admin-login/admin-login.component';
-import { AdminDashboardComponent } from './pages/admin-dashboard/admin-dashboard.component';
 import { BookItemComponent } from './pages/book-item/book-item.component';
 import { SettingsComponent } from './pages/settings/settings.component';
 import { SupportComponent } from './pages/support/support.component';
@@ -25,7 +24,6 @@ import { GuestGuard } from './services/guest.guard';
 import { PasswordChange } from './pages/password-change/password-change';
 import { TicketsComponent } from './pages/tickets/tickets';
 import { UserProfileComponent } from './pages/user-profile/user-profile';
-import { UserGuide } from './pages/user-guide/user-guide';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
 
 export const routes: Routes = [
@@ -37,7 +35,7 @@ export const routes: Routes = [
   { path: 'verify-email', component: VerifyEmailComponent }, // No guard - accessible to both logged-in and guests
   { path: 'admin-login', component: AdminLoginComponent, canActivate: [GuestGuard] },
   // Admin routes (should require AdminAuthGuard)
-  { path: 'admin-dashboard', component: AdminDashboardComponent, canActivate: [AdminAuthGuard] },
+  { path: 'admin-dashboard', loadComponent: () => import('./pages/admin-dashboard/admin-dashboard.component').then(m => m.AdminDashboardComponent), canActivate: [AdminAuthGuard] },
   { path: 'item/:id', component: ItemDetailsComponent },
   // Protected routes (require AuthGuard)
   { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard] },
@@ -46,7 +44,7 @@ export const routes: Routes = [
   { path: 'book-item/:id', component: BookItemComponent, canActivate: [AuthGuard] },
   { path: 'settings', component: SettingsComponent, canActivate: [AuthGuard] },
   { path: 'support', component: SupportComponent, canActivate: [AuthGuard] },
-  { path: 'user-guide', component: UserGuide, canActivate: [AuthGuard] },
+  { path: 'user-guide', loadComponent: () => import('./pages/user-guide/user-guide').then(m => m.UserGuide), canActivate: [AuthGuard] },
   { path: 'add-item', component: AddItemComponent, canActivate: [AuthGuard] },
   { path: 'requests', component: RequestsComponent, canActivate: [AuthGuard] },
   { path: 'request/:id', component: RequestDetailsComponent, canActivate: [AuthGuard] },

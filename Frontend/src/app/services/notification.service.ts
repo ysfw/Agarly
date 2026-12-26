@@ -42,7 +42,6 @@ export class NotificationService {
     }
 
     private handleEvent(event: sseEvent) {
-        console.log('NotificationService received event:', event);
 
         switch (event.type) {
             case 'BOOKING_CREATED':
@@ -91,7 +90,6 @@ export class NotificationService {
                 break;
 
             default:
-                console.log('Unknown event type:', event.type);
         }
     }
 

@@ -2,7 +2,7 @@ import { Component, inject, NgZone, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { LucideAngularModule, Mail, Lock, Eye, EyeOff, AlertCircle, Loader2 } from 'lucide-angular';
+import { LucideAngularModule, Eye, EyeOff, AlertCircle, Loader2, ArrowLeft } from 'lucide-angular';
 import { ApiService } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
 import { environment } from '../../../environments/environment';
@@ -17,12 +17,11 @@ declare var google: any;
   styleUrl: './login.component.css',
 })
 export class LoginComponent implements OnInit {
-  readonly MailIcon = Mail;
-  readonly LockIcon = Lock;
   readonly EyeIcon = Eye;
   readonly EyeOffIcon = EyeOff;
   readonly AlertCircleIcon = AlertCircle;
   readonly LoaderIcon = Loader2;
+  readonly ArrowLeftIcon = ArrowLeft;
 
   showPassword = false;
   togglePassword() {
@@ -46,6 +45,7 @@ export class LoginComponent implements OnInit {
   googleAuthError = '';
   googleAuthLoading = false;
   googleScriptLoaded = false;
+  googleUnavailable = false;
 
   private router = inject(Router);
   private api = inject(ApiService);
@@ -63,12 +63,9 @@ export class LoginComponent implements OnInit {
         this.initGoogleLogin();
         return;
       }
-      // Wait 500ms before next retry
       await new Promise(resolve => setTimeout(resolve, 500));
     }
-    // After all retries failed
-    console.warn('Google Sign-In script failed to load after retries');
-    this.googleAuthError = 'Google Sign-In is currently unavailable. Please use email login.';
+    this.googleUnavailable = true;
   }
 
   initGoogleLogin() {
@@ -117,7 +114,6 @@ export class LoginComponent implements OnInit {
     this.api.sendToken(token).subscribe({
       next: (res: any) => {
         this.googleAuthLoading = false;
-        console.log('Login successful on backend', res);
         const jwtToken = res.Token || res.token || token;
         const verified = res.verified !== undefined ? res.verified : true; // Google users default to verified
         const username = res.username || '';
@@ -148,6 +144,7 @@ export class LoginComponent implements OnInit {
 
   // reactive validation
   ngOnChange(field: string) {
+    this.backendError = '';
     this.validateField(field);
   }
 
@@ -156,7 +153,7 @@ export class LoginComponent implements OnInit {
       case 'email':
         const email = this.formData.email.trim();
         if (!email) this.errors.email = 'Email is required';
-        else if (!/^[A-Za-z0-9.]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email))
+        else if (!/^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email))
           this.errors.email = 'Invalid email format';
         else this.errors.email = '';
         break;

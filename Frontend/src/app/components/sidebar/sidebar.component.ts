@@ -25,7 +25,7 @@ import { LucideAngularModule, Home, Grid3x3, User, Plus, Menu, X } from 'lucide-
     }
 
     <!-- Sidebar -->
-    <aside class="fixed lg:sticky top-0 left-0 h-screen bg-white border-r border-slate-200 z-40 transition-transform duration-300 w-64 flex flex-col"
+    <aside class="fixed lg:sticky top-0 left-0 h-screen bg-white border-r border-slate-200 z-40 transition-transform w-64 flex flex-col"
            [ngClass]="mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'">
       <!-- Logo -->
       <div class="p-6 border-b border-slate-200">

@@ -1,77 +1,90 @@
 <div class="min-h-screen w-full bg-surface">
-  <div class="max-w-3xl mx-auto px-6 py-8">
-    <div class="flex items-center gap-4 mb-8">
-      <button (click)="goBack()" class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-full"
-        aria-label="Go back">
-        <lucide-icon [img]="ArrowLeftIcon" class="w-5 h-5 text-brand-900"></lucide-icon>
+  <app-navbar-logged-in></app-navbar-logged-in>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+    <div class="flex items-center gap-3 mb-6">
+      <button type="button" (click)="goBack()" aria-label="Go back"
+        class="w-10 h-10 flex items-center justify-center bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors shrink-0">
+        <lucide-icon [img]="ArrowLeftIcon" class="w-4 h-4 text-slate-700"></lucide-icon>
       </button>
-      <h1 class="text-3xl font-bold text-brand-900">Request an Item</h1>
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Post an item request</h1>
+        <p class="text-sm text-slate-500">Describe what you need so neighbors can offer matching gear</p>
+      </div>
     </div>
-    <form (ngSubmit)="handleSubmit()" class="space-y-6">
-      <div class="bg-white rounded-2xl p-6 shadow-sm">
-        <h2 class="text-xl font-semibold text-brand-900 mb-4">What do you need?</h2>
-        <div class="space-y-4">
+
+    <form (ngSubmit)="handleSubmit()" class="space-y-5">
+      <section class="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+        <h2 class="text-base font-semibold text-slate-900">What do you need?</h2>
+
+        <div>
+          <label for="req-title" class="block text-sm font-medium text-slate-800 mb-1.5">Item name</label>
+          <input id="req-title" type="text" [(ngModel)]="formData.title" name="title"
+            placeholder="e.g., Pressure washer"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+            required />
+        </div>
+
+        <div>
+          <label for="req-category" class="block text-sm font-medium text-slate-800 mb-1.5">Category</label>
+          <select id="req-category" [(ngModel)]="formData.category" name="category"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 bg-white focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+            required>
+            <option value="">Select a category</option>
+            @for (category of categories; track category) {
+            <option [value]="category">{{ category }}</option>
+            }
+          </select>
+        </div>
+
+        <div>
+          <label for="req-description" class="block text-sm font-medium text-slate-800 mb-1.5">Description</label>
+          <textarea id="req-description" [(ngModel)]="formData.description" name="description"
+            placeholder="Explain what specs you need and how you plan to use it..." rows="4"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 resize-none"
+            required></textarea>
+        </div>
+      </section>
+
+      <section class="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+        <h2 class="text-base font-semibold text-slate-900">Dates &amp; timing</h2>
+
+        <div class="grid sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-sm font-semibold text-brand-900 mb-2">Item Name</label>
-            <input type="text" [(ngModel)]="formData.title" name="title" placeholder="e.g., Pressure Washer"
-              class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none text-brand-900"
+            <label for="req-start-date" class="block text-sm font-medium text-slate-800 mb-1.5">Start date</label>
+            <input id="req-start-date" type="date" [(ngModel)]="formData.startDate" name="startDate"
+              class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 tabular-nums"
               required />
           </div>
           <div>
-            <label class="block text-sm font-semibold text-brand-900 mb-2">Category</label>
-            <select [(ngModel)]="formData.category" name="category"
-              class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none text-brand-900"
-              required>
-              <option value="">Select a category</option>
-              @for (category of categories; track category) {
-              <option [value]="category">{{category}}</option>
-              }
-            </select>
-          </div>
-          <div>
-            <label class="block text-sm font-semibold text-brand-900 mb-2">Description</label>
-            <textarea [(ngModel)]="formData.description" name="description"
-              placeholder="Describe what you need and how you plan to use it..." rows="4"
-              class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none text-brand-900 resize-none"
-              required></textarea>
+            <label for="req-end-date" class="block text-sm font-medium text-slate-800 mb-1.5">End date</label>
+            <input id="req-end-date" type="date" [(ngModel)]="formData.endDate" name="endDate"
+              class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 tabular-nums"
+              required />
           </div>
         </div>
-      </div>
-      <div class="bg-white rounded-2xl p-6 shadow-sm">
-        <h2 class="text-xl font-semibold text-brand-900 mb-4">When do you need it?</h2>
-        <div class="space-y-4">
-          <div class="grid md:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-sm font-semibold text-brand-900 mb-2">Start Date</label>
-              <input type="date" [(ngModel)]="formData.startDate" name="startDate"
-                class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none text-brand-900"
-                required />
-            </div>
-            <div>
-              <label class="block text-sm font-semibold text-brand-900 mb-2">End Date</label>
-              <input type="date" [(ngModel)]="formData.endDate" name="endDate"
-                class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none text-brand-900"
-                required />
-            </div>
-          </div>
-          <div>
-            <label class="block text-sm font-semibold text-brand-900 mb-2">Urgency</label>
-            <select [(ngModel)]="formData.urgency" name="urgency"
-              class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-600 focus:outline-none text-brand-900">
-              <option value="flexible">Flexible - No rush</option>
-              <option value="soon">Soon - Within a week</option>
-              <option value="urgent">Urgent - ASAP</option>
-            </select>
-          </div>
+
+        <div>
+          <label for="req-urgency" class="block text-sm font-medium text-slate-800 mb-1.5">Urgency</label>
+          <select id="req-urgency" [(ngModel)]="formData.urgency" name="urgency"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 bg-white focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20">
+            <option value="flexible">Flexible — no rush</option>
+            <option value="soon">Soon — within a week</option>
+            <option value="urgent">Urgent — ASAP</option>
+          </select>
         </div>
-      </div>
-      <div class="flex gap-4">
+      </section>
+
+      <div class="flex gap-3">
         <button type="button" (click)="goBack()"
-          class="flex-1 px-6 py-4 bg-gray-200 text-brand-900 rounded-xl font-semibold hover:bg-gray-300 transition-colors">Cancel</button>
+          class="flex-1 px-4 py-2.5 bg-white border border-slate-300 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-50 transition-colors">
+          Cancel
+        </button>
         <button type="submit"
-          class="flex-1 px-6 py-4 bg-brand-600 text-white rounded-xl font-semibold hover:bg-brand-900 transition-colors shadow-md">Post
-          Request</button>
+          class="flex-1 px-4 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-semibold hover:bg-brand-700 transition-colors">
+          Post request
+        </button>
       </div>
     </form>
-  </div>
+  </main>
 </div>

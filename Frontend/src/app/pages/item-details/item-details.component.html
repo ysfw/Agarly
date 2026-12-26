@@ -1,198 +1,225 @@
-@if (item) {
-<div class="min-h-screen w-full bg-surface">
-  <div class="max-w-4xl mx-auto">
-    <!-- Image Gallery -->
-    <div class="bg-white relative">
-      <button (click)="goBack()"
-        class="absolute top-6 left-6 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md hover:bg-gray-50 z-10"
-        aria-label="Go back">
-        <lucide-icon [img]="ArrowLeftIcon" class="w-5 h-5 text-brand-900"></lucide-icon>
-      </button>
+<div class="min-h-screen w-full bg-surface pb-16">
+  @if (auth()) {
+  <app-navbar-logged-in></app-navbar-logged-in>
+  } @else {
+  <app-navbar></app-navbar>
+  }
+  @if (item) {
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6">
+    <button type="button" (click)="goBack()"
+      class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-brand-900 mb-5 transition-colors">
+      <lucide-icon [img]="ArrowLeftIcon" class="w-4 h-4"></lucide-icon>
+      <span>Back to listings</span>
+    </button>
 
-      <!-- Main Image -->
-      <img [src]="currentImage" [alt]="item.title" class="w-full h-96 object-contain bg-slate-800" />
+    <div class="grid lg:grid-cols-3 gap-6 items-start">
+      <!-- Left: Gallery & Details -->
+      <div class="lg:col-span-2 space-y-5">
+        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          @if (hasImages) {
+          <div class="relative bg-slate-100 aspect-[16/10]">
+            <img [src]="currentImage" [alt]="item.title" class="w-full h-full object-contain" />
 
-      <!-- Navigation Arrows (only if multiple images) -->
-      @if (hasMultipleImages) {
-      <button (click)="previousImage()"
-        class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/80 hover:bg-white rounded-full flex items-center justify-center shadow-md transition-all"
-        aria-label="Previous image">
-        <lucide-icon [img]="ChevronLeftIcon" class="w-6 h-6 text-brand-900"></lucide-icon>
-      </button>
-      <button (click)="nextImage()"
-        class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/80 hover:bg-white rounded-full flex items-center justify-center shadow-md transition-all"
-        aria-label="Next image">
-        <lucide-icon [img]="ChevronRightIcon" class="w-6 h-6 text-brand-900"></lucide-icon>
-      </button>
+            @if (hasMultipleImages) {
+            <button type="button" (click)="previousImage()"
+              class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow transition-colors"
+              aria-label="Previous image">
+              <lucide-icon [img]="ChevronLeftIcon" class="w-5 h-5 text-slate-900"></lucide-icon>
+            </button>
+            <button type="button" (click)="nextImage()"
+              class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow transition-colors"
+              aria-label="Next image">
+              <lucide-icon [img]="ChevronRightIcon" class="w-5 h-5 text-slate-900"></lucide-icon>
+            </button>
+            <div class="absolute bottom-3 right-3 bg-black/60 text-white px-2.5 py-1 rounded-md text-xs font-medium tabular-nums">
+              {{ currentImageIndex() + 1 }} / {{ totalImages }}
+            </div>
+            }
+          </div>
+          } @else {
+          <div class="h-56 sm:h-64 bg-slate-100 flex flex-col items-center justify-center gap-2 text-slate-400">
+            <lucide-icon [img]="ImageIcon" class="w-8 h-8"></lucide-icon>
+            <span class="text-xs font-medium text-slate-500">No photos provided</span>
+          </div>
+          }
 
-      <!-- Image Counter -->
-      <div class="absolute bottom-4 right-4 bg-black/50 text-white px-3 py-1 rounded-full text-sm font-medium">
-        {{ currentImageIndex() + 1 }} / {{ totalImages }}
-      </div>
+          @if (hasMultipleImages) {
+          <div class="px-4 py-3 flex gap-2 overflow-x-auto border-t border-slate-200">
+            @for (img of item.imageUrls; track img; let i = $index) {
+            <button type="button" (click)="goToImage(i)"
+              [attr.aria-label]="'View image ' + (i + 1)"
+              [class]="
+                'flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-colors ' +
+                (currentImageIndex() === i ? 'border-brand-600' : 'border-transparent opacity-65 hover:opacity-100')
+              ">
+              <img [src]="img" [alt]="'Thumbnail ' + (i + 1)" class="w-full h-full object-cover" />
+            </button>
+            }
+          </div>
+          }
+        </div>
 
-      <!-- Dot Indicators -->
-      <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-        @for (img of item.imageUrls; track img; let i = $index) {
-        <button (click)="goToImage(i)" [class]="
-              'w-2.5 h-2.5 rounded-full transition-all ' +
-              (currentImageIndex() === i ? 'bg-white scale-125' : 'bg-white/50 hover:bg-white/80')
-            " [attr.aria-label]="'Go to image ' + (i + 1)">
-        </button>
+        @if (item.description) {
+        <section class="bg-white border border-slate-200 rounded-xl p-6">
+          <h2 class="text-base font-semibold text-slate-900 mb-3">Description</h2>
+          <p class="text-sm text-slate-700 leading-relaxed max-w-[68ch]">
+            {{ item.description }}
+          </p>
+        </section>
+        }
+
+        @if (item.location) {
+        <section class="bg-white border border-slate-200 rounded-xl p-6">
+          <h2 class="text-base font-semibold text-slate-900 mb-3">Pickup area</h2>
+
+          @if (item.latitude && item.longitude) {
+          <div (click)="openMap()"
+            role="button"
+            tabindex="0"
+            (keydown.enter)="openMap()"
+            class="w-full h-64 rounded-lg overflow-hidden mb-4 border border-slate-200 relative z-0 cursor-pointer hover:opacity-95 transition-opacity"
+            title="Open in Google Maps">
+            <app-map-display [lat]="item.latitude" [lng]="item.longitude"></app-map-display>
+          </div>
+          } @else {
+          <div class="bg-surface border border-slate-200 rounded-lg h-48 flex items-center justify-center mb-4">
+            <div class="text-center">
+              <lucide-icon [img]="MapPinIcon" class="w-8 h-8 text-brand-600 mx-auto mb-2"></lucide-icon>
+              <p class="text-sm text-slate-800 font-medium">{{ item.location }}</p>
+            </div>
+          </div>
+          }
+
+          <div class="flex items-start gap-2.5 text-slate-600">
+            <lucide-icon [img]="MapPinIcon" class="w-4 h-4 text-brand-600 flex-shrink-0 mt-0.5"></lucide-icon>
+            <div>
+              <p class="text-sm font-medium text-slate-900">{{ item.location }}</p>
+              <p class="text-xs text-slate-500">Exact address is shared after your booking is accepted.</p>
+            </div>
+          </div>
+        </section>
         }
       </div>
-      }
-    </div>
 
-    <!-- Thumbnail Strip (if multiple images) -->
-    @if (hasMultipleImages) {
-    <div class="bg-white px-4 py-3 flex gap-2 overflow-x-auto">
-      @for (img of item.imageUrls; track img; let i = $index) {
-      <button (click)="goToImage(i)" [class]="
-            'flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-all ' +
-            (currentImageIndex() === i ? 'border-brand-600 shadow-md' : 'border-transparent opacity-70 hover:opacity-100')
-          ">
-        <img [src]="img" [alt]="'Image ' + (i + 1)" class="w-full h-full object-cover" />
-      </button>
-      }
-    </div>
-    }
+      <!-- Right: Booking Summary & Owner -->
+      <aside class="space-y-5 lg:sticky lg:top-6">
+        <div class="bg-white border border-slate-200 rounded-xl p-6">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <h1 class="text-xl font-bold text-slate-900 leading-snug">{{ item.title }}</h1>
+            <span class="shrink-0 px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+              {{ formatLabel(item.condition) }}
+            </span>
+          </div>
 
-    <div class="p-8">
-      <div class="flex items-start justify-between mb-6">
-        <div>
-          <h1 class="text-3xl font-bold text-brand-900 mb-2">{{ item.title }}</h1>
-          <div class="flex items-center gap-2 text-gray-600">
-            <lucide-icon [img]="MapPinIcon" class="w-4 h-4"></lucide-icon>
+          <div class="flex items-center gap-1.5 text-xs text-slate-500 mb-5">
+            <lucide-icon [img]="MapPinIcon" class="w-3.5 h-3.5"></lucide-icon>
             <span>{{ item.location }}</span>
           </div>
-          <div class="mt-2 text-xl font-bold text-brand-600">
-            {{ item.pricePerDay | currency:'EGP':'symbol-narrow' }} / {{ item.priceUnit }}
+
+          <div class="pt-4 pb-5 border-y border-slate-100 mb-5">
+            <div class="text-2xl font-extrabold text-slate-900 tabular-nums">
+              EGP {{ item.pricePerDay | number:'1.0-0' }}
+              <span class="text-sm font-normal text-slate-500">/ {{ item.priceUnit.toLowerCase() }}</span>
+            </div>
           </div>
-        </div>
-        <span class="px-4 py-2 bg-[#C6FF00] text-brand-900 rounded-full font-semibold">
-          {{ item.condition }}
-        </span>
-      </div>
 
-      @if (item.description) {
-      <div class="bg-white rounded-2xl p-6 shadow-sm mb-6">
-        <h2 class="text-xl font-semibold text-brand-900 mb-4">Description</h2>
-        <p class="text-gray-700 leading-relaxed">
-          {{ item.description }}
-        </p>
-      </div>
-      }
-
-      @if (item.location) {
-      <div class="bg-white rounded-2xl p-6 shadow-sm mb-6">
-        <h2 class="text-xl font-semibold text-brand-900 mb-4">Location</h2>
-
-        @if (item.latitude && item.longitude) {
-        <div (click)="openMap()"
-          class="w-full h-64 rounded-xl overflow-hidden mb-4 border border-slate-200 relative z-0 cursor-pointer hover:opacity-90 transition-opacity"
-          title="Open in Google Maps">
-          <app-map-display [lat]="item.latitude" [lng]="item.longitude"></app-map-display>
-        </div>
-        } @else {
-        <div class="bg-surface rounded-xl h-64 flex items-center justify-center mb-4">
-          <div class="text-center">
-            <lucide-icon [img]="MapPinIcon" class="w-12 h-12 text-brand-600 mx-auto mb-3"></lucide-icon>
-            <p class="text-brand-900 font-semibold mb-1">{{ item.location }}</p>
-          </div>
-        </div>
-        }
-
-        <div class="flex items-start gap-3 text-gray-700">
-          <lucide-icon [img]="MapPinIcon" class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5"></lucide-icon>
-          <div>
-            <p class="font-semibold text-brand-900 mb-1">General Area</p>
-            <p class="text-sm">Exact address will be shared after request is accepted</p>
-          </div>
-        </div>
-      </div>
-      }
-
-      @if (item.owner) {
-      <div class="bg-white rounded-2xl p-6 shadow-sm mb-6">
-        <h2 class="text-xl font-semibold text-brand-900 mb-4">Owner</h2>
-        <div (click)="viewOwnerProfile()"
-          class="flex items-center gap-4 cursor-pointer hover:bg-gray-50 -m-2 p-2 rounded-xl transition-colors">
-          @if (item.owner.profileImageUrl) {
-          <img [src]="item.owner.profileImageUrl" alt="Owner" class="w-16 h-16 rounded-full object-cover">
+          @if (!isOwner) {
+          <button type="button" (click)="navigateToBook()"
+            class="w-full px-5 py-3 bg-brand-600 text-white rounded-lg font-semibold text-sm hover:bg-brand-700 transition-colors">
+            Book now
+          </button>
           } @else {
-          <div
-            class="w-16 h-16 bg-[#90CAF9] rounded-full flex items-center justify-center text-2xl font-bold text-brand-600">
-            @if (item.owner.firstName) {
-            {{ item.owner.firstName.charAt(0) }}{{ item.owner.lastName?.charAt(0) || '' }}
-            } @else if (item.owner.name) {
-            {{ item.owner.name.charAt(0) }}
+            @if (canEdit) {
+            <button type="button" (click)="editItem()"
+              class="w-full px-5 py-3 bg-brand-600 text-white rounded-lg font-semibold text-sm hover:bg-brand-700 transition-colors inline-flex items-center justify-center gap-2">
+              <lucide-icon [img]="EditIcon" class="w-4 h-4"></lucide-icon>
+              <span>Edit item</span>
+            </button>
             } @else {
-            <lucide-icon [img]="UserIcon" class="w-8 h-8"></lucide-icon>
-            }
-          </div>
-          }
-          <div class="flex-1">
-            <div class="flex items-center gap-2">
-              <p class="font-semibold text-brand-900">
-                @if (item.owner.firstName) {
-                {{ item.owner.firstName }} {{ item.owner.lastName }}
-                } @else if (item.owner.name) {
-                {{ item.owner.name }}
-                } @else {
-                Unknown Owner
-                }
-              </p>
-              @if (item.owner.verified) {
-              <lucide-icon [img]="CheckCircleIcon" class="w-5 h-5 text-brand-600"></lucide-icon>
+            <div class="w-full px-4 py-3 bg-slate-100 text-slate-600 rounded-lg text-xs font-medium text-center">
+              @if (item.status === 'APPROVED') {
+                Approved listing — editing disabled
+              } @else if (item.status === 'REJECTED') {
+                Rejected listing — contact support
+              } @else {
+                Your listing
               }
             </div>
-            @if (item.owner.verified) {
-            <p class="text-sm text-gray-600">Address Verified</p>
             }
-            <p class="text-sm text-brand-600 mt-1">View Profile →</p>
-          </div>
-        </div>
-      </div>
-      }
-
-      <div class="flex gap-4">
-        @if (!isOwner) {
-        <!-- Non-owner: Show Book Now and Message buttons -->
-        <button (click)="navigateToBook()"
-          class="flex-1 px-6 py-4 bg-brand-600 text-white rounded-xl font-semibold text-lg hover:bg-brand-900 transition-colors shadow-md">
-          Book Now
-        </button>
-        <button (click)="router.navigate(['/chat/1'])"
-          class="px-6 py-4 bg-gray-200 text-brand-900 rounded-xl font-semibold hover:bg-gray-300 transition-colors flex items-center gap-2">
-          <lucide-icon [img]="MessageCircleIcon" class="w-5 h-5"></lucide-icon>
-          Message
-        </button>
-        } @else {
-        <!-- Owner: Show Edit button (if pending) or message (if approved) -->
-        @if (canEdit) {
-        <button (click)="editItem()"
-          class="flex-1 px-6 py-4 bg-brand-600 text-white rounded-xl font-semibold text-lg hover:bg-brand-900 transition-colors shadow-md flex items-center justify-center gap-2">
-          <lucide-icon [img]="EditIcon" class="w-5 h-5"></lucide-icon>
-          Edit Item
-        </button>
-        } @else {
-        <div class="flex-1 px-6 py-4 bg-gray-100 text-gray-600 rounded-xl font-semibold text-center">
-          @if (item.status === 'APPROVED') {
-          This item is approved and cannot be edited
-          } @else if (item.status === 'REJECTED') {
-          This item was rejected - contact support
-          } @else {
-          This is your item
           }
         </div>
+
+        @if (item.owner) {
+        <div class="bg-white border border-slate-200 rounded-xl p-5">
+          <h2 class="text-sm font-semibold text-slate-900 mb-3">Listed by</h2>
+          <button type="button" (click)="viewOwnerProfile()"
+            class="w-full text-left flex items-center gap-3 hover:bg-slate-50 -m-2 p-2 rounded-lg transition-colors">
+            @if (item.owner.profileImageUrl) {
+            <img [src]="item.owner.profileImageUrl" alt="Owner avatar" class="w-12 h-12 rounded-full object-cover shrink-0">
+            } @else {
+            <div class="w-12 h-12 bg-brand-100 rounded-full flex items-center justify-center text-base font-bold text-brand-700 shrink-0">
+              @if (item.owner.firstName) {
+              {{ item.owner.firstName.charAt(0) }}{{ item.owner.lastName?.charAt(0) || '' }}
+              } @else if (item.owner.name) {
+              {{ item.owner.name.charAt(0) }}
+              } @else {
+              <lucide-icon [img]="UserIcon" class="w-5 h-5"></lucide-icon>
+              }
+            </div>
+            }
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <p class="text-sm font-semibold text-slate-900 truncate">
+                  @if (item.owner.firstName) {
+                  {{ item.owner.firstName }} {{ item.owner.lastName }}
+                  } @else if (item.owner.name) {
+                  {{ item.owner.name }}
+                  } @else {
+                  Unknown Owner
+                  }
+                </p>
+                @if (item.owner.verified) {
+                <lucide-icon [img]="CheckCircleIcon" class="w-4 h-4 text-brand-600 shrink-0"></lucide-icon>
+                }
+              </div>
+              <p class="text-xs text-brand-600 font-medium mt-0.5">View profile</p>
+            </div>
+          </button>
+        </div>
         }
-        }
+      </aside>
+    </div>
+  </div>
+} @else {
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 animate-pulse" aria-busy="true" aria-label="Loading item details">
+    <div class="h-4 w-32 bg-slate-200 rounded mb-5"></div>
+    <div class="grid lg:grid-cols-3 gap-6 items-start">
+      <div class="lg:col-span-2 space-y-5">
+        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div class="aspect-[16/10] bg-slate-200"></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-6 space-y-3">
+          <div class="h-4 w-28 bg-slate-200 rounded"></div>
+          <div class="h-3 w-full bg-slate-100 rounded"></div>
+          <div class="h-3 w-5/6 bg-slate-100 rounded"></div>
+        </div>
+      </div>
+      <div class="space-y-5">
+        <div class="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+          <div class="h-6 w-3/4 bg-slate-200 rounded"></div>
+          <div class="h-3 w-1/2 bg-slate-100 rounded"></div>
+          <div class="h-8 w-1/2 bg-slate-200 rounded my-4"></div>
+          <div class="h-11 w-full bg-slate-200 rounded-lg"></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-5 flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-slate-200 shrink-0"></div>
+          <div class="space-y-2 flex-1">
+            <div class="h-4 w-2/3 bg-slate-200 rounded"></div>
+            <div class="h-3 w-1/3 bg-slate-100 rounded"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-</div>
-} @else {
-<div class="min-h-screen w-full bg-surface flex items-center justify-center">
-  <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-600"></div>
-</div>
 }
+</div>

@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { LucideAngularModule, ArrowLeft, Camera, Upload, Link, Loader2, Check, X } from 'lucide-angular';
 import { ProfileApiService, UserProfileDTO } from '../../services/profile-api.service';
+import { NavbarLoggedInComponent } from '../../components/navbar-logged-in/navbar-logged-in.component';
 
 @Component({
   selector: 'app-edit-profile',
   standalone: true,
-  imports: [FormsModule, LucideAngularModule, CommonModule],
+  imports: [FormsModule, LucideAngularModule, CommonModule, NavbarLoggedInComponent],
   templateUrl: './edit-profile.component.html',
   styleUrl: './edit-profile.component.css'
 })

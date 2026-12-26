@@ -1,7 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { LucideAngularModule, Mail, Lock, Eye, EyeOff, Shield, Loader2 } from 'lucide-angular';
+import { CommonModule } from '@angular/common';
+import { LucideAngularModule, Eye, EyeOff, Shield, Loader2, ArrowLeft, AlertCircle } from 'lucide-angular';
 import { AdminService } from '../../services/admin.service';
 import { HttpErrorResponse } from '@angular/common/http';
 
@@ -9,17 +10,17 @@ import { HttpErrorResponse } from '@angular/common/http';
 @Component({
   selector: 'app-admin-login',
   standalone: true,
-  imports: [FormsModule, RouterLink, LucideAngularModule],
+  imports: [CommonModule, FormsModule, RouterLink, LucideAngularModule],
   templateUrl: './admin-login.component.html',
   styleUrl: './admin-login.component.css'
 })
 export class AdminLoginComponent {
   readonly ShieldIcon = Shield;
-  readonly MailIcon = Mail;
-  readonly LockIcon = Lock;
   readonly EyeIcon = Eye;
   readonly EyeOffIcon = EyeOff;
   readonly LoaderIcon = Loader2;
+  readonly ArrowLeftIcon = ArrowLeft;
+  readonly AlertCircleIcon = AlertCircle;
 
   showPassword = false;
   togglePassword() {
@@ -42,6 +43,7 @@ export class AdminLoginComponent {
   private adminService = inject(AdminService);
 
   ngOnChange(field: string) {
+    this.backendError = '';
     this.validateField(field);
   }
 
@@ -50,7 +52,7 @@ export class AdminLoginComponent {
       case 'email':
         const email = this.formData.email.trim();
         if (!email) this.errors.email = 'Email is required';
-        else if (!/^[A-Za-z0-9.]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email))
+        else if (!/^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email))
           this.errors.email = 'Invalid email format';
         else this.errors.email = '';
         break;
@@ -79,7 +81,6 @@ export class AdminLoginComponent {
     // Use AdminService for admin authentication
     this.adminService.login(this.formData).subscribe({
       next: (res) => {
-        console.log("Admin login successful");
         this.loading = false;
         // Navigate to admin dashboard
         this.router.navigate(['/admin-dashboard'], { replaceUrl: true });

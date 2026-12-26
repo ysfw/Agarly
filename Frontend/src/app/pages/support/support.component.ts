@@ -1,25 +1,23 @@
-import { Component, ElementRef, ViewChild, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { LucideAngularModule, ArrowLeft, HelpCircle, MessageCircle, BookOpen, Mail, Send } from 'lucide-angular';
+import { LucideAngularModule, ArrowLeft, BookOpen, Ticket, ChevronDown, Send } from 'lucide-angular';
 import { SupportService } from '../../services/support.service';
+import { NavbarLoggedInComponent } from '../../components/navbar-logged-in/navbar-logged-in.component';
 
 @Component({
   selector: 'app-support',
   standalone: true,
-  imports: [CommonModule, FormsModule, LucideAngularModule],
+  imports: [CommonModule, FormsModule, LucideAngularModule, NavbarLoggedInComponent],
   templateUrl: './support.component.html',
   styleUrl: './support.component.css'
 })
 export class SupportComponent {
-  @ViewChild('faqSection') faqSection?: ElementRef<HTMLElement>;
-
   readonly ArrowLeftIcon = ArrowLeft;
-  readonly HelpCircleIcon = HelpCircle;
-  readonly MessageCircleIcon = MessageCircle;
   readonly BookOpenIcon = BookOpen;
-  readonly MailIcon = Mail;
+  readonly TicketIcon = Ticket;
+  readonly ChevronDownIcon = ChevronDown;
   readonly SendIcon = Send;
 
   subject = '';
@@ -37,10 +35,6 @@ export class SupportComponent {
 
   openUserGuide() {
     this.router.navigate(['/user-guide']);
-  }
-
-  scrollToFaq() {
-    this.faqSection?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   handleSubmit(form: NgForm) {

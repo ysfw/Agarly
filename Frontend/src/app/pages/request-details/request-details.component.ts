@@ -6,11 +6,12 @@ import { LucideAngularModule, ArrowLeft, Calendar, User, CheckCircle } from 'luc
 import { ModalService } from '../../services/modal.service';
 import { ItemRequestService, ItemRequest } from '../../services/item-request.service';
 import { OfferService, Offer } from '../../services/offer.service';
+import { NavbarLoggedInComponent } from '../../components/navbar-logged-in/navbar-logged-in.component';
 
 @Component({
   selector: 'app-request-details',
   standalone: true,
-  imports: [CommonModule, FormsModule, LucideAngularModule],
+  imports: [CommonModule, FormsModule, LucideAngularModule, NavbarLoggedInComponent],
   templateUrl: './request-details.component.html',
   styleUrl: './request-details.component.css'
 })

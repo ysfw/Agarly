@@ -99,7 +99,6 @@ export class AdminService {
             tap(response => {
                 // Backend returns "Token" with capital T
                 const token = response.Token;
-                console.log('Admin token received:', token ? 'yes' : 'no');
                 localStorage.setItem('adminToken', token);
                 this.adminToken.set(token);
                 this.isAdminLoggedIn.set(true);
@@ -108,14 +107,12 @@ export class AdminService {
     }
 
     logout(): void {
-        console.log('AdminService: Logging out admin');
         localStorage.removeItem('adminToken');
         localStorage.removeItem('isAuthenticated'); // Clear any shared auth state
         this.adminToken.set(null);
         this.isAdminLoggedIn.set(false);
         // Force navigation and reload to ensure clean state
         this.router.navigate(['/admin-login']).then(() => {
-            console.log('AdminService: Navigated to admin login');
         });
     }
 

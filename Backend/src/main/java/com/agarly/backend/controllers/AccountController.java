@@ -92,7 +92,7 @@ public class AccountController {
             return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
         }
 
-        String token = jwtService.generateToken(admin.getEmail());
+        String token = jwtService.generateToken(admin.getEmail(), "ADMIN");
         log.info("Admin login successful");
         return ResponseEntity.ok(new JWTResponse(token, true, admin.getEmail(), admin.getEmail()));
     }

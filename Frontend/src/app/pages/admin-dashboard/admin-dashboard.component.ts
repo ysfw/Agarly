@@ -285,7 +285,6 @@ export class AdminDashboardComponent implements OnInit {
         this.sseSubscription = this.eventService.getEvents().subscribe({
             next: (event) => {
                 if (event) {
-                    console.log('Admin Dashboard received event:', event.type);
 
                     if (event.type === 'ITEM_CREATED') {
                         // New item posted -> refresh pending posts & stats
@@ -500,13 +499,10 @@ export class AdminDashboardComponent implements OnInit {
             return post.imageUrls[0];
         }
         // Default placeholder image
-        return 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=100&h=100&fit=crop';
+        return '/placeholder-item.svg';
     }
 
     banUser(user: any): void {
-        console.log('banUser called with user:', user);
-        console.log('User ID:', user?.id);
-        console.log('User object keys:', Object.keys(user || {}));
 
         if (!user || !user.id) {
             this.modalService.alert('Error: User ID is missing', 'Error');
@@ -522,10 +518,8 @@ export class AdminDashboardComponent implements OnInit {
             'Confirm Ban User'
         ).then((confirmed) => {
             if (confirmed) {
-                console.log('Executing ban for user ID:', user.id);
                 this.adminService.banUser(user.id).subscribe({
                     next: (response) => {
-                        console.log('Ban successful:', response);
                         this.modalService.alert(`User ${userName} has been banned successfully`, 'Success');
                         // Reload users
                         this.adminService.getUsers().subscribe({
@@ -548,10 +542,8 @@ export class AdminDashboardComponent implements OnInit {
             return;
         }
 
-        console.log('Unbanning user with ID:', userId);
         this.adminService.unbanUser(userId).subscribe({
             next: (response) => {
-                console.log('Unban successful:', response);
                 this.modalService.alert('User has been unbanned successfully', 'Success');
                 // Reload users
                 this.adminService.getUsers().subscribe({
@@ -569,7 +561,16 @@ export class AdminDashboardComponent implements OnInit {
         this.router.navigate(['/user', userId]);
     }
 
-    logout(): void {
-        this.adminService.logout();
+    async logout(): Promise<void> {
+        const confirmed = await this.modalService.show({
+            title: 'Log out?',
+            message: 'Are you sure you want to leave the admin portal?',
+            confirmText: 'Log out',
+            cancelText: 'Cancel',
+            showCancel: true,
+        });
+        if (confirmed) {
+            this.adminService.logout();
+        }
     }
 }

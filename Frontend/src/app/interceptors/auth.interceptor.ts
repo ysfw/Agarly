@@ -46,10 +46,8 @@ export const authInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, ne
                     const hasUserToken = !!authService.getToken();
 
                     if (hasAdminToken) {
-                        console.log('Logging out admin due to 401');
                         adminService.logout();
                     } else if (hasUserToken) {
-                        console.log('Logging out regular user due to 401');
                         authService.logout();
                     }
                 }
@@ -61,11 +59,9 @@ export const authInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, ne
 
                 // Only logout if user is authenticated (to avoid logout loop on login page)
                 if (adminService.isAuthenticated()) {
-                    console.log('Backend unreachable - Logging out admin');
                     modalService.alert('Cannot connect to server. You will be logged out.', 'Connection Error')
                         .then(() => adminService.logout());
                 } else if (authService.isAuthenticated()) {
-                    console.log('Backend unreachable - Logging out regular user');
                     modalService.alert('Cannot connect to server. You will be logged out.', 'Connection Error')
                         .then(() => authService.logout());
                 }

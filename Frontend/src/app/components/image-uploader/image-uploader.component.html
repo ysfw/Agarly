@@ -6,7 +6,7 @@
             <img [src]="image" [alt]="'Upload ' + (i + 1)"
                 class="w-full h-full object-cover rounded-xl shadow-sm border-2 border-gray-100" />
             <button type="button" (click)="removeImage(i)"
-                class="absolute top-2 right-2 w-7 h-7 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600 opacity-0 group-hover:opacity-100 transition-all shadow-md hover:scale-110">
+                class="absolute top-2 right-2 w-7 h-7 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600 opacity-0 group-hover:opacity-100 transition-colors duration-150 shadow-md">
                 <lucide-icon [img]="XIcon" class="w-4 h-4"></lucide-icon>
             </button>
         </div>
@@ -15,7 +15,7 @@
         <!-- Drop Zone (only if can add more) -->
         @if (canAddMore) {
         <label (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)" (drop)="onDrop($event)" [class]="
-                'aspect-square border-2 border-dashed rounded-xl flex flex-col items-center justify-center cursor-pointer transition-all group ' +
+                'aspect-square border-2 border-dashed rounded-xl flex flex-col items-center justify-center cursor-pointer transition-colors duration-150 group ' +
                 (isDragOver ? 'border-brand-600 bg-brand-50 scale-105' : 'border-gray-300 hover:border-brand-600 hover:bg-gray-50')
             ">
             @if (isUploading) {

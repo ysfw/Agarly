@@ -7,13 +7,14 @@ import { LucideAngularModule, ArrowLeft, CreditCard, Lock, Wallet, Check, Smartp
 import { PaymentApiService, InitiatePaymentRequest, InitiatePaymentResponse } from '../../services/payment-api.service';
 import { UserService } from '../../services/user.service';
 import { ModalService } from '../../services/modal.service';
+import { NavbarLoggedInComponent } from '../../components/navbar-logged-in/navbar-logged-in.component';
 
 type PaymentMethodType = 'CARD' | 'WALLET' | 'FAWRY' | 'INTERNAL_WALLET';
 
 @Component({
   selector: 'app-payment',
   standalone: true,
-  imports: [FormsModule, LucideAngularModule, CommonModule],
+  imports: [FormsModule, LucideAngularModule, CommonModule, NavbarLoggedInComponent],
   templateUrl: './payment.component.html',
   styleUrl: './payment.component.css'
 })

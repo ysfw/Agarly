@@ -3,12 +3,16 @@ import { CommonModule, Location } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UserService, UserProfile } from '../../services/user.service';
 import { Item } from '../../models/item.model';
-import { LucideAngularModule, User, MapPin, Calendar, Package, Star, Loader2, ShieldAlert, BadgeCheck, Lock } from 'lucide-angular';
+import { AuthService } from '../../services/auth.service';
+import { NavbarComponent } from '../../components/navbar/navbar.component';
+import { NavbarLoggedInComponent } from '../../components/navbar-logged-in/navbar-logged-in.component';
+import { ItemCardComponent } from '../../components/item-card/item-card.component';
+import { LucideAngularModule, User, MapPin, Calendar, Package, Star, Loader2, ShieldAlert, BadgeCheck, Lock, ArrowLeft } from 'lucide-angular';
 
 @Component({
   selector: 'app-user-profile',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule],
+  imports: [CommonModule, LucideAngularModule, NavbarComponent, NavbarLoggedInComponent, ItemCardComponent],
   templateUrl: './user-profile.html',
   styleUrl: './user-profile.css'
 })
@@ -17,6 +21,7 @@ export class UserProfileComponent implements OnInit {
   private router = inject(Router);
   private userService = inject(UserService);
   private location = inject(Location);
+  auth = inject(AuthService).isLoggedIn;
 
   // Icons
   readonly UserIcon = User;
@@ -28,6 +33,7 @@ export class UserProfileComponent implements OnInit {
   readonly ShieldAlertIcon = ShieldAlert;
   readonly BadgeCheckIcon = BadgeCheck;
   readonly LockIcon = Lock;
+  readonly ArrowLeftIcon = ArrowLeft;
 
   // State
   profile = signal<UserProfile | null>(null);

@@ -2,7 +2,7 @@ import { Component, inject, OnInit, OnDestroy, HostListener, signal } from '@ang
 import { CommonModule } from '@angular/common';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { LucideAngularModule, Calendar, User, Wallet, TrendingUp, TrendingDown, ArrowUpRight, ArrowDownLeft, Clock, CreditCard, ChevronRight, Package, Eye, Edit, Trash2, AlertCircle, CheckCircle, XCircle, Plus, Mail, ShoppingBag, ArrowRightLeft, Settings, LogOut, Star } from 'lucide-angular';
+import { LucideAngularModule, Calendar, User, Wallet, TrendingUp, TrendingDown, ArrowUpRight, ArrowDownLeft, Clock, CreditCard, ChevronRight, Package, Eye, Edit, Trash2, AlertCircle, CheckCircle, XCircle, Plus, Mail, ShoppingBag, ArrowRightLeft, Settings, LogOut, Star, Send, X } from 'lucide-angular';
 import { NavbarLoggedInComponent } from '../../components/navbar-logged-in/navbar-logged-in.component';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { AuthService } from '../../services/auth.service';
@@ -56,9 +56,13 @@ export class DashboardComponent implements OnInit, OnDestroy {
   readonly TrashIcon = Trash2;
   readonly AlertIcon = AlertCircle;
   readonly CheckIcon = CheckCircle;
+  readonly CheckCircleIcon = CheckCircle;
   readonly XIcon = XCircle;
+  readonly CloseIcon = X;
   readonly PlusIcon = Plus;
   readonly MailIcon = Mail;
+  readonly ShoppingBagIcon = ShoppingBag;
+  readonly SendIcon = Send;
 
   // State - using real API data
   transactions = signal<Transaction[]>([]);
@@ -101,7 +105,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.sseSubscription = this.eventService.getEvents().subscribe({
       next: (event) => {
         if (event && (event.type === SSE_EVENT_TYPES.ITEM_APPROVED || event.type === SSE_EVENT_TYPES.ITEM_REJECTED)) {
-          console.log('Item status changed, refreshing dashboard...');
           // Refresh items to reflect status change (e.g. pending -> approved)
           this.loadMyItems();
           this.loadPendingItems();
@@ -116,7 +119,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
         this.loading.set(true);
         this.paymentService.verifyPayment(params).subscribe({
           next: (res) => {
-            console.log('Payment verified:', res);
             // Clear query params to prevent re-verification on reload
             this.router.navigate([], {
               relativeTo: this.route,
@@ -684,7 +686,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
       this.reviewService.addUserReview(borrowerId, stars).subscribe({
         next: () => {
-          console.log('Review submitted successfully');
           if (itemId) {
             this.removeLentItemFromUi(itemId);
             this.markAsReturned({ id: itemId } as Item, { skipConfirm: true, skipStatusUpdate: true });

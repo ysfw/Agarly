@@ -75,7 +75,6 @@ export class AuthService {
 
   isAuthenticated(): boolean {
     const isAuth = localStorage.getItem('isAuthenticated');
-    console.log('AuthService.isAuthenticated() checking:', isAuth);
     return isAuth === 'true';
   }
 

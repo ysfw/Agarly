@@ -1,8 +1,8 @@
 import { Component, signal, computed, effect, ViewChildren, QueryList, AfterViewInit, ElementRef, inject, NgZone, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
-import { LucideAngularModule, Mail, ArrowLeft, Check, AlertCircle, Loader2 } from 'lucide-angular';
+import { Router, RouterLink } from '@angular/router';
+import { LucideAngularModule, Mail, ArrowLeft, ArrowRight, Check, AlertCircle, Loader2 } from 'lucide-angular';
 import { AuthService } from 'src/app/services/auth.service';
 import { ApiService } from 'src/app/services/api.service';
 import { UserDTO } from 'src/app/models/user';
@@ -11,7 +11,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 @Component({
   selector: 'app-verify-email',
   standalone: true,
-  imports: [CommonModule, FormsModule, LucideAngularModule],
+  imports: [CommonModule, FormsModule, RouterLink, LucideAngularModule],
   templateUrl: 'verify-email.component.html'
 })
 export class VerifyEmailComponent implements AfterViewInit, OnInit {
@@ -19,6 +19,7 @@ export class VerifyEmailComponent implements AfterViewInit, OnInit {
 
   readonly MailIcon = Mail;
   readonly ArrowLeftIcon = ArrowLeft;
+  readonly ArrowRightIcon = ArrowRight;
   readonly CheckIcon = Check;
   readonly AlertIcon = AlertCircle;
   readonly LoaderIcon = Loader2;
@@ -37,6 +38,7 @@ export class VerifyEmailComponent implements AfterViewInit, OnInit {
   successMessage = signal('');
   errorMessage = signal('');
   isResending = signal(false);
+  isVerifying = signal(false);
 
   isOtpComplete = computed(() => {
     return this.otpDigits().every(digit => digit !== '');
@@ -66,7 +68,6 @@ export class VerifyEmailComponent implements AfterViewInit, OnInit {
   ngOnInit(): void {
     // Redirect if user is already verified
     if (this.authService.isLoggedIn() && this.authService.isVerified()) {
-      console.log('User already verified, redirecting to profile');
       this.router.navigate(['/profile'], { replaceUrl: true });
       return;
     }
@@ -187,17 +188,17 @@ export class VerifyEmailComponent implements AfterViewInit, OnInit {
   }
 
   verifyEmail(): void {
-    if (!this.isOtpComplete()) return;
+    if (!this.isOtpComplete() || this.isVerifying()) return;
 
+    this.isVerifying.set(true);
     this.successMessage.set('');
     this.errorMessage.set('');
 
     const code = this.otpDigits().join('');
-    console.log('Verifying code:', code);
 
     this.apiService.sendOTP(this.email(), code).subscribe({
       next: (response: any) => {
-        console.log(response)
+        this.isVerifying.set(false);
         const message = response?.status || response?.message || 'Email verified successfully!';
         this.successMessage.set(message);
 
@@ -216,6 +217,7 @@ export class VerifyEmailComponent implements AfterViewInit, OnInit {
         }, 2000);
       },
       error: (err: HttpErrorResponse) => {
+        this.isVerifying.set(false);
         const errorMsg = err.error?.status || err.error?.message || err.error || 'Verification failed. Please try again.';
         this.errorMessage.set(errorMsg);
       }
@@ -231,7 +233,6 @@ export class VerifyEmailComponent implements AfterViewInit, OnInit {
 
     this.apiService.resendOTP(this.email()).subscribe({
       next: (response: any) => {
-        console.log("OTP resent successfully:", response);
         const message = response?.status || response?.message || 'OTP sent successfully!';
         this.successMessage.set(message);
 
