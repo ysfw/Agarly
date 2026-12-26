@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
@@ -23,9 +24,9 @@ public class GlobalExceptionHandler {
         return buildProblem(HttpStatus.NOT_FOUND, "User Not Found", ex.getMessage());
     }
 
-    @ExceptionHandler(WrongPasswordException.class)
-    public ResponseEntity<ProblemDetail> handleWrongPassword(WrongPasswordException ex) {
-        return buildProblem(HttpStatus.UNAUTHORIZED, "Invalid Credentials", ex.getMessage());
+    @ExceptionHandler({ WrongPasswordException.class, BadCredentialsException.class })
+    public ResponseEntity<ProblemDetail> handleWrongPassword(RuntimeException ex) {
+        return buildProblem(HttpStatus.UNAUTHORIZED, "Invalid Credentials", "Invalid email or password");
     }
 
     @ExceptionHandler(IllegalArgumentException.class)

@@ -86,8 +86,8 @@ public class UserProfileService {
         if (PasswordEncoder.matches(oldPassword, hashedPassword)) {
             User user = userService.findByUsername(username);
             // Hash the new password before saving
-            user.setPassword(newPassword);
-            userService.save(user); // the hashing happens inside this
+            user.setPassword(PasswordEncoder.encode(newPassword));
+            userService.save(user);
         } else {
             throw new WrongPasswordException("The old password entered is wrong");
         }

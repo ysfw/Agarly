@@ -8,13 +8,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
 public class UserService {
-
-    private BCryptPasswordEncoder PasswordEncoder = new BCryptPasswordEncoder(12);
 
     @Autowired
     private UserRepository userRepository;
@@ -61,7 +58,6 @@ public class UserService {
     }
 
     public User save(User user) {
-        user.setPassword(PasswordEncoder.encode(user.getPassword()));
         return userRepository.save(user);
     }
 
@@ -79,7 +75,7 @@ public class UserService {
     // userRepository.deleteById(id);
     // }
 
-    @org.springframework.beans.factory.annotation.Value("${spring.security.oauth2.client.registration.google.client-id}")
+    @org.springframework.beans.factory.annotation.Value("${app.google.client-id:}")
     private String googleClientId;
 
     public User loginWithGoogle(String idTokenString) {

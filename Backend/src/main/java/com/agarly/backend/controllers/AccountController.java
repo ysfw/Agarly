@@ -53,6 +53,7 @@ public class AccountController {
             return ResponseEntity.ok(new StatusResponse("Verification code sent to email"));
         }
 
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
         user.setOtp(otp);
         userService.save(user);
         emailService.sendVerificationEmail(user.getEmail(), otp);

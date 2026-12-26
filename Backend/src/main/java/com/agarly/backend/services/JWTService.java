@@ -9,7 +9,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
-import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -24,23 +23,11 @@ public class JWTService {
         if (secretKey == null || secretKey.isBlank()) {
             throw new IllegalStateException("app.jwt.secret (JWT_SECRET) must be configured");
         }
-        byte[] keyBytes = decodeKeyBytes(secretKey);
+        byte[] keyBytes = Decoders.BASE64.decode(secretKey);
         if (keyBytes.length < 32) {
-            throw new IllegalStateException("app.jwt.secret must be at least 32 bytes (256 bits) for HS256");
+            throw new IllegalStateException("app.jwt.secret must decode to at least 32 bytes (256 bits) for HS256");
         }
         this.signingKey = Keys.hmacShaKeyFor(keyBytes);
-    }
-
-    private byte[] decodeKeyBytes(String secretKey) {
-        try {
-            byte[] decoded = Decoders.BASE64.decode(secretKey);
-            if (decoded.length >= 32) {
-                return decoded;
-            }
-        } catch (IllegalArgumentException ignored) {
-            // Treat non-Base64 secret as UTF-8 passphrase
-        }
-        return secretKey.getBytes(StandardCharsets.UTF_8);
     }
 
     public String generateToken(String username) {
