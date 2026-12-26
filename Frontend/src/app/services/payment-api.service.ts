@@ -1,19 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-
-export interface PaymentMethod {
-    id: number;
-    provider?: string;
-    displayName: string;
-    lastFourDigits: string;
-    cardType: string;
-    expiryMonth: number;
-    expiryYear: number;
-    phoneNumber?: string;
-    isDefault: boolean;
-    isActive: boolean;
-}
+import { environment } from '../../environments/environment';
 
 export interface Transaction {
     id: number;
@@ -23,13 +11,6 @@ export interface Transaction {
     description: string;
     createdAt: string;
     referenceNumber: string;
-}
-
-export interface ChargeRequest {
-    paymentMethodId: number;
-    amount: number;
-    bookingId?: number;
-    description: string;
 }
 
 export interface InitiatePaymentRequest {
@@ -57,7 +38,7 @@ export interface InitiatePaymentResponse {
 @Injectable({ providedIn: 'root' })
 export class PaymentApiService {
     private http = inject(HttpClient);
-    private baseUrl = 'http://localhost:8080/payments';
+    private baseUrl = `${environment.apiUrl}/payments`;
 
     initiatePayment(request: InitiatePaymentRequest): Observable<InitiatePaymentResponse> {
         return this.http.post<InitiatePaymentResponse>(`${this.baseUrl}/initiate`, request);
@@ -67,29 +48,8 @@ export class PaymentApiService {
         return `https://accept.paymob.com/api/acceptance/iframes/${iframeId}?payment_token=${paymentKey}`;
     }
 
-    getPaymentMethods(): Observable<PaymentMethod[]> {
-        return this.http.get<PaymentMethod[]>(`${this.baseUrl}/methods`);
-    }
-
-    addPaymentMethod(cardData: any): Observable<PaymentMethod> {
-        return this.http.post<PaymentMethod>(`${this.baseUrl}/methods`, cardData);
-    }
-
-    removePaymentMethod(id: number): Observable<void> {
-        return this.http.delete<void>(`${this.baseUrl}/methods/${id}`);
-    }
-
-    setDefaultPaymentMethod(id: number): Observable<PaymentMethod> {
-        return this.http.patch<PaymentMethod>(`${this.baseUrl}/methods/${id}/default`, {});
-    }
-
-    charge(request: ChargeRequest): Observable<Transaction> {
-        return this.http.post<Transaction>(`${this.baseUrl}/charge`, request);
-    }
-
-    verifyPayment(params: any): Observable<any> {
-        const url = `${this.baseUrl}/verify`;
-        return this.http.get<any>(url, { params });
+    verifyPayment(params: Record<string, string>): Observable<{ verified: boolean }> {
+        return this.http.get<{ verified: boolean }>(`${this.baseUrl}/verify`, { params });
     }
 
     getTransactionHistory(page: number = 0, size: number = 10): Observable<any> {

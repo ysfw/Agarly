@@ -36,28 +36,22 @@ public class AdminController {
 
     @GetMapping("/users")
     public ResponseEntity<List<PublicUserProfileDTO>> getAllUsers() {
-        List<User> users = adminService.getAllUsers();
-        // Convert to DTO to avoid exposing passwords/OTPs
-        List<PublicUserProfileDTO> userDTOs = users.stream()
-                .map(user -> {
-                    Long itemCount = itemRepository.countByOwner(user);
-                    return new PublicUserProfileDTO(user, itemCount);
-                })
-                .collect(Collectors.toList());
-        return ResponseEntity.ok(userDTOs);
+        return ResponseEntity.ok(toUserDTOs(adminService.getAllUsers()));
     }
 
     @GetMapping("/users/search")
     public ResponseEntity<List<PublicUserProfileDTO>> searchUsers(@RequestParam String q) {
-        List<User> users = adminService.searchUsers(q);
-        // Convert to DTO
-        List<PublicUserProfileDTO> userDTOs = users.stream()
-                .map(user -> {
-                    Long itemCount = itemRepository.countByOwner(user);
-                    return new PublicUserProfileDTO(user, itemCount);
-                })
+        return ResponseEntity.ok(toUserDTOs(adminService.searchUsers(q)));
+    }
+
+    private List<PublicUserProfileDTO> toUserDTOs(List<User> users) {
+        Map<Long, Long> itemCountsByOwner = itemRepository.countItemsGroupedByOwnerId().stream()
+                .collect(Collectors.toMap(
+                        row -> (Long) row[0],
+                        row -> (Long) row[1]));
+        return users.stream()
+                .map(user -> new PublicUserProfileDTO(user, itemCountsByOwner.getOrDefault(user.getId(), 0L)))
                 .collect(Collectors.toList());
-        return ResponseEntity.ok(userDTOs);
     }
 
     @PutMapping("/users/{userId}/ban")

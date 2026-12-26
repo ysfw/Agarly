@@ -32,9 +32,6 @@ public class Transaction {
     @ManyToOne
     private Booking booking;
 
-    @ManyToOne
-    private PaymentMethod paymentMethod;
-
     // Human-readable description
     private String description;
 

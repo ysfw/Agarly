@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface Offer {
     id?: number;
@@ -36,7 +37,7 @@ export interface Offer {
 })
 export class OfferService {
     private http = inject(HttpClient);
-    private apiUrl = 'http://localhost:8080/offers';
+    private apiUrl = `${environment.apiUrl}/offers`;
 
     addOffer(requestId: number, description: string): Observable<Offer> {
         return this.http.post<Offer>(`${this.apiUrl}/request/${requestId}`, { description });

@@ -6,6 +6,7 @@ import com.agarly.backend.models.User;
 import jakarta.validation.Valid;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -32,4 +33,7 @@ public interface ItemRepository extends JpaRepository<Item, Long>, JpaSpecificat
     Long countByBorrower(User borrower);
 
     Long countByOwnerId(Long ownerId);
+
+    @Query("SELECT i.owner.id, COUNT(i) FROM Item i WHERE i.owner IS NOT NULL GROUP BY i.owner.id")
+    List<Object[]> countItemsGroupedByOwnerId();
 }

@@ -10,12 +10,14 @@ import com.agarly.backend.models.User;
 import com.agarly.backend.repos.BookingRepository;
 import com.agarly.backend.repos.ItemRepository;
 import com.agarly.backend.repos.UserRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
 
+@Slf4j
 @Service
 public class BookingService {
     @Autowired
@@ -157,10 +159,7 @@ public class BookingService {
             if (paymentTx != null) {
                 paymentService.transferMoneyToOwner(paymentTx);
             } else {
-                // If no payment found (maybe free item or error?), we proceed but log it?
-                // Or maybe blocking is required? For now proceed. (TODO)
-                System.out.println(
-                        "Warning: No completed payment found for booking " + booking.getId() + " when approving.");
+                log.warn("No completed payment found for booking {} when approving", booking.getId());
             }
 
             booking.getItem().setBorrower(booking.getBorrower());

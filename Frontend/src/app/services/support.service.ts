@@ -2,6 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { AuthService } from './auth.service';
+import { environment } from '../../environments/environment';
 
 export interface SupportTicket {
   id: number;
@@ -15,7 +16,7 @@ export interface SupportTicket {
 export class SupportService {
   private http = inject(HttpClient);
   private authService = inject(AuthService);
-  private readonly baseUrl = 'http://localhost:8080/support/tickets';
+  private readonly baseUrl = `${environment.apiUrl}/support/tickets`;
 
   createTicket(subject: string, message: string): Observable<SupportTicket> {
     const token = this.authService.getToken();

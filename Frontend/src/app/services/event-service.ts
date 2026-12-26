@@ -4,12 +4,13 @@ import { AuthService } from './auth.service';
 import { map } from 'rxjs/operators';
 import { sseEvent } from '../models/sse-event.model';
 import { ActivatedRoute, Router } from '@angular/router';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class EventService {
-  private readonly streamUrl: string = 'http://localhost:8080/event-stream';
+  private readonly streamUrl: string = `${environment.apiUrl}/event-stream`;
   private readonly reconnnectionDelay: number = 5000
   private stopStream$ = new Subject<void>();
   private sseInitialized = false;

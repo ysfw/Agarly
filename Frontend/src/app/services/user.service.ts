@@ -2,6 +2,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Item } from '../models/item.model';
+import { environment } from '../../environments/environment';
 
 export interface UserProfile {
     id: number;
@@ -30,7 +31,7 @@ export interface UserProfile {
 })
 export class UserService {
     private http = inject(HttpClient);
-    private baseUrl = 'http://localhost:8080';
+    private baseUrl = `${environment.apiUrl}`;
 
     getUserProfile(id: number): Observable<UserProfile> {
         // The auth interceptor will automatically add the Authorization header if logged in

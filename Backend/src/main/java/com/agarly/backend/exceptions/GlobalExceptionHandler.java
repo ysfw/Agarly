@@ -44,6 +44,11 @@ public class GlobalExceptionHandler {
         return buildProblem(HttpStatus.FORBIDDEN, "Forbidden", "You do not have permission to perform this action");
     }
 
+    @ExceptionHandler(PaymentConfigurationException.class)
+    public ResponseEntity<ProblemDetail> handlePaymentConfig(PaymentConfigurationException ex) {
+        return buildProblem(HttpStatus.SERVICE_UNAVAILABLE, "Payment Unavailable", ex.getMessage());
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ProblemDetail> handleGeneralError(Exception ex) {
         log.error("Unhandled exception", ex);

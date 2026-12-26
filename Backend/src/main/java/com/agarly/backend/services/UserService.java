@@ -4,12 +4,14 @@ import com.agarly.backend.models.Enums.AuthProvider;
 import com.agarly.backend.models.LoginCredentials;
 import com.agarly.backend.models.User;
 import com.agarly.backend.repos.UserRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 public class UserService {
 
@@ -89,7 +91,7 @@ public class UserService {
             com.google.api.client.googleapis.auth.oauth2.GoogleIdToken idToken = verifier.verify(idTokenString);
             if (idToken != null) {
                 com.google.api.client.googleapis.auth.oauth2.GoogleIdToken.Payload payload = idToken.getPayload();
-                System.out.println(payload.toString());
+                log.debug("Verified Google ID token");
                 String email = payload.getEmail();
                 String firstName = (String) payload.get("given_name");
                 String lastName = (String) payload.get("family_name");
@@ -113,7 +115,7 @@ public class UserService {
                 return null;
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            log.warn("Google token verification failed: {}", e.getMessage());
             return null;
         }
     }

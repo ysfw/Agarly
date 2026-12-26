@@ -103,7 +103,7 @@ export class UserProfileComponent implements OnInit {
   }
 
   getItemImage(item: Item): string {
-    return item.imageUrls?.[0] || 'https://via.placeholder.com/200x150?text=No+Image';
+    return item.imageUrls?.[0] || '/placeholder-item.svg';
   }
 
   viewItem(itemId: number | undefined): void {

@@ -7,9 +7,11 @@ import com.agarly.backend.models.User;
 import com.agarly.backend.repos.ItemRepository;
 import com.agarly.backend.repos.ReviewRepository;
 import com.agarly.backend.repos.UserRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 public class ReviewService {
     @Autowired
@@ -32,7 +34,7 @@ public class ReviewService {
     }
 
     public void addUserReview(Long reviewerId, Long targetUserId, Double rating) {
-        System.out.println("Adding user review: reviewerId=" + reviewerId + ", targetUserId=" + targetUserId + ", rating=" + rating);
+        log.debug("Adding user review: reviewerId={}, targetUserId={}, rating={}", reviewerId, targetUserId, rating);
         User reviewer = userRepository.findById(reviewerId).orElseThrow(()->new RuntimeException("User not found"));
         User targetUser = userRepository.findById(targetUserId).orElseThrow(()->new RuntimeException("User not found"));
 

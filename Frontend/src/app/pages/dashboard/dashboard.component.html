@@ -92,7 +92,7 @@
         @for (item of myItems(); track item.id) {
         <div
           class="bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center gap-5 group">
-          <img [src]="item.imageUrls[0] || 'https://via.placeholder.com/100'" [alt]="item.title"
+          <img [src]="item.imageUrls[0] || '/placeholder-item.svg'" [alt]="item.title"
             class="w-24 h-24 rounded-xl object-cover shadow-md group-hover:scale-105 transition-transform" />
 
           <div class="flex-1 min-w-0">
@@ -147,7 +147,7 @@
         <div class="bg-white rounded-2xl p-5 shadow-sm border-l-4 transition-all duration-300"
           [ngClass]="item.status === 'REJECTED' ? 'border-l-red-500' : 'border-l-amber-500'">
           <div class="flex items-center gap-5">
-            <img [src]="item.imageUrls[0] || 'https://via.placeholder.com/80'" [alt]="item.title"
+            <img [src]="item.imageUrls[0] || '/placeholder-item.svg'" [alt]="item.title"
               class="w-20 h-20 rounded-xl object-cover shadow-md" />
 
             <div class="flex-1 min-w-0">
@@ -195,7 +195,7 @@
       @for (item of borrowedItems(); track item.id) {
       <div
         class="bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center gap-5 group">
-        <img [src]="item.imageUrls[0] || 'https://via.placeholder.com/80'" [alt]="item.title"
+        <img [src]="item.imageUrls[0] || '/placeholder-item.svg'" [alt]="item.title"
           class="w-20 h-20 rounded-xl object-cover shadow-md group-hover:scale-105 transition-transform" />
         <div class="flex-1 min-w-0">
           <h3 class="text-lg font-bold text-gray-800 mb-1 truncate">{{ item.title }}</h3>
@@ -233,7 +233,7 @@
       @for (item of lentItems(); track item.id) {
       <div
         class="bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center gap-5 group">
-        <img [src]="item.imageUrls[0] || 'https://via.placeholder.com/80'" [alt]="item.title"
+        <img [src]="item.imageUrls[0] || '/placeholder-item.svg'" [alt]="item.title"
           class="w-20 h-20 rounded-xl object-cover shadow-md group-hover:scale-105 transition-transform" />
         <div class="flex-1 min-w-0">
           <h3 class="text-lg font-bold text-gray-800 mb-1 truncate">{{ item.title }}</h3>
@@ -428,15 +428,6 @@
           </div>
           <p class="text-3xl font-bold text-gray-800">{{ totalSpent() | currency:'EGP':'symbol-narrow' }}</p>
         </div>
-      </div>
-
-      <div class="flex gap-4 mb-6">
-        <button (click)="navigateToPayment()"
-          class="flex items-center gap-2 px-5 py-3 bg-white rounded-xl shadow-sm hover:shadow-md transition-all font-semibold text-gray-700 hover:text-[#3949AB]">
-          <lucide-icon [img]="CreditCardIcon" class="w-5 h-5"></lucide-icon>
-          Payment Methods
-          <lucide-icon [img]="ChevronRightIcon" class="w-4 h-4"></lucide-icon>
-        </button>
       </div>
 
       <div class="bg-white rounded-2xl shadow-sm overflow-hidden">

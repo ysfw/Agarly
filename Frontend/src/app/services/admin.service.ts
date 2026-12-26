@@ -2,6 +2,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, tap, catchError, of } from 'rxjs';
 import { Router } from '@angular/router';
+import { environment } from '../../environments/environment';
 
 export interface AdminLoginCredentials {
     email: string;
@@ -75,7 +76,7 @@ export interface AdminSupportTicketDto {
 export class AdminService {
     private http = inject(HttpClient);
     private router = inject(Router);
-    private baseUrl = 'http://localhost:8080';
+    private baseUrl = `${environment.apiUrl}`;
 
     // Admin authentication state
     private adminToken = signal<string | null>(localStorage.getItem('adminToken'));

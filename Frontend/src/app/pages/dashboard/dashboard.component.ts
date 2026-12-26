@@ -76,9 +76,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
   returningItemId = signal<number | null>(null);
   returnedItemIds = signal<number[]>([]);
 
-  walletBalance = signal(125.50);
-  totalEarnings = signal(450.00);
-  totalSpent = signal(324.50);
+  walletBalance = signal(0);
+  totalEarnings = signal(0);
+  totalSpent = signal(0);
 
   loading = signal(false);
 
@@ -524,7 +524,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       }
     }
 
-    return 'https://via.placeholder.com/80';
+    return '/placeholder-item.svg';
   }
 
   canRespondToRequest(booking: Booking | null | undefined): boolean {
@@ -602,10 +602,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
     } else {
       this.modalService.alert('Borrower profile is unavailable for this request.', 'Profile Unavailable');
     }
-  }
-
-  navigateToPayment() {
-    this.router.navigate(['/payment-methods']);
   }
 
   // Review modal

@@ -6,6 +6,7 @@ import com.agarly.backend.models.User;
 import com.agarly.backend.models.UserPrincipal;
 import com.agarly.backend.repos.UserRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.HashMap;
 import java.util.Map;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/user/preferences")
 public class UserPreferencesController {
@@ -123,7 +125,7 @@ public class UserPreferencesController {
 
                         return new ResponseEntity<>(jsonData, headers, HttpStatus.OK);
                 } catch (Exception e) {
-                        e.printStackTrace(); // Log the error for debugging
+                        log.error("Failed to export user data", e);
                         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
                 }
         }

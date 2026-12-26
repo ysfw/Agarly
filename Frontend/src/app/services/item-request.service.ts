@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Offer } from './offer.service';
+import { environment } from '../../environments/environment';
 
 export interface ItemRequest {
     id?: number;
@@ -28,7 +29,7 @@ export interface ItemRequest {
 })
 export class ItemRequestService {
     private http = inject(HttpClient);
-    private apiUrl = 'http://localhost:8080/item-requests';
+    private apiUrl = `${environment.apiUrl}/item-requests`;
 
     getAllRequests(): Observable<ItemRequest[]> {
         return this.http.get<ItemRequest[]>(this.apiUrl);

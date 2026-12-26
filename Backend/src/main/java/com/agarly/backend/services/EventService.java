@@ -1,27 +1,26 @@
 package com.agarly.backend.services;
 
 import com.agarly.backend.models.SSE;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Sinks;
 
+@Slf4j
 @Service
 public class EventService {
-    //The Sink is the part allowing pushing data from code to the reactive stream (The flux)
     private final Sinks.Many<SSE> eventSink = Sinks.many().multicast().onBackpressureBuffer();
 
-    //The flux is the Observable that clients subscribe to (including SSE)
     public Flux<SSE> getEventStream() {
         return eventSink.asFlux();
     }
 
-    //the publisher that subscribers can publish event to
     public void publishEvent(SSE event) {
         Sinks.EmitResult result = eventSink.tryEmitNext(event);
-        System.out.println("EmitResult " + event);
-        if(result.isFailure()) {
-            System.err.println("Error while publishing event: " + event);
+        if (result.isFailure()) {
+            log.warn("Failed to publish SSE event {}: {}", event.getType(), result);
+        } else {
+            log.debug("Published SSE event {}", event.getType());
         }
     }
-
 }

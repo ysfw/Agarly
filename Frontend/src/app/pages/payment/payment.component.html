@@ -81,45 +81,11 @@
 
           <!-- Card Payment Section -->
           @if (selectedPaymentMethod() === 'CARD') {
-          <!-- Saved Cards -->
-          @if (savedCards().length > 0) {
-          <div class="space-y-3 mb-4">
-            @for (card of savedCards(); track card.id) {
-            <div (click)="selectCard(card.id)"
-              class="relative flex items-center gap-4 p-4 rounded-2xl border-2 cursor-pointer transition-all duration-300"
-              [ngClass]="selectedCardId() === card.id ? 'border-[#3949AB] bg-[#E8EAF6] shadow-lg shadow-[#E8EAF6]' : 'border-gray-100 hover:border-[#C5CAE9] hover:bg-gray-50'">
-              <div
-                class="w-14 h-10 bg-gradient-to-br from-slate-700 to-slate-900 rounded-lg flex items-center justify-center text-white text-xs font-bold">
-                {{ card.cardType }}
-              </div>
-              <div class="flex-1">
-                <p class="font-semibold text-gray-800">{{ card.displayName }}</p>
-                <p class="text-sm text-gray-500">Expires {{ card.expiryMonth }}/{{ card.expiryYear }}</p>
-              </div>
-              @if (card.isDefault) {
-              <span class="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-full">Default</span>
-              }
-              @if (selectedCardId() === card.id) {
-              <div class="w-8 h-8 bg-[#3949AB] rounded-full flex items-center justify-center">
-                <lucide-icon [img]="CheckIcon" class="w-4 h-4 text-white"></lucide-icon>
-              </div>
-              }
-              <button (click)="removeCard(card.id, $event)"
-                class="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors">
-                <lucide-icon [img]="TrashIcon" class="w-4 h-4"></lucide-icon>
-              </button>
-            </div>
-            }
+          <div class="p-4 bg-[#E8EAF6] rounded-2xl border border-[#C5CAE9]">
+            <p class="text-sm text-gray-700">
+              Card details are entered securely inside the hosted <strong>Paymob</strong> checkout form after clicking Pay.
+            </p>
           </div>
-          }
-
-          <!-- Add New Card Button -->
-          <button (click)="toggleAddCard()"
-            class="w-full flex items-center justify-center gap-2 p-4 rounded-2xl border-2 border-dashed transition-all duration-300"
-            [ngClass]="showAddCard() ? 'border-[#7986CB] bg-[#E8EAF6] text-[#3949AB]' : 'border-gray-200 text-gray-500 hover:border-[#9FA8DA] hover:text-[#3949AB] hover:bg-[#E8EAF6]'">
-            <lucide-icon [img]="PlusIcon" class="w-5 h-5"></lucide-icon>
-            <span class="font-semibold">{{ showAddCard() ? 'Cancel' : 'Add New Card' }}</span>
-          </button>
           }
 
           <!-- Vodafone Cash Section -->
@@ -148,59 +114,6 @@
           </div>
           }
         </div>
-
-        <!-- New Card Form (Only for CARD method) -->
-        @if (selectedPaymentMethod() === 'CARD' && showAddCard()) {
-        <div class="bg-white rounded-3xl p-6 shadow-lg shadow-[#E8EAF6]/50 animate-fadeIn">
-          <div class="flex items-center gap-3 mb-6">
-            <div
-              class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center">
-              <lucide-icon [img]="CreditCardIcon" class="w-5 h-5 text-white"></lucide-icon>
-            </div>
-            <h2 class="text-xl font-bold text-gray-800">Card Details</h2>
-          </div>
-
-          <div class="space-y-5">
-            <div>
-              <label class="block text-sm font-semibold text-gray-700 mb-2">Card Number</label>
-              <div class="relative">
-                <lucide-icon [img]="CreditCardIcon"
-                  class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
-                <input type="text" [value]="newCard.cardNumber" (input)="onCardNumberInput($event)"
-                  placeholder="1234 5678 9012 3456" maxlength="19"
-                  class="w-full pl-14 pr-4 py-4 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:ring-4 focus:ring-[#E8EAF6] outline-none transition-all text-gray-800 font-mono text-lg" />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-sm font-semibold text-gray-700 mb-2">Cardholder Name</label>
-              <input type="text" [(ngModel)]="newCard.cardName" placeholder="JOHN DOE"
-                class="w-full px-4 py-4 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:ring-4 focus:ring-[#E8EAF6] outline-none transition-all text-gray-800 uppercase tracking-wider" />
-            </div>
-
-            <div class="grid grid-cols-2 gap-4">
-              <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-2">Expiry Date</label>
-                <input type="text" [value]="newCard.expiryDate" (input)="onExpiryInput($event)" placeholder="MM/YY"
-                  maxlength="5"
-                  class="w-full px-4 py-4 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:ring-4 focus:ring-[#E8EAF6] outline-none transition-all text-gray-800 font-mono text-center text-lg" />
-              </div>
-              <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-2">CVV</label>
-                <input type="password" [(ngModel)]="newCard.cvv" placeholder="•••" maxlength="4"
-                  class="w-full px-4 py-4 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:ring-4 focus:ring-[#E8EAF6] outline-none transition-all text-gray-800 font-mono text-center text-lg tracking-widest" />
-              </div>
-            </div>
-
-            <label class="flex items-center gap-3 cursor-pointer group">
-              <input type="checkbox" [(ngModel)]="newCard.saveCard"
-                class="w-5 h-5 rounded border-2 border-gray-300 text-[#3949AB] focus:ring-[#3949AB] cursor-pointer" />
-              <span class="text-gray-600 group-hover:text-gray-800 transition-colors">Save card for future
-                payments</span>
-            </label>
-          </div>
-        </div>
-        }
 
         <!-- Fawry Reference Display -->
         @if (fawryReference()) {
@@ -291,7 +204,7 @@
           }
 
           <button (click)="handleSubmit()"
-            [disabled]="isProcessing() || (selectedPaymentMethod() === 'CARD' && !selectedCardId() && !showAddCard()) || (selectedPaymentMethod() === 'WALLET' && !walletPhoneNumber())"
+            [disabled]="isProcessing() || (selectedPaymentMethod() === 'WALLET' && !walletPhoneNumber())"
             class="w-full py-4 bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white rounded-2xl font-bold text-lg shadow-lg shadow-[#9FA8DA]/50 hover:shadow-xl hover:shadow-[#7986CB]/50 hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-lg flex items-center justify-center gap-2">
             @if (isProcessing()) {
             <div class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
