@@ -210,17 +210,12 @@ public class AchievementService {
      * Get all achievements for a user with their earned status
      */
     public List<AchievementDTO> getUserAchievements(Long userId) {
-        // Get all achievements
         List<Achievement> allAchievements = achievementRepository.findByHiddenFalse();
-
-        // Get user's earned achievements
         List<UserAchievement> userAchievements = userAchievementRepository.findByUserId(userId);
         Map<Long, UserAchievement> earnedMap = userAchievements.stream()
                 .collect(Collectors.toMap(ua -> ua.getAchievement().getId(), ua -> ua));
 
-        // Get user stats for progress calculation
-        User user = userRepository.findById(userId).orElse(null);
-        Map<String, Integer> progressMap = calculateProgress(userId);
+        Map<String, Integer> progressMap = loadProgress(userId, null).progressMap();
 
         List<AchievementDTO> result = new ArrayList<>();
         for (Achievement achievement : allAchievements) {
@@ -228,8 +223,7 @@ public class AchievementService {
                 result.add(AchievementDTO.fromUserAchievement(earnedMap.get(achievement.getId())));
             } else {
                 AchievementDTO dto = AchievementDTO.fromAchievement(achievement);
-                // Add progress info
-                Integer progress = progressMap.getOrDefault(achievement.getCode(), 0);
+                int progress = progressMap.getOrDefault(achievement.getCode(), 0);
                 dto.setCurrentProgress(progress);
                 if (achievement.getRequiredCount() > 0) {
                     dto.setProgressPercentage(Math.min(100, (progress * 100) / achievement.getRequiredCount()));
@@ -258,25 +252,24 @@ public class AchievementService {
                 .collect(Collectors.toList());
     }
 
+    private record ProgressSnapshot(Map<String, Integer> progressMap, Double avgRating, long reviewCount) {}
+
     /**
-     * Calculate current progress for each achievement type
+     * Compute achievement progress metrics once per request to avoid duplicate queries.
      */
-    private Map<String, Integer> calculateProgress(Long userId) {
+    private ProgressSnapshot loadProgress(Long userId, User loadedUser) {
         Map<String, Integer> progress = new HashMap<>();
 
-        // Count items shared
         long itemsShared = itemRepository.countByOwnerId(userId);
         progress.put("FIRST_SHARE", (int) Math.min(itemsShared, 1));
         progress.put("GOOD_NEIGHBOR", (int) itemsShared);
         progress.put("SUPER_SHARER", (int) itemsShared);
 
-        // For borrowing, we'd need a booking repository
-        // Using placeholder for now
+        // Borrowing milestone tracking requires a booking aggregate query not yet implemented
         progress.put("FIRST_BORROW", 0);
         progress.put("ECO_WARRIOR", 0);
         progress.put("COMMUNITY_CHAMPION", 0);
 
-        // Rating progress
         Double avgRating = reviewRepository.getAverageRatingForUser(userId);
         long reviewCount = reviewRepository.countByReviewedUserId(userId);
         if (avgRating != null && reviewCount >= 5) {
@@ -284,13 +277,12 @@ public class AchievementService {
             progress.put("FIVE_STAR", avgRating >= 5.0 ? 10 : (int) reviewCount);
         }
 
-        // Verification
-        User user = userRepository.findById(userId).orElse(null);
+        User user = loadedUser != null ? loadedUser : userRepository.findById(userId).orElse(null);
         if (user != null && Boolean.TRUE.equals(user.getVerified())) {
             progress.put("VERIFIED", 1);
         }
 
-        return progress;
+        return new ProgressSnapshot(progress, avgRating, reviewCount);
     }
 
     /**
@@ -300,23 +292,25 @@ public class AchievementService {
     public List<AchievementDTO> checkAndAwardAchievements(Long userId) {
         List<AchievementDTO> newlyEarned = new ArrayList<>();
         User user = userRepository.findById(userId).orElse(null);
-        if (user == null)
+        if (user == null) {
             return newlyEarned;
+        }
 
-        // Get all achievements
         List<Achievement> allAchievements = achievementRepository.findAll();
-        Map<String, Integer> progress = calculateProgress(userId);
+        Set<String> alreadyEarnedCodes = userAchievementRepository.findByUserId(userId).stream()
+                .map(ua -> ua.getAchievement().getCode())
+                .collect(Collectors.toSet());
+        ProgressSnapshot snapshot = loadProgress(userId, user);
+        List<UserAchievement> toSave = new ArrayList<>();
 
         for (Achievement achievement : allAchievements) {
-            // Skip if already earned
-            if (userAchievementRepository.existsByUserIdAndAchievementCode(userId, achievement.getCode())) {
+            if (alreadyEarnedCodes.contains(achievement.getCode())) {
                 continue;
             }
 
             boolean earned = false;
-            int currentProgress = progress.getOrDefault(achievement.getCode(), 0);
+            int currentProgress = snapshot.progressMap().getOrDefault(achievement.getCode(), 0);
 
-            // Check based on category
             switch (achievement.getCode()) {
                 case "FIRST_SHARE":
                 case "GOOD_NEIGHBOR":
@@ -331,11 +325,9 @@ public class AchievementService {
 
                 case "TOP_RATED":
                 case "FIVE_STAR":
-                    Double avgRating = reviewRepository.getAverageRatingForUser(userId);
-                    long reviewCount = reviewRepository.countByReviewedUserId(userId);
-                    earned = avgRating != null &&
-                            avgRating >= achievement.getRequiredValue() &&
-                            reviewCount >= achievement.getRequiredCount();
+                    earned = snapshot.avgRating() != null &&
+                            snapshot.avgRating() >= achievement.getRequiredValue() &&
+                            snapshot.reviewCount() >= achievement.getRequiredCount();
                     break;
 
                 case "VERIFIED":
@@ -354,9 +346,13 @@ public class AchievementService {
                         .currentProgress(currentProgress)
                         .notified(false)
                         .build();
-                userAchievementRepository.save(ua);
+                toSave.add(ua);
                 newlyEarned.add(AchievementDTO.fromUserAchievement(ua));
             }
+        }
+
+        if (!toSave.isEmpty()) {
+            userAchievementRepository.saveAll(toSave);
         }
 
         return newlyEarned;

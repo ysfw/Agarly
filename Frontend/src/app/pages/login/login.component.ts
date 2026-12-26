@@ -9,6 +9,9 @@ import { environment } from '../../../environments/environment';
 
 declare var google: any;
 
+let gsiInitialized = false;
+let activeGsiCallback: ((resp: any) => void) | null = null;
+
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -70,12 +73,16 @@ export class LoginComponent implements OnInit {
 
   initGoogleLogin() {
     try {
-      google.accounts.id.initialize({
-        client_id: environment.googleClientId,
-        callback: (resp: any) => this.handleCredentialResponse(resp),
-        auto_select: false,
-        cancel_on_tap_outside: true
-      });
+      activeGsiCallback = (resp: any) => this.handleCredentialResponse(resp);
+      if (!gsiInitialized) {
+        google.accounts.id.initialize({
+          client_id: environment.googleClientId,
+          callback: (resp: any) => activeGsiCallback?.(resp),
+          auto_select: false,
+          cancel_on_tap_outside: true
+        });
+        gsiInitialized = true;
+      }
 
       const btnContainer = document.getElementById('google-button');
       if (btnContainer) {

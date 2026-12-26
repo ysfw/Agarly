@@ -62,26 +62,28 @@ public class AccountController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<JWTResponse> login(@RequestBody LoginCredentials user) {
-        if (!userService.existsByEmail(user.getEmail())) {
+    public ResponseEntity<JWTResponse> login(@RequestBody LoginCredentials credentials) {
+        User existingUser = userService.findByEmail(credentials.getEmail());
+        if (existingUser == null) {
             log.debug("Login rejected: unknown email");
             return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
         }
 
-        User existingUser = userService.findByEmail(user.getEmail());
-        if (existingUser != null && Boolean.TRUE.equals(existingUser.getBlocked())) {
+        if (Boolean.TRUE.equals(existingUser.getBlocked())) {
             return new ResponseEntity<>(HttpStatus.FORBIDDEN);
         }
 
-        String jwtToken = userService.verify(user);
-        if (!"Fail".equals(jwtToken) && existingUser != null) {
-            boolean isVerified = Boolean.TRUE.equals(existingUser.getVerified());
-            return ResponseEntity.ok(new JWTResponse(
-                    jwtToken, isVerified, existingUser.getUsername(), existingUser.getEmail()));
+        if (Boolean.FALSE.equals(existingUser.getActivated())
+                || existingUser.getPassword() == null
+                || !passwordEncoder.matches(credentials.getPassword(), existingUser.getPassword())) {
+            log.debug("Login rejected: invalid credentials");
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
         }
 
-        log.debug("Login rejected: invalid credentials");
-        return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+        String jwtToken = jwtService.generateToken(existingUser.getUsername());
+        boolean isVerified = Boolean.TRUE.equals(existingUser.getVerified());
+        return ResponseEntity.ok(new JWTResponse(
+                jwtToken, isVerified, existingUser.getUsername(), existingUser.getEmail()));
     }
 
     @PostMapping("/Admin-login")

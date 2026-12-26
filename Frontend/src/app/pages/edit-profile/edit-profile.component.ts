@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { LucideAngularModule, ArrowLeft, Camera, Upload, Link, Loader2, Check, X } from 'lucide-angular';
 import { ProfileApiService, UserProfileDTO } from '../../services/profile-api.service';
+import { ItemService } from '../../services/item.service';
 import { NavbarLoggedInComponent } from '../../components/navbar-logged-in/navbar-logged-in.component';
 
 @Component({
@@ -24,9 +25,11 @@ export class EditProfileComponent implements OnInit {
 
   router = inject(Router);
   private profileService = inject(ProfileApiService);
+  private itemService = inject(ItemService);
 
   loading = signal(false);
   saving = signal(false);
+  uploadingImage = signal(false);
   error = signal<string | null>(null);
   success = signal(false);
   showImageModal = signal(false);
@@ -110,25 +113,30 @@ export class EditProfileComponent implements OnInit {
     if (input.files && input.files[0]) {
       const file = input.files[0];
 
-      // Validate file size (max 2MB)
-      if (file.size > 2 * 1024 * 1024) {
-        this.error.set('Image must be less than 2MB');
+      // Validate file size (max 5MB to match backend upload limit)
+      if (file.size > 5 * 1024 * 1024) {
+        this.error.set('Image must be less than 5MB');
         return;
       }
 
-      // Validate file type
-      if (!['image/jpeg', 'image/png', 'image/gif'].includes(file.type)) {
-        this.error.set('Only JPG, PNG, and GIF images are allowed');
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+        this.error.set('Only JPG, PNG, and WebP images are allowed');
         return;
       }
 
-      // Convert to base64 for preview and storage
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        this.formData.profileImageUrl = e.target?.result as string;
-        this.closeImageModal();
-      };
-      reader.readAsDataURL(file);
+      this.uploadingImage.set(true);
+      this.error.set(null);
+      this.itemService.uploadImage(file).subscribe({
+        next: (url) => {
+          this.formData.profileImageUrl = url;
+          this.uploadingImage.set(false);
+          this.closeImageModal();
+        },
+        error: () => {
+          this.error.set('Failed to upload image. Please try again.');
+          this.uploadingImage.set(false);
+        }
+      });
     }
   }
 

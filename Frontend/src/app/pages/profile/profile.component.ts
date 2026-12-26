@@ -133,41 +133,38 @@ export class ProfileComponent implements OnInit {
   loadAchievements() {
     this.achievementsLoading.set(true);
 
-    // First check for any new achievements
-    this.achievementService.checkAchievements().subscribe({
-      next: () => {
-        // Then load all achievements
-        this.achievementService.getAllAchievements().subscribe({
-          next: (achievements) => {
-            this.achievements.set(achievements);
-            this.earnedCount.set(achievements.filter(a => a.earned).length);
-            this.achievementsLoading.set(false);
-          },
-          error: (err) => {
-            console.error('Error loading achievements:', err);
-            this.achievementsLoading.set(false);
-          }
-        });
+    this.achievementService.getAllAchievements().subscribe({
+      next: (achievements) => {
+        this.setAchievementsState(achievements);
+        this.achievementsLoading.set(false);
+        this.refreshEarnedAchievements();
+      },
+      error: (err) => {
+        console.error('Error loading achievements:', err);
+        this.achievementsLoading.set(false);
+      }
+    });
+  }
 
-        // Load total points
-        this.achievementService.getTotalPoints().subscribe({
-          next: (data) => {
-            this.totalPoints.set(data.totalPoints);
-          }
+  private setAchievementsState(achievements: Achievement[]) {
+    this.achievements.set(achievements);
+    const earned = achievements.filter(a => a.earned);
+    this.earnedCount.set(earned.length);
+    this.totalPoints.set(earned.reduce((sum, a) => sum + a.points, 0));
+  }
+
+  private refreshEarnedAchievements() {
+    this.achievementService.checkAchievements().subscribe({
+      next: (newlyEarned) => {
+        if (!newlyEarned?.length) {
+          return;
+        }
+        this.achievementService.getAllAchievements().subscribe({
+          next: (updated) => this.setAchievementsState(updated)
         });
       },
       error: () => {
-        // Fallback: just load achievements without checking
-        this.achievementService.getAllAchievements().subscribe({
-          next: (achievements) => {
-            this.achievements.set(achievements);
-            this.achievementsLoading.set(false);
-          },
-          error: (err) => {
-            console.error('Error loading achievements:', err);
-            this.achievementsLoading.set(false);
-          }
-        });
+        // Background achievement check failure leaves initial list intact
       }
     });
   }

@@ -63,7 +63,12 @@ public class SecurityConfig {
                                 "/payments/webhook",
                                 "/search")
                         .permitAll()
-                        .requestMatchers(HttpMethod.GET, "/users/{id:\\d+}", "/users/{id:\\d+}/items")
+                        .requestMatchers(HttpMethod.GET,
+                                "/users/{id:\\d+}",
+                                "/users/{id:\\d+}/items",
+                                "/items/feed",
+                                "/items/search",
+                                "/items/category/*")
                         .permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(exception -> exception

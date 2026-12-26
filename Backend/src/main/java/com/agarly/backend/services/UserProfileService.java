@@ -36,6 +36,13 @@ public class UserProfileService {
         if (user == null) {
             throw new UserNotFoundException("The user associated with username{" + username + "} is not found");
         }
+        return getProfile(user);
+    }
+
+    public UserProfileDTO getProfile(User user) {
+        if (user == null) {
+            throw new UserNotFoundException("User profile not found");
+        }
 
         // Fetch profile statistics
         Long itemsShared = itemRepository.countByOwner(user);
@@ -65,7 +72,11 @@ public class UserProfileService {
             throw new UserNotFoundException("User associated with this username:{'" + username + "'} is not found");
         }
 
-        user.setProfileImageUrl(request.getProfileImageUrl());
+        String imageUrl = request.getProfileImageUrl();
+        if (imageUrl != null && imageUrl.startsWith("data:")) {
+            throw new IllegalArgumentException("Profile image must be uploaded via /api/images/upload");
+        }
+        user.setProfileImageUrl(imageUrl);
         user.setFirstName(request.getFirstName());
         user.setLastName(request.getLastName());
         user.setPhoneNumber(request.getPhoneNumber());
