@@ -1,6 +1,8 @@
 package com.agarly.backend.repos;
 
 import com.agarly.backend.models.Enums.ItemCategory;
+import com.agarly.backend.models.Enums.ItemRentalStatus;
+import com.agarly.backend.models.Enums.ItemStatus;
 import com.agarly.backend.models.Item;
 import com.agarly.backend.models.User;
 import jakarta.validation.Valid;
@@ -36,14 +38,13 @@ public interface ItemRepository extends JpaRepository<Item, Long>, JpaSpecificat
     List<Item> findByBorrower(User borrower);
 
     @EntityGraph(attributePaths = { "imageUrls", "owner", "owner.profile", "borrower", "borrower.profile" })
-    List<Item> findByOwnerAndStatus(User owner, com.agarly.backend.models.Enums.ItemStatus status);
+    List<Item> findByOwnerAndStatus(User owner, ItemStatus status);
 
     @EntityGraph(attributePaths = { "imageUrls", "owner", "owner.profile", "borrower", "borrower.profile" })
-    List<Item> findByStatus(com.agarly.backend.models.Enums.ItemStatus status);
+    List<Item> findByStatus(ItemStatus status);
 
     @EntityGraph(attributePaths = { "imageUrls", "owner", "owner.profile", "borrower", "borrower.profile" })
-    List<Item> findByStatusAndRentalStatus(com.agarly.backend.models.Enums.ItemStatus status,
-            com.agarly.backend.models.Enums.ItemRentalStatus rentalStatus);
+    List<Item> findByStatusAndRentalStatus(ItemStatus status, ItemRentalStatus rentalStatus);
 
     Long countByOwner(User owner);
 

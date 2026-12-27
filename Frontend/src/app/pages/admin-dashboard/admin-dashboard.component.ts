@@ -287,13 +287,11 @@ export class AdminDashboardComponent implements OnInit {
                 if (event) {
 
                     if (event.type === 'ITEM_CREATED') {
-                        // New item posted -> refresh pending posts & stats
-                        this.adminService.getPendingItems().subscribe(items => this.posts.set(items)); // Assuming posts signal holds pending items
+                        this.adminService.getItems().subscribe(items => this.posts.set(items));
                         this.loadStats();
                     }
                     else if (event.type === 'ITEM_APPROVED' || event.type === 'ITEM_REJECTED') {
-                        // Item processed (possibly by another admin) -> refresh pending list
-                        this.adminService.getPendingItems().subscribe(items => this.posts.set(items)); // Assuming posts signal holds pending items
+                        this.adminService.getItems().subscribe(items => this.posts.set(items));
                         this.loadStats();
                     }
                     else if (event.type === 'Banned') {

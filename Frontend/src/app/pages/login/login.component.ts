@@ -121,7 +121,11 @@ export class LoginComponent implements OnInit {
     this.api.sendToken(token).subscribe({
       next: (res: any) => {
         this.googleAuthLoading = false;
-        const jwtToken = res.Token || res.token || token;
+        const jwtToken = res.Token || res.token;
+        if (!jwtToken) {
+          this.googleAuthError = 'Sign-in failed: no token received from server.';
+          return;
+        }
         const verified = res.verified !== undefined ? res.verified : true; // Google users default to verified
         const username = res.username || '';
         const email = res.email || '';

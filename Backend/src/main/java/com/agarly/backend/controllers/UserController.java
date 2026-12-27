@@ -8,6 +8,7 @@ import com.agarly.backend.models.StatusResponse;
 import com.agarly.backend.models.User;
 import com.agarly.backend.repos.ItemRepository;
 import com.agarly.backend.repos.ReviewRepository;
+import com.agarly.backend.repos.UserRepository;
 import com.agarly.backend.services.EmailService;
 import com.agarly.backend.services.JWTService;
 import com.agarly.backend.services.UserService;
@@ -28,6 +29,7 @@ import java.util.List;
 public class UserController {
 
     private final UserService userService;
+    private final UserRepository userRepository;
     private final ItemRepository itemRepository;
     private final ReviewRepository reviewRepository;
     private final EmailService emailService;
@@ -37,7 +39,7 @@ public class UserController {
     public ResponseEntity<PublicUserProfileDTO> findByUsername(
             @PathVariable String username,
             @RequestHeader(value = "Authorization", required = false) String authHeader) {
-        User user = userService.findByUsername(username);
+        User user = userRepository.findByUsername(username);
         if (user == null) {
             return ResponseEntity.notFound().build();
         }
@@ -48,7 +50,7 @@ public class UserController {
     public ResponseEntity<PublicUserProfileDTO> findByEmail(
             @PathVariable String email,
             @RequestHeader(value = "Authorization", required = false) String authHeader) {
-        User user = userService.findByEmail(email);
+        User user = userRepository.findByEmail(email);
         if (user == null) {
             return ResponseEntity.notFound().build();
         }
@@ -59,7 +61,7 @@ public class UserController {
     public ResponseEntity<PublicUserProfileDTO> getUserProfile(
             @PathVariable Long id,
             @RequestHeader(value = "Authorization", required = false) String authHeader) {
-        User user = userService.findById(id);
+        User user = userRepository.findById(id).orElse(null);
         if (user == null) {
             return ResponseEntity.notFound().build();
         }
@@ -68,7 +70,7 @@ public class UserController {
 
     @GetMapping("/{id}/items")
     public ResponseEntity<List<Item>> getUserItems(@PathVariable Long id) {
-        User user = userService.findById(id);
+        User user = userRepository.findById(id).orElse(null);
         if (user == null) {
             return ResponseEntity.notFound().build();
         }
@@ -83,7 +85,7 @@ public class UserController {
             String token = authHeader.substring(7);
             String username = jwtService.extractUsername(token);
 
-            User user = userService.findByUsername(username);
+            User user = userRepository.findByUsername(username);
             if (user == null) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND)
                         .body(new StatusResponse("User not found"));
@@ -97,7 +99,7 @@ public class UserController {
             OtpGenerator generator = new OtpGenerator();
             String newOtp = generator.generateOTP();
             user.setOtp(newOtp);
-            userService.save(user);
+            userRepository.save(user);
 
             emailService.sendVerificationEmail(user.getEmail(), newOtp);
             return ResponseEntity.ok(new StatusResponse("Verification email sent successfully"));
@@ -115,7 +117,7 @@ public class UserController {
         try {
             String token = authHeader.substring(7);
             String viewerUsername = jwtService.extractUsername(token);
-            return userService.findByUsername(viewerUsername);
+            return userRepository.findByUsername(viewerUsername);
         } catch (Exception e) {
             return null;
         }

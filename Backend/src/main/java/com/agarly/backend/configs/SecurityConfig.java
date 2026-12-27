@@ -59,9 +59,7 @@ public class SecurityConfig {
                                 "/register/verify",
                                 "/register/resend-otp",
                                 "/uploads/**",
-                                "/items/approved",
-                                "/payments/webhook",
-                                "/search")
+                                "/payments/webhook")
                         .permitAll()
                         .requestMatchers(HttpMethod.GET,
                                 "/users/{id:\\d+}",

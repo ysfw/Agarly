@@ -23,8 +23,11 @@ public class BookingController {
     }
 
     @PutMapping("/{id}/status")
-    public Booking updateStatus(@PathVariable Long id, @RequestBody UpdateBookingRequest request) {
-        return bookingService.updateStatus(id, request);
+    public Booking updateStatus(
+            @AuthenticationPrincipal UserPrincipal principal,
+            @PathVariable Long id,
+            @RequestBody UpdateBookingRequest request) {
+        return bookingService.updateStatus(principal.getId(), id, request);
     }
 
     @GetMapping

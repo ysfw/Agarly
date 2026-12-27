@@ -108,7 +108,6 @@ export class AdminService {
 
     logout(): void {
         localStorage.removeItem('adminToken');
-        localStorage.removeItem('isAuthenticated'); // Clear any shared auth state
         this.adminToken.set(null);
         this.isAdminLoggedIn.set(false);
         // Force navigation and reload to ensure clean state

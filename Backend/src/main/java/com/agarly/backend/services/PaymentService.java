@@ -23,6 +23,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
@@ -63,6 +64,13 @@ public class PaymentService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
+        if (request.getMethod() == null || request.getMethod().isBlank()) {
+            throw new IllegalArgumentException("Payment method is required");
+        }
+        if (request.getAmount() <= 0) {
+            throw new IllegalArgumentException("Payment amount must be greater than zero");
+        }
+
         String method = request.getMethod().toUpperCase();
         PaymentStrategy strategy = strategyMap.get(method);
         if (strategy == null) {
@@ -70,6 +78,18 @@ public class PaymentService {
                     .success(false)
                     .errorMessage("Unknown payment method: " + method)
                     .build();
+        }
+
+        Booking booking = null;
+        if (request.getBookingId() != null) {
+            booking = bookingRepository.findById(request.getBookingId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Booking not found"));
+            if (!booking.getBorrower().getId().equals(userId)) {
+                throw new AccessDeniedException("You cannot pay for another user's booking");
+            }
+            if (booking.getStatus() != BookingStatus.AWAITING_PAYMENT) {
+                throw new IllegalArgumentException("Booking is not awaiting payment");
+            }
         }
 
         BigDecimal amount = BigDecimal.valueOf(request.getAmount());
@@ -115,8 +135,8 @@ public class PaymentService {
             }
         }
 
-        if (request.getBookingId() != null) {
-            bookingRepository.findById(request.getBookingId()).ifPresent(tx::setBooking);
+        if (booking != null) {
+            tx.setBooking(booking);
         }
 
         Transaction savedTx = transactionRepository.save(tx);
@@ -148,13 +168,17 @@ public class PaymentService {
             return false;
         }
 
-        boolean success = Boolean.TRUE.equals(obj.get("success"));
+        boolean success = Boolean.TRUE.equals(obj.get("success"))
+                && !Boolean.TRUE.equals(obj.get("pending"))
+                && !Boolean.TRUE.equals(obj.get("is_voided"))
+                && !Boolean.TRUE.equals(obj.get("is_refunded"))
+                && !Boolean.TRUE.equals(obj.get("error_occured"));
         String orderId = PaymobHmacVerifier.extractOrderId(obj);
         if (orderId.isBlank()) {
             return false;
         }
 
-        return processTransaction(orderId, success);
+        return processTransaction(orderId, success, obj);
     }
 
     /**
@@ -174,8 +198,8 @@ public class PaymentService {
                 .orElse(false);
     }
 
-    private boolean processTransaction(String orderId, boolean success) {
-        Optional<Transaction> txOpt = transactionRepository.findByReferenceNumber("ORDER-" + orderId);
+    private boolean processTransaction(String orderId, boolean success, Map<?, ?> obj) {
+        Optional<Transaction> txOpt = transactionRepository.findByReferenceNumberForUpdate("ORDER-" + orderId);
         if (txOpt.isEmpty()) {
             log.warn("Paymob webhook referenced unknown order {}", orderId);
             return false;
@@ -185,6 +209,18 @@ public class PaymentService {
         // Idempotent: ignore duplicate webhooks after completion.
         if (tx.getStatus() == TransactionStatus.COMPLETED) {
             return true;
+        }
+
+        if (success) {
+            Object currency = obj.get("currency");
+            Object amountCents = obj.get("amount_cents");
+            long expectedPiasters = PaymobClient.toPiasters(tx.getAmount());
+            if (!"EGP".equalsIgnoreCase(String.valueOf(currency))
+                    || amountCents == null
+                    || !String.valueOf(expectedPiasters).equals(String.valueOf(amountCents))) {
+                log.warn("Rejected Paymob webhook for order {}: amount/currency mismatch", orderId);
+                return false;
+            }
         }
 
         tx.setStatus(success ? TransactionStatus.COMPLETED : TransactionStatus.FAILED);
