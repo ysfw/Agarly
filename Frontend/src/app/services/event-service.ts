@@ -39,7 +39,10 @@ export class EventService {
   }
 
   private getActiveToken(): string | null {
-    return this.authService.getToken() || localStorage.getItem('adminToken');
+    const isAdminRoute = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
+    return isAdminRoute
+      ? (localStorage.getItem('adminToken') || this.authService.getToken())
+      : (this.authService.getToken() || localStorage.getItem('adminToken'));
   }
 
   public initializeSSE(): void {

@@ -153,14 +153,7 @@ public class BookingService {
         boolean isBorrower = borrowerId.equals(actorId);
         String borrowerUsername = booking.getBorrower().getUsername();
 
-        if (currentStatus == BookingStatus.AWAITING_PAYMENT && target == BookingStatus.PENDING) {
-            if (!isBorrower) {
-                throw new AccessDeniedException("Only the borrower can confirm payment pending status");
-            }
-            // Payment confirmed, now we notify the owner
-            String ownerUsername = booking.getItem().getOwner().getUsername();
-            eventService.publishEvent(new SSE("BOOKING_CREATED", List.of(ownerUsername)));
-        } else if (currentStatus == BookingStatus.PENDING && target == BookingStatus.APPROVED) {
+        if (currentStatus == BookingStatus.PENDING && target == BookingStatus.APPROVED) {
             if (!isOwner) {
                 throw new AccessDeniedException("Only the item owner can approve a booking");
             }

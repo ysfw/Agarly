@@ -24,7 +24,7 @@ public interface UserRepository extends JpaRepository<User,Long> {
 
     void deleteById(Long id);
 
-    @Modifying(clearAutomatically = true)
+    @Modifying
     @Query("UPDATE User u SET u.walletBalance = u.walletBalance - :amount WHERE u.id = :userId AND u.walletBalance >= :amount")
     int deductWalletBalance(@Param("userId") Long userId, @Param("amount") BigDecimal amount);
 

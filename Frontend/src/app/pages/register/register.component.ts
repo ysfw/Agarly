@@ -200,7 +200,9 @@ export class RegisterComponent {
 
         // Display specific error message from backend if available
         // Backend returns error in err.error.status field
-        if (err.error && err.error.status) {
+        if (err.error?.detail) {
+          this.backendError = err.error.detail;
+        } else if (err.error && typeof err.error.status === 'string') {
           this.backendError = err.error.status;
         } else if (err.error && typeof err.error === 'string') {
           this.backendError = err.error;

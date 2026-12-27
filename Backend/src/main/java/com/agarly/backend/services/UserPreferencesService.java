@@ -19,7 +19,6 @@ import java.util.Map;
 public class UserPreferencesService {
 
     private final UserRepository userRepository;
-    private final ObjectMapper objectMapper;
 
     public UserPreferencesDTO getPreferences(Long userId) {
         User user = requireUser(userId);
@@ -78,7 +77,9 @@ public class UserPreferencesService {
         userData.put("privacy", privacyMap);
 
         try {
-            return objectMapper.writerWithDefaultPrettyPrinter().writeValueAsBytes(userData);
+            ObjectMapper mapper = new ObjectMapper();
+            mapper.findAndRegisterModules();
+            return mapper.writerWithDefaultPrettyPrinter().writeValueAsBytes(userData);
         } catch (IOException e) {
             throw new UncheckedIOException("Failed to export user data", e);
         }

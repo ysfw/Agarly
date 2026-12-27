@@ -53,10 +53,12 @@ public class UserService {
                 || request.getPassword() == null || request.getPassword().isBlank()) {
             throw new IllegalArgumentException("Username, email, and password are required");
         }
-        if (userRepository.findByUsername(request.getUsername()) != null) {
+        String username = request.getUsername().trim();
+        String email = request.getEmail().trim();
+        if (userRepository.findByUsername(username) != null) {
             throw new IllegalArgumentException("Username is already in use");
         }
-        User existingUser = userRepository.findByEmail(request.getEmail());
+        User existingUser = userRepository.findByEmail(email);
         String otp = new OtpGenerator().generateOTP();
 
         if (existingUser != null) {
@@ -71,12 +73,13 @@ public class UserService {
         }
 
         User user = new User();
-        user.setUsername(request.getUsername().trim());
-        user.setEmail(request.getEmail().trim());
+        user.setUsername(username);
+        user.setEmail(email);
         user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setFirstName(request.getFirstName());
         user.setLastName(request.getLastName());
         user.setPhoneNumber(request.getPhoneNumber());
+        user.setAddress(request.getAddress());
         user.setOtp(otp);
         user.setVerified(false);
         user.setActivated(true);
