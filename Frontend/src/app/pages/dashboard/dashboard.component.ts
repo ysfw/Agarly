@@ -125,7 +125,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
               queryParams: {},
               replaceUrl: true
             });
-            this.modalService.alert('Payment verified successfully!', 'Success');
+            if (res.verified) {
+              this.modalService.alert('Payment verified successfully!', 'Success');
+            } else {
+              this.modalService.alert('Payment is still being confirmed. Please check back shortly.', 'Payment Pending');
+            }
             this.loadAllData(); // Reload data to show updated wallet/history
           },
           error: (err) => {

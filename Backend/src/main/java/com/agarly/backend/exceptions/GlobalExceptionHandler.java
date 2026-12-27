@@ -1,12 +1,15 @@
 package com.agarly.backend.exceptions;
 
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.TypeMismatchException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.http.converter.HttpMessageNotWritableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.async.AsyncRequestNotUsableException;
@@ -26,14 +29,24 @@ public class GlobalExceptionHandler {
         return buildProblem(HttpStatus.NOT_FOUND, "User Not Found", ex.getMessage());
     }
 
-    @ExceptionHandler({ WrongPasswordException.class, BadCredentialsException.class })
-    public ResponseEntity<ProblemDetail> handleWrongPassword(RuntimeException ex) {
+    @ExceptionHandler(WrongPasswordException.class)
+    public ResponseEntity<ProblemDetail> handleWrongPassword(WrongPasswordException ex) {
+        return buildProblem(HttpStatus.BAD_REQUEST, "Invalid Password", ex.getMessage());
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ProblemDetail> handleBadCredentials(BadCredentialsException ex) {
         return buildProblem(HttpStatus.UNAUTHORIZED, "Invalid Credentials", "Invalid email or password");
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ProblemDetail> handleBadRequest(IllegalArgumentException ex) {
         return buildProblem(HttpStatus.BAD_REQUEST, "Bad Request", ex.getMessage());
+    }
+
+    @ExceptionHandler({ HttpMessageNotReadableException.class, TypeMismatchException.class })
+    public ResponseEntity<ProblemDetail> handleMalformedRequest(Exception ex) {
+        return buildProblem(HttpStatus.BAD_REQUEST, "Bad Request", "Invalid request format");
     }
 
     @ExceptionHandler(MaxUploadSizeExceededException.class)
@@ -74,6 +87,9 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ProblemDetail> handleGeneralError(Exception ex) {
+        if (ex instanceof ErrorResponse errorResponse) {
+            return ResponseEntity.status(errorResponse.getStatusCode()).body(errorResponse.getBody());
+        }
         log.error("Unhandled exception", ex);
         return buildProblem(HttpStatus.INTERNAL_SERVER_ERROR, "Internal Server Error",
                 "An unexpected error occurred.");

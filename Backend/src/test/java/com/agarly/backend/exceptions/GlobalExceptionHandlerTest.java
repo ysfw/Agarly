@@ -3,8 +3,11 @@ package com.agarly.backend.exceptions;
 import com.agarly.backend.models.User;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.TypeMismatchException;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.web.server.ResponseStatusException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -14,10 +17,10 @@ class GlobalExceptionHandlerTest {
 
     @Test
     void mapsAuthNotFoundAndPaymentConfigErrorsToExpectedStatuses() {
-        assertEquals(HttpStatus.UNAUTHORIZED,
+        assertEquals(HttpStatus.BAD_REQUEST,
                 handler.handleWrongPassword(new WrongPasswordException("bad")).getStatusCode());
         assertEquals(HttpStatus.UNAUTHORIZED,
-                handler.handleWrongPassword(new BadCredentialsException("bad")).getStatusCode());
+                handler.handleBadCredentials(new BadCredentialsException("bad")).getStatusCode());
         assertEquals(HttpStatus.NOT_FOUND,
                 handler.handleNotFound(new ResourceNotFoundException("missing")).getStatusCode());
         assertEquals(HttpStatus.SERVICE_UNAVAILABLE,
@@ -25,13 +28,33 @@ class GlobalExceptionHandlerTest {
     }
 
     @Test
-    void userJsonSerializationExcludesPasswordAndOtp() throws Exception {
+    void preservesSpringErrorResponseAndMapsMalformedRequestsTo400() {
+        assertEquals(HttpStatus.NOT_FOUND,
+                handler.handleGeneralError(new ResponseStatusException(HttpStatus.NOT_FOUND, "Offer not found"))
+                        .getStatusCode());
+        assertEquals(HttpStatus.SERVICE_UNAVAILABLE,
+                handler.handleGeneralError(new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Email down"))
+                        .getStatusCode());
+        assertEquals(HttpStatus.BAD_REQUEST,
+                handler.handleMalformedRequest(new TypeMismatchException("abc", Long.class)).getStatusCode());
+        assertEquals(HttpStatus.BAD_REQUEST,
+                handler.handleMalformedRequest(new HttpMessageNotReadableException("bad json", (org.springframework.http.HttpInputMessage) null))
+                        .getStatusCode());
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,
+                handler.handleGeneralError(new RuntimeException("boom")).getStatusCode());
+    }
+
+    @Test
+    void userJsonAcceptsPasswordOnInputAndExcludesPasswordAndOtpOnOutput() throws Exception {
+        ObjectMapper mapper = new ObjectMapper();
+        User deserialized = mapper.readValue("{\"username\":\"alice\",\"password\":\"secret-pass\"}", User.class);
+        assertEquals("secret-pass", deserialized.getPassword());
+
         User user = new User();
         user.setUsername("alice");
         user.setPassword("secret-hash");
         user.setOtp("123456");
 
-        ObjectMapper mapper = new ObjectMapper();
         String json = mapper.writeValueAsString(user);
 
         assertTrue(json.contains("\"username\":\"alice\""));

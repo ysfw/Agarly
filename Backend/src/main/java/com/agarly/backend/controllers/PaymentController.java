@@ -32,8 +32,8 @@ public class PaymentController {
     @PostMapping("/webhook")
     public ResponseEntity<Map<String, String>> handleWebhook(
             @RequestBody Map<String, Object> payload,
-            @RequestHeader(value = "hmac", required = false) String hmacHeader) {
-        boolean success = paymentService.handleWebhook(payload, hmacHeader);
+            @RequestParam(value = "hmac", required = false) String hmac) {
+        boolean success = paymentService.handleWebhook(payload, hmac);
         return success
                 ? ResponseEntity.ok(Map.of("status", "received"))
                 : ResponseEntity.badRequest().body(Map.of("status", "failed"));
