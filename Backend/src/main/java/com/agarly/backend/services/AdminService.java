@@ -1,5 +1,6 @@
 package com.agarly.backend.services;
 
+import com.agarly.backend.dtos.PublicUserProfileDTO;
 import com.agarly.backend.models.Enums.TicketStatus;
 import com.agarly.backend.models.Item;
 import com.agarly.backend.models.ItemRequest;
@@ -17,6 +18,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class AdminService {
@@ -54,6 +56,24 @@ public class AdminService {
 
     public List<User> getAllUsers() {
         return userRepository.findAll();
+    }
+
+    public List<PublicUserProfileDTO> getAllUserDTOs() {
+        return toUserDTOs(userRepository.findAll());
+    }
+
+    public List<PublicUserProfileDTO> searchUserDTOs(String query) {
+        return toUserDTOs(searchUsers(query));
+    }
+
+    private List<PublicUserProfileDTO> toUserDTOs(List<User> users) {
+        Map<Long, Long> itemCountsByOwner = itemRepository.countItemsGroupedByOwnerId().stream()
+                .collect(Collectors.toMap(
+                        row -> (Long) row[0],
+                        row -> (Long) row[1]));
+        return users.stream()
+                .map(user -> new PublicUserProfileDTO(user, itemCountsByOwner.getOrDefault(user.getId(), 0L)))
+                .toList();
     }
 
     public List<User> searchUsers(String query) {

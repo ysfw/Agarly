@@ -218,7 +218,7 @@ export class VerifyEmailComponent implements AfterViewInit, OnInit {
       },
       error: (err: HttpErrorResponse) => {
         this.isVerifying.set(false);
-        const errorMsg = err.error?.status || err.error?.message || err.error || 'Verification failed. Please try again.';
+        const errorMsg = err.error?.detail || (typeof err.error?.status === 'string' ? err.error.status : '') || err.error?.message || 'Verification failed. Please try again.';
         this.errorMessage.set(errorMsg);
       }
     })
@@ -254,7 +254,7 @@ export class VerifyEmailComponent implements AfterViewInit, OnInit {
       },
       error: (err: HttpErrorResponse) => {
         console.error('Resend OTP failed:', err);
-        const errorMsg = err.error?.status || err.error?.message || err.error || 'Failed to resend OTP. Please try again.';
+        const errorMsg = err.error?.detail || (typeof err.error?.status === 'string' ? err.error.status : '') || err.error?.message || 'Failed to resend OTP. Please try again.';
         this.errorMessage.set(errorMsg);
         this.isResending.set(false);
       }

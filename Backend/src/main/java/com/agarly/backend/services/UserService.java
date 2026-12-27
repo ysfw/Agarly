@@ -1,6 +1,7 @@
 package com.agarly.backend.services;
 
 import com.agarly.backend.dtos.RegisterRequest;
+import com.agarly.backend.exceptions.ResourceNotFoundException;
 import com.agarly.backend.models.Enums.AuthProvider;
 import com.agarly.backend.models.Enums.TransactionType;
 import com.agarly.backend.models.LoginCredentials;
@@ -86,6 +87,43 @@ public class UserService {
         userRepository.save(user);
         emailService.sendVerificationEmail(user.getEmail(), otp);
         log.info("Registered new account and dispatched verification OTP");
+    }
+
+    public void verifyEmail(String email, String otp) {
+        User user = userRepository.findByEmail(email);
+        if (user == null) {
+            throw new ResourceNotFoundException("User not found!");
+        }
+        if (user.getOtp() == null) {
+            throw new IllegalArgumentException("OTP expired! Please request a new one.");
+        }
+        if (!user.getOtp().equals(otp)) {
+            log.debug("OTP verification failed: mismatch");
+            throw new IllegalArgumentException("Incorrect OTP!");
+        }
+        user.setOtp(null);
+        user.setVerified(true);
+        userRepository.save(user);
+        log.info("Email verification succeeded");
+    }
+
+    public void resendOtpByEmail(String email) {
+        User user = userRepository.findByEmail(email);
+        if (user == null) {
+            throw new ResourceNotFoundException("User not found!");
+        }
+        resendOtpForUser(user);
+    }
+
+    public void resendOtpForUser(User user) {
+        if (Boolean.TRUE.equals(user.getVerified())) {
+            throw new IllegalArgumentException("Email already verified!");
+        }
+        String newOtp = new OtpGenerator().generateOTP();
+        user.setOtp(newOtp);
+        userRepository.save(user);
+        emailService.sendVerificationEmail(user.getEmail(), newOtp);
+        log.info("Resent email verification OTP");
     }
 
     public BigDecimal getTransactionSum(Long userId, TransactionType type) {

@@ -9,10 +9,8 @@ import com.agarly.backend.models.User;
 import com.agarly.backend.repos.ItemRepository;
 import com.agarly.backend.repos.ReviewRepository;
 import com.agarly.backend.repos.UserRepository;
-import com.agarly.backend.services.EmailService;
 import com.agarly.backend.services.JWTService;
 import com.agarly.backend.services.UserService;
-import com.agarly.backend.utils.OtpGenerator;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -32,7 +30,6 @@ public class UserController {
     private final UserRepository userRepository;
     private final ItemRepository itemRepository;
     private final ReviewRepository reviewRepository;
-    private final EmailService emailService;
     private final JWTService jwtService;
 
     @GetMapping("username/{username}")
@@ -91,18 +88,11 @@ public class UserController {
                         .body(new StatusResponse("User not found"));
             }
 
-            if (Boolean.TRUE.equals(user.getVerified())) {
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                        .body(new StatusResponse("Email already verified"));
-            }
-
-            OtpGenerator generator = new OtpGenerator();
-            String newOtp = generator.generateOTP();
-            user.setOtp(newOtp);
-            userRepository.save(user);
-
-            emailService.sendVerificationEmail(user.getEmail(), newOtp);
+            userService.resendOtpForUser(user);
             return ResponseEntity.ok(new StatusResponse("Verification email sent successfully"));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(new StatusResponse(e.getMessage()));
         } catch (Exception e) {
             log.warn("Failed to resend verification email: {}", e.getMessage());
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)

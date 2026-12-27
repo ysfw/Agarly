@@ -2,9 +2,7 @@ package com.agarly.backend.controllers;
 
 import com.agarly.backend.models.Item;
 import com.agarly.backend.models.ItemRequest;
-import com.agarly.backend.models.User;
 import com.agarly.backend.dtos.PublicUserProfileDTO;
-import com.agarly.backend.repos.ItemRepository;
 import com.agarly.backend.models.SupportTicket;
 import com.agarly.backend.services.AdminService;
 import com.agarly.backend.services.SupportTicketService;
@@ -15,7 +13,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/admin")
@@ -26,9 +23,6 @@ public class AdminController {
     @Autowired
     private SupportTicketService ticketService;
 
-    @Autowired
-    private ItemRepository itemRepository;
-
     @GetMapping("/stats")
     public ResponseEntity<Map<String, Long>> getDashboardStats() {
         return ResponseEntity.ok(adminService.getDashboardStats());
@@ -36,22 +30,12 @@ public class AdminController {
 
     @GetMapping("/users")
     public ResponseEntity<List<PublicUserProfileDTO>> getAllUsers() {
-        return ResponseEntity.ok(toUserDTOs(adminService.getAllUsers()));
+        return ResponseEntity.ok(adminService.getAllUserDTOs());
     }
 
     @GetMapping("/users/search")
     public ResponseEntity<List<PublicUserProfileDTO>> searchUsers(@RequestParam String q) {
-        return ResponseEntity.ok(toUserDTOs(adminService.searchUsers(q)));
-    }
-
-    private List<PublicUserProfileDTO> toUserDTOs(List<User> users) {
-        Map<Long, Long> itemCountsByOwner = itemRepository.countItemsGroupedByOwnerId().stream()
-                .collect(Collectors.toMap(
-                        row -> (Long) row[0],
-                        row -> (Long) row[1]));
-        return users.stream()
-                .map(user -> new PublicUserProfileDTO(user, itemCountsByOwner.getOrDefault(user.getId(), 0L)))
-                .collect(Collectors.toList());
+        return ResponseEntity.ok(adminService.searchUserDTOs(q));
     }
 
     @PutMapping("/users/{userId}/ban")

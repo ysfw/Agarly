@@ -1,12 +1,9 @@
 package com.agarly.backend.controllers;
 
 import com.agarly.backend.models.ItemRequest;
-import com.agarly.backend.models.User;
 import com.agarly.backend.models.UserPrincipal;
-import com.agarly.backend.repos.ItemRequestRepository;
-import com.agarly.backend.repos.UserRepository;
 import com.agarly.backend.services.ItemRequestService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -15,45 +12,33 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/item-requests")
+@RequiredArgsConstructor
 public class ItemRequestController {
 
-    @Autowired
-    private ItemRequestRepository itemRequestRepository;
-
-    @Autowired
-    private UserRepository userRepository;
-
-    @Autowired
-    private ItemRequestService itemRequestService;
+    private final ItemRequestService itemRequestService;
 
     @GetMapping
     public ResponseEntity<List<ItemRequest>> getAllRequests() {
-        return ResponseEntity.ok(itemRequestRepository.findAll());
+        return ResponseEntity.ok(itemRequestService.getAllRequests());
     }
 
     @GetMapping("/my")
     public ResponseEntity<List<ItemRequest>> getMyRequests(@AuthenticationPrincipal UserPrincipal principal) {
-        User user = userRepository.findById(principal.getId())
-                .orElseThrow(() -> new RuntimeException("User not found"));
-        return ResponseEntity.ok(itemRequestRepository.findByRequester(user));
+        return ResponseEntity.ok(itemRequestService.getRequestsByUserId(principal.getId()));
     }
 
     @PostMapping
     public ResponseEntity<ItemRequest> createRequest(
             @AuthenticationPrincipal UserPrincipal principal,
             @RequestBody ItemRequest request) {
-        User user = userRepository.findById(principal.getId())
-                .orElseThrow(() -> new RuntimeException("User not found"));
-        request.setRequester(user);
-        request.setStatus("PENDING");
-        return ResponseEntity.ok(itemRequestRepository.save(request));
+        return ResponseEntity.ok(itemRequestService.createRequest(principal.getId(), request));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteRequest(
             @AuthenticationPrincipal UserPrincipal principal,
             @PathVariable Long id) {
-        itemRequestRepository.deleteById(id);
+        itemRequestService.deleteRequest(principal.getId(), id);
         return ResponseEntity.noContent().build();
     }
 
@@ -63,6 +48,4 @@ public class ItemRequestController {
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
-
-
 }
