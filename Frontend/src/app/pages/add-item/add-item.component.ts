@@ -8,11 +8,12 @@ import { ImageUploaderComponent } from '../../components/image-uploader/image-up
 import { ItemService } from '../../services/item.service';
 import { Item } from '../../models/item.model';
 import { ModalService } from '../../services/modal.service';
+import { NavbarLoggedInComponent } from '../../components/navbar-logged-in/navbar-logged-in.component';
 
 @Component({
   selector: 'app-add-item',
   standalone: true,
-  imports: [CommonModule, FormsModule, LucideAngularModule, LocationPickerComponent, ImageUploaderComponent],
+  imports: [CommonModule, FormsModule, LucideAngularModule, LocationPickerComponent, ImageUploaderComponent, NavbarLoggedInComponent],
   templateUrl: './add-item.component.html',
   styleUrl: './add-item.component.css'
 })
@@ -184,10 +185,8 @@ export class AddItemComponent implements OnInit {
 
     if (this.isEditMode && this.editItemId) {
       // UPDATE existing item
-      console.log('Updating item:', this.editItemId, itemData);
       this.itemService.update(this.editItemId, itemData).subscribe({
         next: () => {
-          console.log('Item updated successfully');
           this.isSubmitting = false;
           this.modalService.alert('Item updated successfully!', 'Success').then(() => {
             this.router.navigate(['/dashboard']);
@@ -201,10 +200,8 @@ export class AddItemComponent implements OnInit {
       });
     } else {
       // CREATE new item
-      console.log('Creating item:', itemData);
       this.itemService.create(itemData).subscribe({
         next: (id) => {
-          console.log('Item created with ID:', id);
           this.isSubmitting = false;
           this.router.navigate(['/dashboard']);
         },

@@ -8,11 +8,12 @@ import { ModalService } from '../../services/modal.service';
 import { BookingService, CreateBookingRequest } from '../../services/booking.service';
 import { ItemService } from '../../services/item.service';
 import { Item } from '../../models/item.model';
+import { NavbarLoggedInComponent } from '../../components/navbar-logged-in/navbar-logged-in.component';
 
 @Component({
   selector: 'app-book-item',
   standalone: true,
-  imports: [CommonModule, FormsModule, LucideAngularModule],
+  imports: [CommonModule, FormsModule, LucideAngularModule, NavbarLoggedInComponent],
   templateUrl: './book-item.component.html',
   styleUrl: './book-item.component.css'
 })
@@ -35,7 +36,7 @@ export class BookItemComponent implements OnInit {
   item: Item | null = null;
   itemId: number | null = null;
   isSubmitting = false;
-  private readonly fallbackImage = 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=100';
+  private readonly fallbackImage = '/placeholder-item.svg';
 
   private router = inject(Router);
   private route = inject(ActivatedRoute);

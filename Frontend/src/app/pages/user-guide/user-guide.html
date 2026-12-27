@@ -1,90 +1,95 @@
-<div class="guide-page">
-  <div class="guide-wrapper">
-    <div class="guide-header">
-      <a routerLink="/support" class="back-button">
-        <lucide-icon [img]="ArrowLeftIcon" class="icon"></lucide-icon>
-        <span>Back to Support</span>
-      </a>
-      <div>
-        <p class="eyebrow">Resource Center</p>
-        <h1>User Guide</h1>
-        <p class="subtitle">
-          Everything you need to share, borrow, and stay safe on Agarly.
-        </p>
+<div class="min-h-screen w-full bg-surface">
+  <app-navbar-logged-in></app-navbar-logged-in>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a routerLink="/support" aria-label="Back to support"
+          class="w-10 h-10 flex items-center justify-center bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors shrink-0">
+          <lucide-icon [img]="ArrowLeftIcon" class="w-4 h-4 text-slate-700"></lucide-icon>
+        </a>
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">User guide</h1>
+          <p class="text-sm text-slate-500">How listing, borrowing, and payments work on Agarly</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a routerLink="/tickets"
+          class="px-3.5 py-2 bg-white border border-slate-300 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
+          My tickets
+        </a>
+        <a routerLink="/support"
+          class="px-3.5 py-2 bg-brand-600 text-white rounded-lg text-sm font-semibold hover:bg-brand-700 transition-colors">
+          Contact support
+        </a>
       </div>
     </div>
 
-    <div class="hero-card">
-      <div class="hero-icon">
-        <lucide-icon [img]="HeroIcon" class="icon"></lucide-icon>
+    <!-- Core Workflows -->
+    <section class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50/70">
+        <h2 class="text-sm font-semibold text-slate-900">Marketplace workflows</h2>
       </div>
-      <div>
-        <h2>Welcome to the Agarly community</h2>
-        <p>
-          This guide walks through the complete experience—from setting up your
-          profile to managing requests, handling payouts, and contacting
-          support. Bookmark it any time you or a neighbor needs a refresher.
-        </p>
-      </div>
-    </div>
-
-    <section class="section">
-      <h2 class="section-title">Core Basics</h2>
-      <p class="section-subtitle">
-        Build confidence quickly with the key workflows every member uses.
-      </p>
-      <div class="card-grid">
+      <div class="divide-y divide-slate-100">
         @for (section of overviewSections; track section.title) {
-        <article class="info-card">
-          <div class="card-icon">
-            <lucide-icon [img]="section.icon" class="icon"></lucide-icon>
+        <div class="p-5 sm:p-6 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center shrink-0 mt-0.5">
+            <lucide-icon [img]="section.icon" class="w-5 h-5 text-brand-600"></lucide-icon>
           </div>
-          <h3>{{ section.title }}</h3>
-          <p class="description">{{ section.description }}</p>
-          <ul>
-            @for (bullet of section.bullets; track bullet) {
-            <li>{{ bullet }}</li>
-            }
-          </ul>
-        </article>
-        }
-      </div>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title">Safe Exchanges in Three Steps</h2>
-      <p class="section-subtitle">
-        Follow this checklist whenever you meet up to hand over an item.
-      </p>
-      <div class="stepper">
-        @for (step of safetySteps; track step.title) {
-        <div class="step">
-          <div class="step-icon">
-            <lucide-icon [img]="step.icon" class="icon"></lucide-icon>
-          </div>
-          <div>
-            <h3>{{ step.title }}</h3>
-            <p>{{ step.detail }}</p>
+          <div class="flex-1 min-w-0">
+            <h3 class="text-base font-semibold text-slate-900 mb-1">{{ section.title }}</h3>
+            <p class="text-sm text-slate-600 mb-3 max-w-[65ch]">{{ section.description }}</p>
+            <ul class="space-y-1.5 text-sm text-slate-600">
+              @for (bullet of section.bullets; track bullet) {
+              <li class="flex items-start gap-2">
+                <lucide-icon [img]="CheckIcon" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></lucide-icon>
+                <span>{{ bullet }}</span>
+              </li>
+              }
+            </ul>
           </div>
         </div>
         }
       </div>
     </section>
 
-    <section class="section">
-      <h2 class="section-title">Keep Exploring</h2>
-      <div class="support-grid">
-        @for (card of helpCards; track card.title) {
-        <a [routerLink]="card.link" class="support-card">
-          <div class="card-icon">
-            <lucide-icon [img]="card.icon" class="icon"></lucide-icon>
+    <!-- Safe Exchanges -->
+    <section class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50/70">
+        <h2 class="text-sm font-semibold text-slate-900">Handover &amp; safety checklist</h2>
+      </div>
+      <div class="divide-y divide-slate-100">
+        @for (step of safetySteps; track step.title; let i = $index) {
+        <div class="p-5 flex items-start gap-4">
+          <span class="w-7 h-7 rounded-full bg-brand-900 text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums mt-0.5">
+            {{ i + 1 }}
+          </span>
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900 mb-0.5">{{ step.title }}</h3>
+            <p class="text-sm text-slate-600 max-w-[65ch]">{{ step.detail }}</p>
           </div>
-          <h3>{{ card.title }}</h3>
-          <p>{{ card.description }}</p>
-          <span class="cta">{{ card.cta }}</span>
-        </a>
+        </div>
         }
       </div>
     </section>
-  </div>
+
+    <!-- Footer Help Bar -->
+    <section class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h2 class="text-sm font-semibold text-slate-900">Need help with an active booking?</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Open a ticket or inspect existing ticket status at any time.</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a routerLink="/dashboard"
+          class="px-3.5 py-2 border border-slate-300 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-50 transition-colors">
+          Go to dashboard
+        </a>
+        <a routerLink="/support"
+          class="px-3.5 py-2 bg-brand-600 text-white rounded-lg text-sm font-semibold hover:bg-brand-700 transition-colors">
+          Submit ticket
+        </a>
+      </div>
+    </section>
+  </main>
 </div>

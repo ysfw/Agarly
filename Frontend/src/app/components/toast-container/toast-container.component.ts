@@ -11,12 +11,12 @@ import { Subscription } from 'rxjs';
   template: `
     <div class="fixed top-4 right-4 z-[9999] flex flex-col gap-3 pointer-events-none">
       @for (toast of toasts; track toast.id) {
-        <div class="pointer-events-auto animate-slideIn min-w-[320px] max-w-[420px] rounded-xl shadow-lg border backdrop-blur-sm p-4"
+        <div class="pointer-events-auto animate-slideIn min-w-[320px] max-w-[420px] rounded-xl shadow-md border bg-white p-4"
           [ngClass]="{
-            'bg-emerald-50/95 border-emerald-200 text-emerald-800': toast.type === 'success',
-            'bg-blue-50/95 border-blue-200 text-blue-800': toast.type === 'info',
-            'bg-amber-50/95 border-amber-200 text-amber-800': toast.type === 'warning',
-            'bg-red-50/95 border-red-200 text-red-800': toast.type === 'error'
+            'border-emerald-200 text-emerald-900': toast.type === 'success',
+            'border-brand-200 text-brand-900': toast.type === 'info',
+            'border-amber-200 text-amber-900': toast.type === 'warning',
+            'border-red-200 text-red-900': toast.type === 'error'
           }">
           <div class="flex items-start gap-3">
             <div class="shrink-0 mt-0.5">
@@ -39,7 +39,7 @@ import { Subscription } from 'rxjs';
               <p class="font-semibold text-sm">{{ toast.title }}</p>
               <p class="text-sm opacity-90 mt-0.5">{{ toast.message }}</p>
             </div>
-            <button (click)="dismissToast(toast.id)" 
+            <button type="button" (click)="dismissToast(toast.id)" aria-label="Dismiss notification"
               class="shrink-0 opacity-60 hover:opacity-100 transition-opacity">
               <lucide-icon [img]="XIcon" class="w-4 h-4"></lucide-icon>
             </button>

@@ -1,8 +1,8 @@
-import { Component, inject, OnInit, OnDestroy, signal } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy, HostListener, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { LucideAngularModule, Calendar, User, Wallet, TrendingUp, TrendingDown, ArrowUpRight, ArrowDownLeft, Clock, CreditCard, ChevronRight, Package, Eye, Edit, Trash2, AlertCircle, CheckCircle, XCircle, Plus, Mail, ShoppingBag, ArrowRightLeft, Settings, LogOut, Star } from 'lucide-angular';
+import { LucideAngularModule, Calendar, User, Wallet, TrendingUp, TrendingDown, ArrowUpRight, ArrowDownLeft, Clock, CreditCard, ChevronRight, Package, Eye, Edit, Trash2, AlertCircle, CheckCircle, XCircle, Plus, Mail, ShoppingBag, ArrowRightLeft, Settings, LogOut, Star, Send, X } from 'lucide-angular';
 import { NavbarLoggedInComponent } from '../../components/navbar-logged-in/navbar-logged-in.component';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { AuthService } from '../../services/auth.service';
@@ -56,9 +56,13 @@ export class DashboardComponent implements OnInit, OnDestroy {
   readonly TrashIcon = Trash2;
   readonly AlertIcon = AlertCircle;
   readonly CheckIcon = CheckCircle;
+  readonly CheckCircleIcon = CheckCircle;
   readonly XIcon = XCircle;
+  readonly CloseIcon = X;
   readonly PlusIcon = Plus;
   readonly MailIcon = Mail;
+  readonly ShoppingBagIcon = ShoppingBag;
+  readonly SendIcon = Send;
 
   // State - using real API data
   transactions = signal<Transaction[]>([]);
@@ -76,9 +80,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
   returningItemId = signal<number | null>(null);
   returnedItemIds = signal<number[]>([]);
 
-  walletBalance = signal(125.50);
-  totalEarnings = signal(450.00);
-  totalSpent = signal(324.50);
+  walletBalance = signal(0);
+  totalEarnings = signal(0);
+  totalSpent = signal(0);
 
   loading = signal(false);
 
@@ -101,7 +105,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.sseSubscription = this.eventService.getEvents().subscribe({
       next: (event) => {
         if (event && (event.type === SSE_EVENT_TYPES.ITEM_APPROVED || event.type === SSE_EVENT_TYPES.ITEM_REJECTED)) {
-          console.log('Item status changed, refreshing dashboard...');
           // Refresh items to reflect status change (e.g. pending -> approved)
           this.loadMyItems();
           this.loadPendingItems();
@@ -116,14 +119,17 @@ export class DashboardComponent implements OnInit, OnDestroy {
         this.loading.set(true);
         this.paymentService.verifyPayment(params).subscribe({
           next: (res) => {
-            console.log('Payment verified:', res);
             // Clear query params to prevent re-verification on reload
             this.router.navigate([], {
               relativeTo: this.route,
               queryParams: {},
               replaceUrl: true
             });
-            this.modalService.alert('Payment verified successfully!', 'Success');
+            if (res.verified) {
+              this.modalService.alert('Payment verified successfully!', 'Success');
+            } else {
+              this.modalService.alert('Payment is still being confirmed. Please check back shortly.', 'Payment Pending');
+            }
             this.loadAllData(); // Reload data to show updated wallet/history
           },
           error: (err) => {
@@ -392,7 +398,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     switch (type) {
       case 'PAYMENT': return 'text-red-500 bg-red-50';
       case 'PAYOUT': return 'text-emerald-500 bg-emerald-50';
-      case 'REFUND': return 'text-[#3949AB] bg-[#E8EAF6]';
+      case 'REFUND': return 'text-brand-600 bg-brand-50';
       case 'DEPOSIT': return 'text-amber-500 bg-amber-50';
       default: return 'text-gray-500 bg-gray-50';
     }
@@ -412,7 +418,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       case 'COMPLETED': return 'bg-emerald-100 text-emerald-700';
       case 'PENDING': return 'bg-amber-100 text-amber-700';
       case 'FAILED': return 'bg-red-100 text-red-700';
-      case 'REFUNDED': return 'bg-[#E8EAF6] text-[#3949AB]';
+      case 'REFUNDED': return 'bg-brand-50 text-brand-600';
       default: return 'bg-gray-100 text-gray-700';
     }
   }
@@ -524,7 +530,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       }
     }
 
-    return 'https://via.placeholder.com/80';
+    return '/placeholder-item.svg';
   }
 
   canRespondToRequest(booking: Booking | null | undefined): boolean {
@@ -604,8 +610,17 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
   }
 
-  navigateToPayment() {
-    this.router.navigate(['/payment-methods']);
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.showDeleteModal) {
+      this.cancelDelete();
+    } else if (this.showReturnConfirmModal()) {
+      this.cancelReturnConfirmation();
+    } else if (this.showReviewModal) {
+      this.closeReviewModal();
+    } else if (this.showRequestModal()) {
+      this.closeRequestModal();
+    }
   }
 
   // Review modal
@@ -675,7 +690,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
       this.reviewService.addUserReview(borrowerId, stars).subscribe({
         next: () => {
-          console.log('Review submitted successfully');
           if (itemId) {
             this.removeLentItemFromUi(itemId);
             this.markAsReturned({ id: itemId } as Item, { skipConfirm: true, skipStatusUpdate: true });

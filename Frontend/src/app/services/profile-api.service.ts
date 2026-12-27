@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface UserProfileDTO {
   profileImageUrl: string;
@@ -26,7 +27,7 @@ export interface PasswordChangeRequest {
 @Injectable({ providedIn: 'root' })
 export class ProfileApiService {
   private http = inject(HttpClient);
-  private baseUrl = 'http://localhost:8080/users';
+  private baseUrl = `${environment.apiUrl}/users`;
 
   // Auth headers are added automatically by the auth interceptor
 

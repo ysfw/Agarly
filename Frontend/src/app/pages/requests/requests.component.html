@@ -1,191 +1,194 @@
-<div class="min-h-screen w-full bg-[#F5F7FA]">
+<div class="min-h-screen w-full bg-surface">
   @if (auth()) {
   <app-navbar-logged-in></app-navbar-logged-in>
   } @else {
   <app-navbar></app-navbar>
   }
-  <div class="max-w-5xl mx-auto px-6 py-8">
-    <div class="flex items-center justify-between mb-8">
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
       <div>
-        <h1 class="text-3xl font-bold text-[#1A237E] mb-2">Item Requests</h1>
-        <p class="text-gray-600">Help your neighbors by offering items they need</p>
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-1">Item requests</h1>
+        <p class="text-sm text-slate-500">Post what you need or offer idle items to neighbors</p>
       </div>
-      <button (click)="router.navigate(['/request-item'])"
-        class="flex items-center gap-2 px-6 py-3 bg-[#3949AB] text-white rounded-xl font-semibold hover:bg-[#1A237E] transition-colors shadow-md">
-        <lucide-icon [img]="PlusIcon" class="w-5 h-5"></lucide-icon>
-        Post Request
+      <button type="button" (click)="router.navigate(['/request-item'])"
+        class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-semibold hover:bg-brand-700 transition-colors shrink-0">
+        <lucide-icon [img]="PlusIcon" class="w-4 h-4"></lucide-icon>
+        <span>Post request</span>
       </button>
     </div>
 
-    <div class="flex gap-2 mb-6">
-      <button (click)="selectTab('all')"
-        class="px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300"
+    <div class="flex gap-1 border-b border-slate-200 mb-6" role="tablist" aria-label="Request views">
+      <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'all'"
+        (click)="selectTab('all')"
+        class="px-4 py-2.5 text-sm font-medium border-b-2 transition-colors"
         [ngClass]="activeTab() === 'all'
-          ? 'bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white shadow-md'
-          : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
-        All Requests
+          ? 'border-brand-600 text-brand-700'
+          : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'">
+        All requests
       </button>
-      <button (click)="selectTab('mine')"
-        class="px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300"
+      <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'mine'"
+        (click)="selectTab('mine')"
+        class="px-4 py-2.5 text-sm font-medium border-b-2 transition-colors"
         [ngClass]="activeTab() === 'mine'
-          ? 'bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white shadow-md'
-          : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
-        My Requests
+          ? 'border-brand-600 text-brand-700'
+          : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'">
+        My requests
       </button>
-      <button (click)="selectTab('offers')"
-        class="px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300"
+      <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'offers'"
+        (click)="selectTab('offers')"
+        class="px-4 py-2.5 text-sm font-medium border-b-2 transition-colors"
         [ngClass]="activeTab() === 'offers'
-          ? 'bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white shadow-md'
-          : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'">
-        My Offers
+          ? 'border-brand-600 text-brand-700'
+          : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'">
+        My offers
       </button>
     </div>
 
-    <!-- Loading State -->
     @if (loading()) {
-    <div class="flex flex-col items-center justify-center py-16">
-      <lucide-icon [img]="LoaderIcon" class="w-12 h-12 text-[#3949AB] animate-spin mb-4"></lucide-icon>
-      <p class="text-gray-600">Loading requests...</p>
+    <div class="space-y-3 animate-pulse" aria-busy="true" aria-label="Loading requests">
+      @for (s of [1, 2, 3]; track s) {
+      <div class="bg-white border border-slate-200 rounded-xl p-6 space-y-3">
+        <div class="flex justify-between gap-4">
+          <div class="h-5 w-1/2 bg-slate-200 rounded"></div>
+          <div class="h-5 w-20 bg-slate-100 rounded-md"></div>
+        </div>
+        <div class="h-3.5 w-3/4 bg-slate-100 rounded"></div>
+        <div class="flex gap-4 pt-1">
+          <div class="h-3 w-24 bg-slate-100 rounded"></div>
+          <div class="h-3 w-28 bg-slate-100 rounded"></div>
+        </div>
+      </div>
+      }
     </div>
-    }
-
-    <!-- Error State -->
-    @else if (error()) {
-    <div class="bg-red-50 border border-red-200 rounded-2xl p-6 text-center">
-      <p class="text-red-700 font-medium">{{ error() }}</p>
-      <button (click)="loadRequests(activeTab())"
-        class="mt-4 px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
-        Try Again
+    } @else if (error()) {
+    <div role="alert" class="bg-red-50 border border-red-200 rounded-xl p-6 text-center">
+      <p class="text-sm text-red-700 font-medium">{{ error() }}</p>
+      <button type="button" (click)="loadRequests(activeTab())"
+        class="mt-4 px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-semibold hover:bg-red-700 transition-colors">
+        Try again
       </button>
     </div>
-    }
-
-    @else {
+    } @else {
       @if (activeTab() === 'offers') {
-      @if (offers().length === 0) {
-      <div class="bg-white rounded-2xl p-12 text-center shadow-sm">
-        <p class="text-gray-600 text-lg mb-4">You have not made any offers yet</p>
-        <p class="text-gray-500 text-sm">Browse requests and offer your help to see them here.</p>
-      </div>
-      } @else {
-      <div class="space-y-4">
-        @for (offer of offers(); track offer.id ?? offer.description) {
-        <div (click)="openOfferRequest(offer)"
-          class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow cursor-pointer">
-          <div class="flex items-start justify-between mb-4">
-            <div class="flex-1">
-              <div class="flex items-center gap-3 mb-2">
-                <h3 class="text-xl font-semibold text-[#1A237E]">{{ getOfferRequestTitle(offer) }}</h3>
-                @if (offer.request?.category) {
-                <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs font-semibold">
-                  {{ offer.request?.category }}
+        @if (offers().length === 0) {
+        <div class="bg-white border border-slate-200 rounded-xl p-12 text-center">
+          <h2 class="text-base font-semibold text-slate-900 mb-1">No offers sent yet</h2>
+          <p class="text-sm text-slate-500">Browse neighbor requests and offer an item to see them here.</p>
+        </div>
+        } @else {
+        <div class="space-y-3">
+          @for (offer of offers(); track offer.id ?? offer.description) {
+          <div (click)="openOfferRequest(offer)"
+            class="bg-white border border-slate-200 rounded-xl p-5 hover:border-slate-300 transition-colors cursor-pointer">
+            <div class="flex items-start justify-between gap-4 mb-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2.5 flex-wrap mb-1.5">
+                  <h3 class="text-base font-semibold text-slate-900">{{ getOfferRequestTitle(offer) }}</h3>
+                  @if (offer.request?.category) {
+                  <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded-md text-xs font-medium">
+                    {{ offer.request?.category }}
+                  </span>
+                  }
+                </div>
+                <p class="text-sm text-slate-600 line-clamp-2">{{ offer.description || 'No message provided.' }}</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold shrink-0"
+                [ngClass]="getOfferStatusBadgeClass(offer.status)">
+                {{ getOfferStatusText(offer.status) }}
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+              <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500">
+                <span class="inline-flex items-center gap-1.5">
+                  <lucide-icon [img]="UserIcon" class="w-3.5 h-3.5"></lucide-icon>
+                  {{ getOfferRequestOwnerName(offer) }}
+                </span>
+                <span class="inline-flex items-center gap-1.5 tabular-nums">
+                  <lucide-icon [img]="CalendarIcon" class="w-3.5 h-3.5"></lucide-icon>
+                  {{ getOfferRequestDates(offer) }}
+                </span>
+                @if (formatOfferTimestamp(offer.createdAt)) {
+                <span class="inline-flex items-center gap-1.5">
+                  <lucide-icon [img]="ClockIcon" class="w-3.5 h-3.5"></lucide-icon>
+                  Sent {{ formatOfferTimestamp(offer.createdAt) }}
                 </span>
                 }
               </div>
-              <p class="text-gray-600 mb-3">{{ offer.description || 'No message provided.' }}</p>
+
+              <button type="button" (click)="openOfferRequest(offer, $event)"
+                class="px-3.5 py-1.5 bg-brand-600 text-white rounded-lg text-xs font-semibold hover:bg-brand-700 transition-colors shrink-0">
+                View request
+              </button>
             </div>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold" [ngClass]="getOfferStatusBadgeClass(offer.status)">
-              {{ getOfferStatusText(offer.status) }}
-            </span>
           </div>
-          <div class="flex flex-wrap items-center gap-4 text-sm text-gray-600">
-            <div class="flex items-center gap-2">
-              <lucide-icon [img]="UserIcon" class="w-4 h-4"></lucide-icon>
-              <span>{{ getOfferRequestOwnerName(offer) }}</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <lucide-icon [img]="CalendarIcon" class="w-4 h-4"></lucide-icon>
-              <span>{{ getOfferRequestDates(offer) }}</span>
-            </div>
-            @if (formatOfferTimestamp(offer.createdAt)) {
-            <div class="flex items-center gap-2">
-              <lucide-icon [img]="ClockIcon" class="w-4 h-4"></lucide-icon>
-              <span>Sent {{ formatOfferTimestamp(offer.createdAt) }}</span>
-            </div>
-            }
-          </div>
-          <div class="mt-4 pt-4 border-t border-gray-200 flex items-center justify-between">
-            <span class="text-sm text-gray-600">
-              Offer Status: {{ getOfferStatusText(offer.status) }}
-            </span>
-            <button
-              type="button"
-              class="px-4 py-2 bg-[#3949AB] text-white rounded-lg font-semibold hover:bg-[#1A237E] transition-colors"
-              (click)="openOfferRequest(offer, $event)">
-              View Request
-            </button>
-          </div>
+          }
         </div>
         }
-      </div>
-      }
       } @else {
-      @if (requests().length === 0) {
-      <div class="bg-white rounded-2xl p-12 text-center shadow-sm">
-        <p class="text-gray-600 text-lg mb-4">{{ activeTab() === 'mine' ? 'You have not posted any requests yet' : 'No requests available yet' }}</p>
-        <p class="text-gray-500 text-sm">{{ activeTab() === 'mine' ? 'Post a request to get started.' : 'Be the first to post a request!' }}</p>
-      </div>
-      } @else {
-      <div class="space-y-4">
-        @for (request of requests(); track request.id) {
-        <div (click)="openRequestDetails(request)"
-          class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow cursor-pointer">
-          <div class="flex items-start justify-between mb-4">
-            <div class="flex-1">
-              <div class="flex items-center gap-3 mb-2">
-                <h3 class="text-xl font-semibold text-[#1A237E]">{{request.title}}</h3>
-                <span class="px-3 py-1 rounded-full text-xs font-semibold" [class]="getUrgencyColor(request.urgency)">
-                  {{getUrgencyText(request.urgency)}}
+        @if (requests().length === 0) {
+        <div class="bg-white border border-slate-200 rounded-xl p-12 text-center">
+          <h2 class="text-base font-semibold text-slate-900 mb-1">
+            {{ activeTab() === 'mine' ? 'You have not posted any requests yet' : 'No open requests yet' }}
+          </h2>
+          <p class="text-sm text-slate-500 mb-5">
+            {{ activeTab() === 'mine' ? 'Post a request when you need something specific.' : 'Post the first item request for neighbors nearby.' }}
+          </p>
+          <button type="button" (click)="router.navigate(['/request-item'])"
+            class="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-semibold hover:bg-brand-700 transition-colors">
+            Post request
+          </button>
+        </div>
+        } @else {
+        <div class="space-y-3">
+          @for (request of requests(); track request.id) {
+          <div (click)="openRequestDetails(request)"
+            class="bg-white border border-slate-200 rounded-xl p-5 hover:border-slate-300 transition-colors cursor-pointer">
+            <div class="flex items-start justify-between gap-4 mb-2">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h3 class="text-base font-semibold text-slate-900">{{ request.title }}</h3>
+                <span class="px-2 py-0.5 rounded-md text-xs font-semibold" [class]="getUrgencyColor(request.urgency)">
+                  {{ getUrgencyText(request.urgency) }}
                 </span>
                 @if (request.category) {
-                <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs font-semibold">
-                  {{request.category}}
+                <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded-md text-xs font-medium">
+                  {{ request.category }}
                 </span>
                 }
               </div>
-              <p class="text-gray-600 mb-3">{{request.description}}</p>
+              <span class="text-xs font-medium text-slate-500 shrink-0">{{ request.status || 'PENDING' }}</span>
+            </div>
+
+            <p class="text-sm text-slate-600 mb-4 line-clamp-2">{{ request.description }}</p>
+
+            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500">
+                <span class="inline-flex items-center gap-1.5">
+                  <lucide-icon [img]="UserIcon" class="w-3.5 h-3.5"></lucide-icon>
+                  {{ getRequesterName(request) }}
+                </span>
+                <span class="inline-flex items-center gap-1.5 tabular-nums">
+                  <lucide-icon [img]="CalendarIcon" class="w-3.5 h-3.5"></lucide-icon>
+                  {{ getFormattedDate(request.startDate) }} &ndash; {{ getFormattedDate(request.endDate) }}
+                </span>
+                @if (activeTab() === 'mine') {
+                <span class="px-2 py-0.5 bg-brand-50 text-brand-700 rounded-md font-semibold tabular-nums">
+                  {{ getOfferCount(request) }} {{ getOfferCount(request) === 1 ? 'offer' : 'offers' }}
+                </span>
+                }
+              </div>
+
+              <button type="button" (click)="openRequestDetails(request, $event)"
+                class="px-3.5 py-1.5 bg-brand-600 text-white rounded-lg text-xs font-semibold hover:bg-brand-700 transition-colors shrink-0">
+                {{ activeTab() === 'mine' ? 'View' : 'Offer item' }}
+              </button>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-4 text-sm text-gray-600">
-            <div class="flex items-center gap-2">
-              <lucide-icon [img]="UserIcon" class="w-4 h-4"></lucide-icon>
-              <span>{{getRequesterName(request)}}</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <lucide-icon [img]="CalendarIcon" class="w-4 h-4"></lucide-icon>
-              <span>{{getFormattedDate(request.startDate)}} - {{getFormattedDate(request.endDate)}}</span>
-            </div>
-          </div>
-          <div class="mt-4 pt-4 border-t border-gray-200 flex items-center justify-between">
-            <div class="flex items-center gap-3 text-sm text-gray-600">
-              <span>{{request.status || 'PENDING'}}</span>
-              @if (activeTab() === 'mine') {
-              <span class="px-3 py-1 bg-[#E8EAF6] text-[#3949AB] rounded-full text-xs font-semibold">
-                {{ getOfferCount(request) }} {{ getOfferCount(request) === 1 ? 'Offer' : 'Offers' }}
-              </span>
-              }
-            </div>
-            @if (activeTab() === 'mine') {
-            <button
-              type="button"
-              class="px-4 py-2 bg-[#3949AB] text-white rounded-lg font-semibold hover:bg-[#1A237E] transition-colors"
-              (click)="openRequestDetails(request, $event)">
-              View
-            </button>
-            } @else {
-            <button
-              type="button"
-              class="px-4 py-2 bg-[#C6FF00] text-[#1A237E] rounded-lg font-semibold hover:bg-[#B0E600] transition-colors"
-              (click)="openRequestDetails(request, $event)">
-              Offer Item
-            </button>
-            }
-          </div>
+          }
         </div>
         }
-      </div>
-      }
       }
     }
-  </div>
+  </main>
 </div>

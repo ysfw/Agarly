@@ -49,7 +49,7 @@ public class SearchController {
         criteria.setLatitude(latitude);
         criteria.setLongitude(longitude);
         criteria.setRadius(radius);
-        criteria.setApprovalStatus(approvalStatus);
+        criteria.setApprovalStatus(ItemStatus.APPROVED);
         criteria.setRentalStatus(rentalStatus);
         criteria.setSortBy(sortBy);
         criteria.setSortDirection(sortDirection);
@@ -62,6 +62,7 @@ public class SearchController {
     public List<Item> searchByCategory(@PathVariable ItemCategory category) {
         SearchCriteria criteria = new SearchCriteria();
         criteria.setCategory(category);
+        criteria.setApprovalStatus(ItemStatus.APPROVED);
         return searchService.searchItems(criteria);
     }
 

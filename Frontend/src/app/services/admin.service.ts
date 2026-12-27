@@ -2,6 +2,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, tap, catchError, of } from 'rxjs';
 import { Router } from '@angular/router';
+import { environment } from '../../environments/environment';
 
 export interface AdminLoginCredentials {
     email: string;
@@ -75,7 +76,7 @@ export interface AdminSupportTicketDto {
 export class AdminService {
     private http = inject(HttpClient);
     private router = inject(Router);
-    private baseUrl = 'http://localhost:8080';
+    private baseUrl = `${environment.apiUrl}`;
 
     // Admin authentication state
     private adminToken = signal<string | null>(localStorage.getItem('adminToken'));
@@ -98,7 +99,6 @@ export class AdminService {
             tap(response => {
                 // Backend returns "Token" with capital T
                 const token = response.Token;
-                console.log('Admin token received:', token ? 'yes' : 'no');
                 localStorage.setItem('adminToken', token);
                 this.adminToken.set(token);
                 this.isAdminLoggedIn.set(true);
@@ -107,14 +107,11 @@ export class AdminService {
     }
 
     logout(): void {
-        console.log('AdminService: Logging out admin');
         localStorage.removeItem('adminToken');
-        localStorage.removeItem('isAuthenticated'); // Clear any shared auth state
         this.adminToken.set(null);
         this.isAdminLoggedIn.set(false);
         // Force navigation and reload to ensure clean state
         this.router.navigate(['/admin-login']).then(() => {
-            console.log('AdminService: Navigated to admin login');
         });
     }
 

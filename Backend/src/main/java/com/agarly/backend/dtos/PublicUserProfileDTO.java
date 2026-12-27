@@ -58,9 +58,16 @@ public class PublicUserProfileDTO {
         this.city = user.getProfile() != null ? user.getProfile().getCity() : "";
         this.state = user.getProfile() != null ? user.getProfile().getState() : "";
         this.totalItemsPosted = totalItemsPosted;
-        this.walletBalance = user.getWalletBalance() != null ? user.getWalletBalance() : java.math.BigDecimal.ZERO;
-        this.totalEarnings = totalEarnings != null ? totalEarnings : java.math.BigDecimal.ZERO;
-        this.totalSpent = totalSpent != null ? totalSpent : java.math.BigDecimal.ZERO;
+        boolean isOwnerOrAdminView = !applyPrivacy || (viewer != null && viewer.getId().equals(user.getId()));
+        this.walletBalance = isOwnerOrAdminView
+                ? (user.getWalletBalance() != null ? user.getWalletBalance() : java.math.BigDecimal.ZERO)
+                : null;
+        this.totalEarnings = isOwnerOrAdminView
+                ? (totalEarnings != null ? totalEarnings : java.math.BigDecimal.ZERO)
+                : null;
+        this.totalSpent = isOwnerOrAdminView
+                ? (totalSpent != null ? totalSpent : java.math.BigDecimal.ZERO)
+                : null;
         this.joinedDate = user.getCreatedAt() != null ? user.getCreatedAt()
                 : LocalDateTime.now(java.time.ZoneId.of("Africa/Cairo"));
         this.blocked = user.getBlocked();

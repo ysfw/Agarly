@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { LucideAngularModule, ArrowLeft, Lock, Eye, EyeOff, Shield, Check, X, Loader2, AlertTriangle } from 'lucide-angular';
 import { ProfileApiService, PasswordChangeRequest } from '../../services/profile-api.service';
+import { NavbarLoggedInComponent } from '../../components/navbar-logged-in/navbar-logged-in.component';
 
 @Component({
   selector: 'app-password-change',
   standalone: true,
-  imports: [FormsModule, LucideAngularModule, CommonModule],
+  imports: [FormsModule, LucideAngularModule, CommonModule, NavbarLoggedInComponent],
   templateUrl: './password-change.html',
   styleUrl: './password-change.css',
 })

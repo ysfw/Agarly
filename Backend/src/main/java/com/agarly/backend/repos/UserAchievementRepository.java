@@ -2,6 +2,7 @@ package com.agarly.backend.repos;
 
 import com.agarly.backend.models.User;
 import com.agarly.backend.models.UserAchievement;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -14,6 +15,7 @@ import java.util.Optional;
 public interface UserAchievementRepository extends JpaRepository<UserAchievement, Long> {
     List<UserAchievement> findByUser(User user);
 
+    @EntityGraph(attributePaths = "achievement")
     List<UserAchievement> findByUserId(Long userId);
 
     Optional<UserAchievement> findByUserIdAndAchievementId(Long userId, Long achievementId);

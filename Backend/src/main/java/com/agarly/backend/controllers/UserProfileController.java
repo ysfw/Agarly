@@ -32,7 +32,7 @@ public class UserProfileController {
 
     @GetMapping("/profile")
     public ResponseEntity<UserProfileDTO> getProfile(@CurrentUser UserPrincipal principal) {
-        UserProfileDTO profile = userProfileService.getProfile(principal.getUsername());
+        UserProfileDTO profile = userProfileService.getProfile(principal.getUser());
         return ResponseEntity.ok(profile);
     }
 

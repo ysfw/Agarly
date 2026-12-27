@@ -4,8 +4,8 @@ import com.agarly.backend.dtos.UpdateItemRequest;
 import com.agarly.backend.models.Enums.ItemCategory;
 import com.agarly.backend.models.Item;
 import com.agarly.backend.models.User;
+import com.agarly.backend.repos.UserRepository;
 import com.agarly.backend.services.ItemService;
-import com.agarly.backend.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -21,13 +21,13 @@ public class ItemController {
     @Autowired
     private ItemService itemService;
     @Autowired
-    private UserService userService;
+    private UserRepository userRepository;
 
     private User getCurrentUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         assert authentication != null;
         String username = authentication.getName();
-        return userService.findByUsername(username); // Assuming email is the principal
+        return userRepository.findByUsername(username);
     }
 
     @PostMapping
@@ -90,17 +90,17 @@ public class ItemController {
     @PostMapping("/{id}/lend")
     public ResponseEntity<Void> lendItem(@PathVariable Long id, @RequestParam String borrowerEmail,
             @RequestParam(required = false) java.time.LocalDate dueDate) {
-        User borrower = userService.findByEmail(borrowerEmail);
+        User borrower = userRepository.findByEmail(borrowerEmail);
         if (borrower == null) {
             return ResponseEntity.badRequest().build();
         }
-        itemService.lendItem(id, borrower, dueDate);
+        itemService.lendItem(id, borrower, dueDate, getCurrentUser());
         return ResponseEntity.ok().build();
     }
 
     @PostMapping("/{id}/return")
     public ResponseEntity<Void> returnItem(@PathVariable Long id) {
-        itemService.returnItem(id);
+        itemService.returnItem(id, getCurrentUser());
         return ResponseEntity.ok().build();
     }
 }

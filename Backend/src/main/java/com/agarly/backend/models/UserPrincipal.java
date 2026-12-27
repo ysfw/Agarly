@@ -38,7 +38,7 @@ public class UserPrincipal implements UserDetails {
 
     @Override
     public boolean isAccountNonLocked() {
-        return !user.getBlocked();
+        return !Boolean.TRUE.equals(user.getBlocked()) && !Boolean.TRUE.equals(user.isBanned());
     }
 
     @Override
@@ -48,8 +48,10 @@ public class UserPrincipal implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return user.getActivated();
+        return !Boolean.FALSE.equals(user.getActivated());
     }
 
     public Long getId() { return user.getId(); }
+
+    public User getUser() { return user; }
 }

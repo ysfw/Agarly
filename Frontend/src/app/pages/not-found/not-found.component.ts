@@ -1,77 +1,63 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
-import { LucideAngularModule, Home, Search, ArrowLeft } from 'lucide-angular';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { LucideAngularModule, Home, ArrowLeft } from 'lucide-angular';
+import { AuthService } from '../../services/auth.service';
+import { NavbarComponent } from '../../components/navbar/navbar.component';
+import { NavbarLoggedInComponent } from '../../components/navbar-logged-in/navbar-logged-in.component';
 
 @Component({
-    selector: 'app-not-found',
-    standalone: true,
-    imports: [LucideAngularModule],
-    template: `
-    <div class="min-h-screen w-full bg-gradient-to-br from-[#F5F7FA] to-[#E8EAF6] flex items-center justify-center px-6">
-      <div class="max-w-2xl w-full text-center">
-        <!-- 404 Number -->
-        <div class="mb-8">
-          <h1 class="text-[180px] font-bold bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] bg-clip-text text-transparent leading-none">
-            404
-          </h1>
-        </div>
+  selector: 'app-not-found',
+  standalone: true,
+  imports: [LucideAngularModule, RouterLink, NavbarComponent, NavbarLoggedInComponent],
+  template: `
+    <div class="min-h-screen w-full bg-surface flex flex-col">
+      @if (auth()) {
+      <app-navbar-logged-in></app-navbar-logged-in>
+      } @else {
+      <app-navbar></app-navbar>
+      }
 
-        <!-- Message -->
-        <div class="mb-8">
-          <h2 class="text-3xl font-bold text-[#1A237E] mb-4">Page Not Found</h2>
-          <p class="text-gray-600 text-lg mb-2">
-            Oops! The page you're looking for doesn't exist.
-          </p>
-          <p class="text-gray-500">
-            It might have been moved, deleted, or the URL might be incorrect.
-          </p>
-        </div>
+      <main class="flex-1 max-w-lg mx-auto px-4 py-16 flex flex-col items-center justify-center text-center">
+        <p class="text-6xl sm:text-7xl font-extrabold text-brand-900 tracking-tight tabular-nums mb-3">404</p>
+        <h1 class="text-2xl font-bold text-slate-900 mb-2">Page not found</h1>
+        <p class="text-sm text-slate-500 mb-8 max-w-sm leading-relaxed">
+          The page you are looking for does not exist or may have moved.
+        </p>
 
-        <!-- Illustration -->
-        <div class="mb-12 flex justify-center">
-          <div class="w-64 h-64 bg-white rounded-full flex items-center justify-center shadow-lg">
-            <lucide-icon [img]="SearchIcon" class="w-32 h-32 text-[#3949AB] opacity-20"></lucide-icon>
-          </div>
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <button 
-            (click)="goBack()"
-            class="flex items-center justify-center gap-2 px-8 py-4 bg-white text-[#3949AB] rounded-xl font-semibold hover:bg-[#E8EAF6] transition-all shadow-md">
-            <lucide-icon [img]="ArrowLeftIcon" class="w-5 h-5"></lucide-icon>
-            Go Back
+        <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+          <button type="button" (click)="goBack()"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white border border-slate-300 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-50 transition-colors">
+            <lucide-icon [img]="ArrowLeftIcon" class="w-4 h-4"></lucide-icon>
+            <span>Go back</span>
           </button>
-          
-          <button 
-            (click)="goHome()"
-            class="flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white rounded-xl font-semibold hover:from-[#1A237E] hover:to-[#3949AB] transition-all shadow-lg">
-            <lucide-icon [img]="HomeIcon" class="w-5 h-5"></lucide-icon>
-            Go to Home
+
+          <button type="button" (click)="goHome()"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-brand-600 text-white rounded-lg text-sm font-semibold hover:bg-brand-700 transition-colors">
+            <lucide-icon [img]="HomeIcon" class="w-4 h-4"></lucide-icon>
+            <span>Back to home</span>
           </button>
         </div>
 
-        <!-- Help Text -->
-        <div class="mt-12 text-sm text-gray-500">
-          <p>Need help? <a href="/support" class="text-[#3949AB] hover:underline font-semibold">Contact Support</a></p>
-        </div>
-      </div>
+        <p class="mt-8 text-xs text-slate-500">
+          Need help?
+          <a routerLink="/support" class="text-brand-600 font-semibold hover:underline ml-1">Contact support</a>
+        </p>
+      </main>
     </div>
-  `,
-    styles: []
+  `
 })
 export class NotFoundComponent {
-    readonly HomeIcon = Home;
-    readonly SearchIcon = Search;
-    readonly ArrowLeftIcon = ArrowLeft;
+  readonly HomeIcon = Home;
+  readonly ArrowLeftIcon = ArrowLeft;
 
-    constructor(private router: Router) { }
+  private router = inject(Router);
+  auth = inject(AuthService).isLoggedIn;
 
-    goBack(): void {
-        window.history.back();
-    }
+  goBack(): void {
+    window.history.back();
+  }
 
-    goHome(): void {
-        this.router.navigate(['/home']);
-    }
+  goHome(): void {
+    this.router.navigate(['/home']);
+  }
 }

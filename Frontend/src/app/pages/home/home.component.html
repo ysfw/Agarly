@@ -1,4 +1,4 @@
-<div class="min-h-screen w-full bg-[#F5F7FA]">
+<div class="min-h-screen w-full bg-surface flex flex-col">
   @if (auth()) {
   <app-navbar-logged-in></app-navbar-logged-in>
   } @else {
@@ -6,104 +6,145 @@
   }
 
   <!-- Hero Section -->
-  <div class="relative bg-[#9FA8DA] overflow-hidden">
-    <div class="max-w-7xl mx-auto px-6 py-24 md:py-32 relative z-10">
-      <div class="max-w-2xl text-center mx-auto text-white">
-        <h1 class="text-3xl md:text-4xl font-bold mb-4">Share with Your Community</h1>
-        <p class="text-lg opacity-90">
-          Borrow and lend household items with trusted neighbors. Save money, reduce waste, and build stronger
-          connections.
-        </p>
-      </div>
-    </div>
-
-    <!-- Quarter Circle Add Item Button -->
-    <button (click)="navigateToAddItem()"
-      class="absolute top-0 right-0 h-full aspect-square bg-[#C6FF00] rounded-bl-full flex items-center justify-center hover:scale-105 transition-transform cursor-pointer group z-20 shadow-lg border-none outline-none">
-      <div class="flex flex-col items-center justify-center ml-10 mb-10">
-        <lucide-icon [img]="PlusIcon"
-          class="w-8 h-8 text-[#1A237E] mb-1 group-hover:rotate-90 transition-transform duration-300"></lucide-icon>
-        <span class="text-[#1A237E] font-medium text-lg">Add Item</span>
-      </div>
-    </button>
-  </div>
-  <div class="max-w-7xl mx-auto px-6 py-8">
-    <div class="mb-12 -mt-16 relative z-30">
-      <!-- Rich Search Bar -->
-      <div class="relative max-w-5xl mx-auto">
-        <div
-          class="bg-white rounded-full shadow-xl p-2 flex flex-col md:flex-row items-center gap-2 border border-gray-100">
-          <!-- What Input -->
-          <div
-            class="flex-1 w-full relative group px-6 py-2 hover:bg-gray-50 rounded-full transition-colors cursor-text">
-            <label class="block text-xs font-bold text-[#1A237E] uppercase tracking-wider mb-0.5 ml-1">What</label>
-            <input type="text" placeholder="Search for items..." [(ngModel)]="searchQuery"
-              class="w-full bg-transparent border-none p-0 text-gray-800 placeholder-gray-400 focus:ring-0 focus:outline-none text-lg font-medium"
-              (keyup.enter)="handleSearch()">
-          </div>
-
-          <div class="hidden md:block w-px h-10 bg-gray-200"></div>
-
-          <!-- Where Input -->
-          <div
-            class="flex-1 w-full relative group px-6 py-2 hover:bg-gray-50 rounded-full transition-colors cursor-pointer"
-            (click)="openMap()">
-            <label class="block text-xs font-bold text-[#1A237E] uppercase tracking-wider mb-0.5 ml-1">Where</label>
-            <input type="text" placeholder="Location" [(ngModel)]="searchLocation" readonly
-              class="w-full bg-transparent border-none p-0 text-gray-800 placeholder-gray-400 focus:ring-0 focus:outline-none text-lg font-medium cursor-pointer">
-          </div>
-
-          <!-- Search Button -->
-          <button (click)="handleSearch()"
-            class="bg-[#3949AB] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-[#1A237E] hover:scale-105 transition-all duration-300 shrink-0 md:mr-1">
-            <lucide-icon [img]="SearchIcon" class="w-6 h-6"></lucide-icon>
-          </button>
+  <section class="bg-brand-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-20 sm:pt-20 sm:pb-24">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div class="max-w-2xl">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+            Rent what you need from neighbors nearby
+          </h1>
+          <p class="text-base sm:text-lg text-brand-100 leading-relaxed max-w-xl">
+            Tools, cameras, camping gear, and household essentials shared locally. Lower cost, less clutter.
+          </p>
         </div>
-      </div>
-    </div>
 
-    <div class="bg-gradient-to-r from-[#3949AB] to-[#5E35B1] rounded-2xl p-6 mb-8 shadow-md">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-4">
-          <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
-            <lucide-icon [img]="MessageSquareIcon" class="w-6 h-6 text-white"></lucide-icon>
-          </div>
-          <div>
-            <h3 class="text-xl font-bold text-white mb-1">
-              Can't find what you need?
-            </h3>
-            <p class="text-white/90">
-              Post a request and let neighbors offer their items
-            </p>
-          </div>
-        </div>
-        <button (click)="navigateToRequestItem()"
-          class="px-6 py-3 bg-white text-[#3949AB] rounded-xl font-semibold hover:bg-gray-100 transition-colors">
-          Post Request
+        <button type="button" (click)="navigateToAddItem()"
+          class="self-start md:self-auto shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-brand-900 font-semibold text-sm hover:bg-brand-50 transition-colors">
+          <lucide-icon [img]="PlusIcon" class="w-4 h-4"></lucide-icon>
+          <span>List an item</span>
         </button>
       </div>
     </div>
-    <div class="flex gap-3 mb-8 overflow-x-auto pb-2">
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 pb-16 flex-1">
+    <!-- Search Bar -->
+    <div class="-mt-9 mb-8 relative z-30">
+      <div class="max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-md p-2 flex flex-col md:flex-row items-stretch md:items-center gap-2">
+        <div class="flex-1 px-4 py-2 rounded-xl hover:bg-slate-50 transition-colors cursor-text">
+          <label for="home-search-what" class="block text-xs font-semibold text-slate-500 mb-0.5">What</label>
+          <input id="home-search-what" type="text" placeholder="Drill, camera, tent..." [(ngModel)]="searchQuery"
+            class="w-full bg-transparent border-none p-0 text-slate-900 placeholder-slate-400 focus:ring-0 focus:outline-none text-sm font-medium"
+            (keyup.enter)="handleSearch()">
+        </div>
+
+        <div class="hidden md:block w-px h-9 bg-slate-200"></div>
+
+        <div class="flex-1 px-4 py-2 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer" (click)="openMap()">
+          <label for="home-search-where" class="block text-xs font-semibold text-slate-500 mb-0.5">Where</label>
+          <input id="home-search-where" type="text" placeholder="Pick a location on map" [(ngModel)]="searchLocation" readonly
+            class="w-full bg-transparent border-none p-0 text-slate-900 placeholder-slate-400 focus:ring-0 focus:outline-none text-sm font-medium cursor-pointer">
+        </div>
+
+        <button type="button" (click)="handleSearch()" aria-label="Search items"
+          class="bg-brand-600 text-white px-6 py-3 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold hover:bg-brand-700 transition-colors shrink-0">
+          <lucide-icon [img]="SearchIcon" class="w-4 h-4"></lucide-icon>
+          <span>Search</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Filter Strip -->
+    <div class="flex gap-2 mb-6 overflow-x-auto pb-2" role="tablist" aria-label="Item categories">
       @for (category of categories; track category.name) {
-        <button (click)="toggleCategory(category.value)"
-                class="flex items-center gap-2 px-6 py-3 rounded-full font-semibold whitespace-nowrap transition-colors"
-                [ngClass]="selectedCategory === category.value ? 'bg-[#3949AB] text-white' : 'bg-white text-[#1A237E] hover:bg-gray-50'">
-          <lucide-icon [img]="category.icon" class="w-5 h-5"></lucide-icon>
+        <button type="button" (click)="toggleCategory(category.value)"
+          class="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap border transition-colors"
+          [ngClass]="selectedCategory === category.value
+            ? 'bg-brand-900 text-white border-brand-900'
+            : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:text-slate-900'">
+          <lucide-icon [img]="category.icon" class="w-4 h-4"></lucide-icon>
           {{ category.name }}
         </button>
       }
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      @for (item of filteredItems; track item.id) {
-      <app-item-card [item]="item"></app-item-card>
-      }
-      <button (click)="scrollToTop()"
-        class="fixed bottom-8 right-8 w-14 h-14 bg-[#3949AB] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform z-50 opacity-60 hover:opacity-100">
-        <lucide-icon [img]="ArrowUpIcon" class="w-8 h-8 text-white"></lucide-icon>
+    <!-- Listing Grid -->
+    @if (loading) {
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12" aria-busy="true" aria-label="Loading listings">
+        @for (s of [1, 2, 3, 4, 5, 6]; track s) {
+          <div class="bg-white rounded-xl overflow-hidden border border-slate-200 animate-pulse">
+            <div class="aspect-[4/3] bg-slate-200"></div>
+            <div class="p-4 space-y-3">
+              <div class="h-4 bg-slate-200 rounded w-3/4"></div>
+              <div class="h-3 bg-slate-100 rounded w-1/3"></div>
+              <div class="pt-3 border-t border-slate-100 flex justify-between">
+                <div class="h-4 bg-slate-200 rounded w-20"></div>
+                <div class="h-3 bg-slate-100 rounded w-24"></div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else if (filteredItems.length > 0) {
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+        @for (item of filteredItems; track item.id) {
+          <app-item-card [item]="item"></app-item-card>
+        }
+      </div>
+    } @else {
+      <div class="bg-white border border-slate-200 rounded-xl p-12 text-center mb-12">
+        <p class="text-base font-semibold text-slate-900 mb-1">No listings match this filter</p>
+        <p class="text-sm text-slate-500 mb-5">Try another category or post a request so neighbors can offer what you need.</p>
+        <button type="button" (click)="navigateToRequestItem()"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition-colors">
+          <lucide-icon [img]="MessageSquareIcon" class="w-4 h-4"></lucide-icon>
+          Post a request
+        </button>
+      </div>
+    }
+
+    <!-- Post Request Strip -->
+    <section class="bg-white border border-slate-200 rounded-xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-4">
+        <div class="w-10 h-10 bg-brand-50 rounded-lg flex items-center justify-center shrink-0">
+          <lucide-icon [img]="MessageSquareIcon" class="w-5 h-5 text-brand-600"></lucide-icon>
+        </div>
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">Can't find what you need?</h2>
+          <p class="text-sm text-slate-500">Post a request and let nearby lenders send you an offer.</p>
+        </div>
+      </div>
+      <button type="button" (click)="navigateToRequestItem()"
+        class="self-start sm:self-auto px-4 py-2.5 border border-slate-300 text-slate-800 rounded-lg text-sm font-semibold hover:bg-slate-50 transition-colors shrink-0">
+        Post a request
       </button>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div class="flex items-center gap-3">
+        <img src="assets/agarlyblu.png" alt="Agarly" class="h-5 w-auto">
+        <span>&copy; 2026</span>
+      </div>
+
+      <nav aria-label="Footer" class="flex items-center gap-5 font-medium text-slate-600">
+        @if (auth()) {
+          <a routerLink="/support" class="hover:text-brand-700 transition-colors">Help &amp; support</a>
+          <a routerLink="/user-guide" class="hover:text-brand-700 transition-colors">User guide</a>
+        } @else {
+          <a routerLink="/login" class="hover:text-brand-700 transition-colors">Sign in</a>
+          <a routerLink="/register" class="hover:text-brand-700 transition-colors">Create account</a>
+        }
+      </nav>
     </div>
-  </div>
+  </footer>
+
+  <button type="button" (click)="scrollToTop()" aria-label="Scroll to top"
+    class="fixed bottom-6 right-6 w-11 h-11 bg-white border border-slate-200 rounded-full flex items-center justify-center shadow-md hover:bg-slate-50 transition-colors z-40">
+    <lucide-icon [img]="ArrowUpIcon" class="w-5 h-5 text-slate-700"></lucide-icon>
+  </button>
 
   <app-location-picker [isOpen]="isMapOpen" [initialLat]="searchLat || undefined" [initialLng]="searchLng || undefined"
     (closePicker)="closeMap()" (locationPicked)="onLocationPicked($event)">

@@ -1,77 +1,124 @@
-<div
-  class="min-h-screen w-full bg-gradient-to-br from-[#F5F7FA] via-[#E8EAF6] to-[#C5CAE9] flex items-center justify-center p-6">
-  <div class="max-w-md w-full">
-    <!-- Header -->
-    <div class="text-center mb-8">
-      <img src="assets/agarlyblu.png" alt="Agarly" class="h-20 mx-auto mb-4">
+<div class="min-h-screen w-full flex flex-col lg:flex-row bg-white">
+  <!-- Staff Brand Panel (Desktop) -->
+  <aside class="hidden lg:flex lg:w-[44%] bg-slate-900 text-white p-12 flex-col justify-between">
+    <div class="flex items-center gap-3">
+      <a routerLink="/home" class="inline-block focus-visible:outline-white">
+        <img src="assets/agarlyblu.png" alt="Agarly" class="h-9 w-auto brightness-0 invert">
+      </a>
+      <span class="px-2 py-0.5 rounded-md bg-white/10 text-slate-200 text-xs font-semibold">
+        Operations
+      </span>
     </div>
 
-    <!-- Main Card -->
-    <div class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-white/50">
-      <h2 class="text-2xl font-bold text-[#1A237E] mb-6 text-center">Admin Login</h2>
+    <div class="max-w-md space-y-4">
+      <div class="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center">
+        <lucide-icon [img]="ShieldIcon" class="w-5 h-5 text-white"></lucide-icon>
+      </div>
+      <h2 class="text-3xl font-extrabold tracking-tight leading-tight">
+        Marketplace moderation &amp; support.
+      </h2>
+      <p class="text-slate-300 text-base leading-relaxed">
+        Restricted portal for reviewing pending listings, verifying requests, moderating accounts, and resolving tickets.
+      </p>
+    </div>
 
-      <form (ngSubmit)="handleSubmit()" class="space-y-5">
-        <!-- Email -->
+    <div class="text-xs text-slate-400">
+      Authorized Agarly administrators only
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <header class="lg:hidden flex items-center justify-between px-4 h-16 border-b border-slate-200 bg-white">
+    <div class="flex items-center gap-2.5">
+      <a routerLink="/home" class="inline-flex items-center">
+        <img src="assets/agarlyblu.png" alt="Agarly" class="h-8 w-auto">
+      </a>
+      <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">Admin</span>
+    </div>
+    <a routerLink="/login"
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
+      <lucide-icon [img]="ArrowLeftIcon" class="w-4 h-4"></lucide-icon>
+      <span>User sign in</span>
+    </a>
+  </header>
+
+  <!-- Admin Sign-in Form -->
+  <main class="flex-1 flex items-center justify-center px-6 py-10 sm:px-10 bg-white">
+    <div class="max-w-sm w-full">
+      <div class="mb-7">
+        <h1 class="text-2xl font-bold text-slate-900 tracking-tight mb-1.5">Admin sign in</h1>
+        <p class="text-sm text-slate-500">Use your administrator credentials to open the dashboard.</p>
+      </div>
+
+      <form (ngSubmit)="handleSubmit()" class="space-y-4" novalidate>
         <div>
-          <label class="block text-sm font-semibold text-[#1A237E] mb-2">Email</label>
-          <div class="relative">
-            <lucide-icon [img]="MailIcon"
-              class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
-            <input type="email" [(ngModel)]="formData.email" (ngModelChange)="ngOnChange('email')" name="email"
-              placeholder="admin@agarly.com"
-              class="w-full pl-14 pr-4 py-4 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:outline-none focus:ring-2 focus:ring-[#3949AB]/20 text-[#1A237E] transition-all"
-              required />
-          </div>
+          <label for="admin-email" class="block text-sm font-medium text-slate-800 mb-1.5">Email</label>
+          <input id="admin-email" type="email" autocomplete="email" [(ngModel)]="formData.email"
+            (ngModelChange)="ngOnChange('email')" name="email" placeholder="admin@agarly.com"
+            class="w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 transition-colors"
+            [ngClass]="errors.email ? 'border-red-300' : 'border-slate-300'"
+            required />
           @if (errors.email) {
-          <p class="text-red-500 text-sm mt-2">{{ errors.email }}</p>
+          <p class="text-red-600 text-xs mt-1.5 flex items-center gap-1">
+            <lucide-icon [img]="AlertCircleIcon" class="w-3.5 h-3.5 shrink-0"></lucide-icon>
+            {{ errors.email }}
+          </p>
           }
         </div>
 
-        <!-- Password -->
         <div>
-          <label class="block text-sm font-semibold text-[#1A237E] mb-2">Password</label>
+          <label for="admin-password" class="block text-sm font-medium text-slate-800 mb-1.5">Password</label>
           <div class="relative">
-            <lucide-icon [img]="LockIcon"
-              class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
-            <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="formData.password"
-              (ngModelChange)="ngOnChange('password')" name="password" placeholder="Enter your password"
-              class="w-full pl-14 pr-14 py-4 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:outline-none focus:ring-2 focus:ring-[#3949AB]/20 text-[#1A237E] transition-all"
+            <input id="admin-password" [type]="showPassword ? 'text' : 'password'" autocomplete="current-password"
+              [(ngModel)]="formData.password" (ngModelChange)="ngOnChange('password')" name="password"
+              placeholder="Enter your password"
+              class="w-full pl-3.5 pr-10 py-2.5 rounded-lg border text-sm text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 transition-colors"
+              [ngClass]="errors.password ? 'border-red-300' : 'border-slate-300'"
               required />
             <button type="button" (click)="togglePassword()"
-              class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-[#3949AB] transition-colors">
-              <lucide-icon [img]="showPassword ? EyeOffIcon : EyeIcon" class="w-5 h-5"></lucide-icon>
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 transition-colors">
+              <lucide-icon [img]="showPassword ? EyeOffIcon : EyeIcon" class="w-4 h-4"></lucide-icon>
             </button>
           </div>
           @if (errors.password) {
-          <p class="text-red-500 text-sm mt-2">{{ errors.password }}</p>
+          <p class="text-red-600 text-xs mt-1.5 flex items-center gap-1">
+            <lucide-icon [img]="AlertCircleIcon" class="w-3.5 h-3.5 shrink-0"></lucide-icon>
+            {{ errors.password }}
+          </p>
           }
         </div>
-
-        <!-- Submit -->
-        <button type="submit" class="w-full py-4 rounded-xl font-bold text-white transition-all shadow-lg flex items-center justify-center gap-3
-                       bg-gradient-to-r from-[#1A237E] to-[#3949AB] hover:from-[#0D1642] hover:to-[#1A237E] hover:shadow-xl
-                       disabled:opacity-50 disabled:cursor-not-allowed" [disabled]="loading">
-          @if (!loading) {
-          <lucide-icon [img]="ShieldIcon" class="w-5 h-5"></lucide-icon>
-          <span>Access Admin Portal</span>
-          } @else {
-          <lucide-icon [img]="LoaderIcon" class="w-5 h-5 animate-spin"></lucide-icon>
-          <span>Logging In...</span>
-          }
-        </button>
 
         @if (backendError) {
-        <div class="p-4 bg-red-50 border border-red-200 rounded-xl text-red-600 text-sm text-center">
-          {{ backendError }}
+        <div role="alert" class="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-xs flex items-center gap-2">
+          <lucide-icon [img]="AlertCircleIcon" class="w-4 h-4 shrink-0"></lucide-icon>
+          <span>{{ backendError }}</span>
         </div>
         }
+
+        <button type="submit"
+          class="w-full py-2.5 rounded-lg font-semibold text-sm text-white bg-slate-900 hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+          [disabled]="loading">
+          @if (!loading) {
+          <lucide-icon [img]="ShieldIcon" class="w-4 h-4"></lucide-icon>
+          <span>Sign in to admin portal</span>
+          } @else {
+          <lucide-icon [img]="LoaderIcon" class="w-4 h-4 animate-spin"></lucide-icon>
+          <span>Signing in...</span>
+          }
+        </button>
       </form>
 
-      <div class="mt-6 text-center">
-        <button routerLink="/login" class="text-sm text-gray-500 hover:text-[#3949AB] transition-colors">
-          ← Back to User Login
-        </button>
+      <div class="mt-7 pt-6 border-t border-slate-200 flex items-center justify-between text-sm">
+        <a routerLink="/login"
+          class="inline-flex items-center gap-1.5 text-slate-600 font-medium hover:text-slate-900 transition-colors">
+          <lucide-icon [img]="ArrowLeftIcon" class="w-4 h-4"></lucide-icon>
+          <span>Back to user sign in</span>
+        </a>
+        <a routerLink="/home" class="text-slate-500 hover:text-slate-900 text-xs font-medium">
+          Browse items
+        </a>
       </div>
     </div>
-  </div>
+  </main>
 </div>

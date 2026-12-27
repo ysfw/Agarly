@@ -1,31 +1,37 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 import { Location, CommonModule } from '@angular/common';
-import { LucideAngularModule, ArrowLeft, MapPin, CheckCircle, MessageCircle, ChevronLeft, ChevronRight, User, Edit } from 'lucide-angular';
+import { LucideAngularModule, ArrowLeft, MapPin, CheckCircle, ChevronLeft, ChevronRight, User, Edit, Image } from 'lucide-angular';
 import { ItemService } from '../../services/item.service';
 import { Item } from '../../models/item.model';
 import { MapDisplayComponent } from '../../components/map-display/map-display.component';
+import { NavbarComponent } from '../../components/navbar/navbar.component';
+import { NavbarLoggedInComponent } from '../../components/navbar-logged-in/navbar-logged-in.component';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-item-details',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule, MapDisplayComponent],
+  imports: [CommonModule, LucideAngularModule, MapDisplayComponent, NavbarComponent, NavbarLoggedInComponent],
   templateUrl: 'item-details.component.html'
 })
 export class ItemDetailsComponent implements OnInit {
   readonly ArrowLeftIcon = ArrowLeft;
   readonly MapPinIcon = MapPin;
   readonly CheckCircleIcon = CheckCircle;
-  readonly MessageCircleIcon = MessageCircle;
-  readonly ChevronLeftIcon = ChevronLeft;
-  readonly ChevronRightIcon = ChevronRight;
   readonly UserIcon = User;
   readonly EditIcon = Edit;
+  readonly ImageIcon = Image;
+
+  readonly ChevronLeftIcon = ChevronLeft;
+  readonly ChevronRightIcon = ChevronRight;
 
   router = inject(Router);
   route = inject(ActivatedRoute);
   location = inject(Location);
   itemService = inject(ItemService);
+  authService = inject(AuthService);
+  auth = this.authService.isLoggedIn;
 
   item: Item | undefined;
   id: string | null = null;
@@ -64,7 +70,20 @@ export class ItemDetailsComponent implements OnInit {
     if (this.item?.imageUrls && this.item.imageUrls.length > 0) {
       return this.item.imageUrls[this.currentImageIndex()];
     }
-    return 'assets/placeholder-image.jpg';
+    return '/placeholder-item.svg';
+  }
+
+  get hasImages(): boolean {
+    return (this.item?.imageUrls?.length ?? 0) > 0;
+  }
+
+  formatLabel(value?: string): string {
+    if (!value) return '';
+    return value
+      .toLowerCase()
+      .split('_')
+      .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+      .join(' ');
   }
 
   get hasMultipleImages(): boolean {

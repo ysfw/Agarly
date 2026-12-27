@@ -7,30 +7,28 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule],
   template: `
     @if (isOpen) {
-      <div class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm"
+      <div role="dialog" aria-modal="true" [attr.aria-label]="title"
+           class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
            (click)="onBackdropClick()">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 transform transition-all"
+        <div class="bg-white border border-slate-200 rounded-xl shadow-xl max-w-sm w-full overflow-hidden"
              (click)="$event.stopPropagation()">
-          <!-- Header -->
-          <div class="px-6 py-4 border-b border-gray-200">
-            <h3 class="text-xl font-semibold text-gray-900">{{ title }}</h3>
+          <div class="px-5 pt-5 pb-2">
+            <h3 class="text-base font-bold text-slate-900">{{ title }}</h3>
           </div>
 
-          <!-- Body -->
-          <div class="px-6 py-4">
-            <p class="text-gray-700 leading-relaxed">{{ message }}</p>
+          <div class="px-5 pb-5">
+            <p class="text-sm text-slate-600 leading-relaxed">{{ message }}</p>
           </div>
 
-          <!-- Footer -->
-          <div class="px-6 py-4 border-t border-gray-200 flex justify-end gap-3">
+          <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2.5">
             @if (showCancel) {
-              <button (click)="onCancel()"
-                      class="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors font-medium">
+              <button type="button" (click)="onCancel()"
+                      class="px-4 py-2 text-sm text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors font-semibold">
                 {{ cancelText }}
               </button>
             }
-            <button (click)="onConfirm()"
-                    class="px-4 py-2 text-white bg-[#3949AB] rounded-lg hover:bg-[#1A237E] transition-colors font-medium">
+            <button type="button" (click)="onConfirm()"
+                    class="px-4 py-2 text-sm text-white bg-brand-600 rounded-lg hover:bg-brand-700 transition-colors font-semibold">
               {{ confirmText }}
             </button>
           </div>
@@ -62,6 +60,10 @@ export class AlertModalComponent {
   }
 
   onBackdropClick() {
+    if (this.showCancel) {
+      this.onCancel();
+      return;
+    }
     this.close.emit();
   }
 }

@@ -1,7 +1,13 @@
-# Ignore Angular project files
-Frontend/angular.json
-Frontend/README.md
+# Ignore local environment and secrets
+.env
+.env.*
+!.env.example
+Backend/src/main/resources/application-local.properties
+uploads/
+Backend/uploads/
 
-# Ignore Spring Boot application properties
-# Backend/src/main/resources/application.properties
-# Backend/src/main/resources/application.properties
+# IDE & build artifacts
+Backend/target/
+Frontend/dist/
+Frontend/node_modules/
+/.idea

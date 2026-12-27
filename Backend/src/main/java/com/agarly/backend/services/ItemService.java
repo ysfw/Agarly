@@ -2,8 +2,11 @@ package com.agarly.backend.services;
 
 import com.agarly.backend.dtos.UpdateItemRequest;
 import com.agarly.backend.models.Enums.ItemCategory;
+import com.agarly.backend.models.Enums.ItemRentalStatus;
+import com.agarly.backend.models.Enums.ItemStatus;
 import com.agarly.backend.models.Item;
 import com.agarly.backend.repos.ItemRepository;
+import org.springframework.security.access.AccessDeniedException;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -26,8 +29,8 @@ public class ItemService {
     @Valid
     public Long createItem(Item item, User owner) {
         item.setOwner(owner);
-        item.setStatus(com.agarly.backend.models.Enums.ItemStatus.PENDING);
-        item.setRentalStatus(com.agarly.backend.models.Enums.ItemRentalStatus.AVAILABLE);
+        item.setStatus(ItemStatus.PENDING);
+        item.setRentalStatus(ItemRentalStatus.AVAILABLE);
         itemRepository.save(item);
 
         // Notify admins that a new item needs approval
@@ -121,33 +124,41 @@ public class ItemService {
     }
 
     public List<Item> getPendingItemsByOwner(User owner) {
-        return itemRepository.findByOwnerAndStatus(owner, com.agarly.backend.models.Enums.ItemStatus.PENDING);
+        return itemRepository.findByOwnerAndStatus(owner, ItemStatus.PENDING);
     }
 
     public List<Item> getApprovedItems() {
         return itemRepository.findByStatusAndRentalStatus(
-                com.agarly.backend.models.Enums.ItemStatus.APPROVED,
-                com.agarly.backend.models.Enums.ItemRentalStatus.AVAILABLE);
+                ItemStatus.APPROVED,
+                ItemRentalStatus.AVAILABLE);
     }
 
-    public void lendItem(Long id, User borrower, java.time.LocalDate dueDate) {
+    public void lendItem(Long id, User borrower, java.time.LocalDate dueDate, User currentUser) {
         Item item = itemRepository.findById(id).orElse(null);
-        if (item != null) {
-            item.setBorrower(borrower);
-            item.setDueDate(dueDate);
-            item.setRentalStatus(com.agarly.backend.models.Enums.ItemRentalStatus.BORROWED);
-            itemRepository.save(item);
+        if (item == null) {
+            return;
         }
+        if (!item.getOwner().getId().equals(currentUser.getId())) {
+            throw new AccessDeniedException("Only the item owner can lend this item");
+        }
+        item.setBorrower(borrower);
+        item.setDueDate(dueDate);
+        item.setRentalStatus(ItemRentalStatus.BORROWED);
+        itemRepository.save(item);
     }
 
-    public void returnItem(Long id) {
+    public void returnItem(Long id, User currentUser) {
         Item item = itemRepository.findById(id).orElse(null);
-        if (item != null) {
-            item.setBorrower(null);
-            item.setDueDate(null);
-            item.setRentalStatus(com.agarly.backend.models.Enums.ItemRentalStatus.AVAILABLE);
-            itemRepository.save(item);
+        if (item == null) {
+            return;
         }
+        if (!item.getOwner().getId().equals(currentUser.getId())) {
+            throw new AccessDeniedException("Only the item owner can mark this item returned");
+        }
+        item.setBorrower(null);
+        item.setDueDate(null);
+        item.setRentalStatus(ItemRentalStatus.AVAILABLE);
+        itemRepository.save(item);
     }
 
 }

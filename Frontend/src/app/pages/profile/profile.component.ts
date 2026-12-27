@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { NavbarLoggedInComponent } from '../../components/navbar-logged-in/navbar-logged-in.component';
 import { AuthService } from '../../services/auth.service';
+import { ModalService } from '../../services/modal.service';
 import { ProfileApiService, UserProfileDTO } from '../../services/profile-api.service';
 import { AchievementService, Achievement } from '../../services/achievement.service';
 import {
@@ -38,6 +39,7 @@ import {
   templateUrl: 'profile.component.html'
 })
 export class ProfileComponent implements OnInit {
+  private modalService = inject(ModalService);
   // Icons mapping
   readonly SettingsIcon = Settings;
   readonly ShieldCheckIcon = ShieldCheck;
@@ -131,41 +133,38 @@ export class ProfileComponent implements OnInit {
   loadAchievements() {
     this.achievementsLoading.set(true);
 
-    // First check for any new achievements
-    this.achievementService.checkAchievements().subscribe({
-      next: () => {
-        // Then load all achievements
-        this.achievementService.getAllAchievements().subscribe({
-          next: (achievements) => {
-            this.achievements.set(achievements);
-            this.earnedCount.set(achievements.filter(a => a.earned).length);
-            this.achievementsLoading.set(false);
-          },
-          error: (err) => {
-            console.error('Error loading achievements:', err);
-            this.achievementsLoading.set(false);
-          }
-        });
+    this.achievementService.getAllAchievements().subscribe({
+      next: (achievements) => {
+        this.setAchievementsState(achievements);
+        this.achievementsLoading.set(false);
+        this.refreshEarnedAchievements();
+      },
+      error: (err) => {
+        console.error('Error loading achievements:', err);
+        this.achievementsLoading.set(false);
+      }
+    });
+  }
 
-        // Load total points
-        this.achievementService.getTotalPoints().subscribe({
-          next: (data) => {
-            this.totalPoints.set(data.totalPoints);
-          }
+  private setAchievementsState(achievements: Achievement[]) {
+    this.achievements.set(achievements);
+    const earned = achievements.filter(a => a.earned);
+    this.earnedCount.set(earned.length);
+    this.totalPoints.set(earned.reduce((sum, a) => sum + a.points, 0));
+  }
+
+  private refreshEarnedAchievements() {
+    this.achievementService.checkAchievements().subscribe({
+      next: (newlyEarned) => {
+        if (!newlyEarned?.length) {
+          return;
+        }
+        this.achievementService.getAllAchievements().subscribe({
+          next: (updated) => this.setAchievementsState(updated)
         });
       },
       error: () => {
-        // Fallback: just load achievements without checking
-        this.achievementService.getAllAchievements().subscribe({
-          next: (achievements) => {
-            this.achievements.set(achievements);
-            this.achievementsLoading.set(false);
-          },
-          error: (err) => {
-            console.error('Error loading achievements:', err);
-            this.achievementsLoading.set(false);
-          }
-        });
+        // Background achievement check failure leaves initial list intact
       }
     });
   }
@@ -179,7 +178,7 @@ export class ProfileComponent implements OnInit {
       'red': 'bg-red-100',
       'yellow': 'bg-yellow-100',
       'green': 'bg-green-100',
-      'blue': 'bg-[#E8EAF6]',
+      'blue': 'bg-brand-50',
       'purple': 'bg-purple-100',
       'orange': 'bg-orange-100',
       'gold': 'bg-amber-100',
@@ -193,7 +192,7 @@ export class ProfileComponent implements OnInit {
       'red': 'text-red-500',
       'yellow': 'text-yellow-600',
       'green': 'text-green-600',
-      'blue': 'text-[#3949AB]',
+      'blue': 'text-brand-600',
       'purple': 'text-purple-600',
       'orange': 'text-orange-600',
       'gold': 'text-amber-600',
@@ -212,7 +211,16 @@ export class ProfileComponent implements OnInit {
     return `${this.profile().firstName || ''} ${this.profile().lastName || ''}`.trim() || 'User';
   }
 
-  logout() {
-    this.authService.logout();
+  async logout() {
+    const confirmed = await this.modalService.show({
+      title: 'Log out?',
+      message: 'Are you sure you want to log out of your account?',
+      confirmText: 'Log out',
+      cancelText: 'Cancel',
+      showCancel: true,
+    });
+    if (confirmed) {
+      this.authService.logout();
+    }
   }
 }

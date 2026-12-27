@@ -1,9 +1,8 @@
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { LucideAngularModule, Home, ClipboardList, LayoutDashboard, User } from 'lucide-angular';
+import { LucideAngularModule, Home, ClipboardList, LayoutDashboard, User, LogOut } from 'lucide-angular';
 import { EventService } from '../../services/event-service';
 import { AuthService } from '../../services/auth.service';
-import { AdminService } from '../../services/admin.service';
 import { Subscription } from 'rxjs';
 import { ModalService } from '../../services/modal.service';
 
@@ -12,75 +11,67 @@ import { ModalService } from '../../services/modal.service';
   standalone: true,
   imports: [RouterLink, RouterLinkActive, LucideAngularModule],
   template: `
-    <nav class="bg-white shadow-sm sticky top-0 z-50">
-      <div class="max-w-7xl mx-auto px-6">
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex items-center justify-between h-16">
+          <a routerLink="/home" class="flex items-center gap-2">
+            <img src="assets/agarlyblu.png" alt="Agarly" class="h-9 w-auto">
+          </a>
 
-          <!-- Logo -->
-          <img src="assets/agarlyblu.png" alt="Agarly" routerLink="/home" class="h-10 cursor-pointer">
-
-
-          <!-- Buttons -->
-          <div class="flex gap-2">
-            <a routerLink="/home" routerLinkActive="active-link"
+          <div class="flex items-center gap-1 sm:gap-2">
+            <a routerLink="/home"
+              routerLinkActive="bg-brand-50 text-brand-700"
               [routerLinkActiveOptions]="{ exact: true }"
-              class="nav-link flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all">
-              <lucide-icon [img]="HomeIcon" class="w-5 h-5"></lucide-icon>
+              class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-900 hover:bg-slate-100 transition-colors">
+              <lucide-icon [img]="HomeIcon" class="w-4 h-4"></lucide-icon>
               <span class="hidden sm:inline">Home</span>
             </a>
 
-            <a routerLink="/requests" routerLinkActive="active-link"
-              class="nav-link flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all">
-              <lucide-icon [img]="ClipboardListIcon" class="w-5 h-5"></lucide-icon>
+            <a routerLink="/requests"
+              routerLinkActive="bg-brand-50 text-brand-700"
+              class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-900 hover:bg-slate-100 transition-colors">
+              <lucide-icon [img]="ClipboardListIcon" class="w-4 h-4"></lucide-icon>
               <span class="hidden sm:inline">Requests</span>
             </a>
 
-            <a routerLink="/dashboard" routerLinkActive="active-link"
-              class="nav-link flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all">
-              <lucide-icon [img]="LayoutDashboardIcon" class="w-5 h-5"></lucide-icon>
+            <a routerLink="/dashboard"
+              routerLinkActive="bg-brand-50 text-brand-700"
+              class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-900 hover:bg-slate-100 transition-colors">
+              <lucide-icon [img]="LayoutDashboardIcon" class="w-4 h-4"></lucide-icon>
               <span class="hidden sm:inline">Dashboard</span>
             </a>
 
-            <!-- PROFILE BUTTON -->
-            <a routerLink="/profile" routerLinkActive="active-link"
-              class="nav-link flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all">
-              <lucide-icon [img]="UserIcon" class="w-5 h-5"></lucide-icon>
+            <a routerLink="/profile"
+              routerLinkActive="bg-brand-50 text-brand-700"
+              class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-900 hover:bg-slate-100 transition-colors duration-150">
+              <lucide-icon [img]="UserIcon" class="w-4 h-4"></lucide-icon>
               <span class="hidden sm:inline">Profile</span>
             </a>
+
+            <button type="button" (click)="logout()" aria-label="Log out"
+              class="ml-1 flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-red-700 hover:bg-red-50 transition-colors duration-150">
+              <lucide-icon [img]="LogOutIcon" class="w-4 h-4"></lucide-icon>
+              <span class="hidden md:inline">Log out</span>
+            </button>
           </div>
         </div>
       </div>
     </nav>
-  `,
-  styles: [`
-    :host ::ng-deep .nav-link {
-      color: #1A237E;
-      background-color: transparent;
-    }
-    
-    :host ::ng-deep .nav-link:hover:not(.active-link) {
-      background-color: #E8EAF6;
-    }
-    
-    :host ::ng-deep .active-link {
-      background-color: #3949AB !important;
-      color: white !important;
-    }
-    
-    :host ::ng-deep .active-link:hover {
-      background-color: #303F9F !important;
-    }
-  `]
+  `
 })
 export class NavbarLoggedInComponent implements OnInit, OnDestroy {
   readonly HomeIcon = Home;
   readonly ClipboardListIcon = ClipboardList;
   readonly LayoutDashboardIcon = LayoutDashboard;
   readonly UserIcon = User;
+  readonly LogOutIcon = LogOut;
+
   private eventService = inject(EventService);
   private authService = inject(AuthService);
   public modalService = inject(ModalService);
   private sseSubscription?: Subscription;
+
+  modalState$ = this.modalService.modalState$;
 
   ngOnInit() {
     this.subscribeToEvents();
@@ -89,74 +80,65 @@ export class NavbarLoggedInComponent implements OnInit, OnDestroy {
   private subscribeToEvents() {
     this.sseSubscription = this.eventService.getEvents().subscribe({
       next: (event) => {
-        console.log('SSE Event received:', event);
-
-        // Handle Banned event
-        if (event.type === 'Banned') {
-          console.log('Banned event received, checking current user...');
-          console.log('Banned users list:', event.to);
-
-          // Try to get username from various localStorage sources
-          let username: string | null = null;
-
-          // Check currentUser
-          const currentUser = localStorage.getItem('currentUser');
-          if (currentUser) {
-            try {
-              const userData = JSON.parse(currentUser);
-              username = userData.username;
-              console.log('Username from currentUser:', username);
-            } catch (e) {
-              console.error('Error parsing currentUser:', e);
-            }
-          }
-
-          // If not found, check if there's a username stored directly
-          if (!username) {
-            username = localStorage.getItem('username');
-            console.log('Username from username key:', username);
-          }
-
-          // If still not found, try to decode from token
-          if (!username) {
-            const token = this.authService.getToken();
-            if (token) {
-              try {
-                const payload = JSON.parse(atob(token.split('.')[1]));
-                username = payload.sub || payload.username;
-                console.log('Username from token:', username);
-              } catch (e) {
-                console.error('Error decoding token:', e);
-              }
-            }
-          }
-
-          console.log('Final username:', username);
-
-          // Check if current user is in the banned list
-          if (username && event.to && event.to.includes(username)) {
-            console.warn('Current user is banned! Logging out...');
-            this.modalService.alert(
-              'Your account has been banned by an administrator. You will be logged out.',
-              'Account Banned'
-            ).then(() => {
-              this.authService.logout();
-            });
-          } else {
-            console.log('Current user is not in banned list or username not found');
-          }
+        if (event.type !== 'Banned') {
+          return;
+        }
+        const username = this.resolveCurrentUsername();
+        if (username && event.to && event.to.includes(username)) {
+          this.modalService.alert(
+            'Your account has been banned by an administrator. You will be logged out.',
+            'Account Banned'
+          ).then(() => {
+            this.authService.logout();
+          });
         }
       },
-      error: (err) => {
-        console.error('SSE Error:', err);
+      error: () => {
+        // SSE reconnect is handled by EventService
       }
     });
   }
-  modalState$ = this.modalService.modalState$;
+
+  private resolveCurrentUsername(): string | null {
+    const currentUser = localStorage.getItem('currentUser');
+    if (currentUser) {
+      try {
+        const userData = JSON.parse(currentUser);
+        if (userData?.username) return userData.username;
+      } catch {
+        // Ignore malformed localStorage entry
+      }
+    }
+
+    const storedUsername = localStorage.getItem('username');
+    if (storedUsername) return storedUsername;
+
+    const token = this.authService.getToken();
+    if (token) {
+      try {
+        const payload = JSON.parse(atob(token.split('.')[1]));
+        return payload.sub || payload.username || null;
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  }
 
   ngOnDestroy() {
-    if (this.sseSubscription) {
-      this.sseSubscription.unsubscribe();
+    this.sseSubscription?.unsubscribe();
+  }
+
+  async logout() {
+    const confirmed = await this.modalService.show({
+      title: 'Log out?',
+      message: 'Are you sure you want to log out of your account?',
+      confirmText: 'Log out',
+      cancelText: 'Cancel',
+      showCancel: true,
+    });
+    if (confirmed) {
+      this.authService.logout();
     }
   }
 }

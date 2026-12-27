@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface UserPreferences {
     pushNotificationsEnabled: boolean;
@@ -18,7 +19,7 @@ export interface PrivacySettings {
 })
 export class UserPreferencesService {
     private http = inject(HttpClient);
-    private baseUrl = 'http://localhost:8080/api/user/preferences';
+    private baseUrl = `${environment.apiUrl}/api/user/preferences`;
 
     getPreferences(): Observable<UserPreferences> {
         return this.http.get<UserPreferences>(this.baseUrl);

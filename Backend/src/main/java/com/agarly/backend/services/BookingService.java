@@ -4,18 +4,27 @@ import com.agarly.backend.dtos.CreateBookingRequest;
 import com.agarly.backend.dtos.UpdateBookingRequest;
 import com.agarly.backend.models.Booking;
 import com.agarly.backend.models.Enums.BookingStatus;
+import com.agarly.backend.models.Enums.PriceUnit;
+import com.agarly.backend.models.Enums.TransactionStatus;
+import com.agarly.backend.models.Enums.TransactionType;
 import com.agarly.backend.models.Item;
 import com.agarly.backend.models.SSE;
+import com.agarly.backend.models.Transaction;
 import com.agarly.backend.models.User;
 import com.agarly.backend.repos.BookingRepository;
 import com.agarly.backend.repos.ItemRepository;
+import com.agarly.backend.repos.TransactionRepository;
 import com.agarly.backend.repos.UserRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.List;
 
+@Slf4j
 @Service
 public class BookingService {
     @Autowired
@@ -34,7 +43,7 @@ public class BookingService {
     private PaymentService paymentService;
 
     @Autowired
-    private com.agarly.backend.repos.TransactionRepository transactionRepository;
+    private TransactionRepository transactionRepository;
 
     public Booking createBooking(Long borrowerId, CreateBookingRequest request) {
         if (request.getItemId() == null) {
@@ -55,7 +64,7 @@ public class BookingService {
             throw new IllegalArgumentException("End date cannot be before start date");
         }
 
-        if (item.getPriceUnit() == com.agarly.backend.models.Enums.PriceUnit.HOUR) {
+        if (item.getPriceUnit() == PriceUnit.HOUR) {
             if (request.getStartTime() == null || request.getEndTime() == null) {
                 throw new IllegalArgumentException("Start time and end time are required for hourly items");
             }
@@ -100,7 +109,7 @@ public class BookingService {
         booking.setStartDate(reqStart);
         booking.setEndDate(reqEnd);
 
-        if (item.getPriceUnit() == com.agarly.backend.models.Enums.PriceUnit.HOUR) {
+        if (item.getPriceUnit() == PriceUnit.HOUR) {
             booking.setStartTime(request.getStartTime());
             booking.setEndTime(request.getEndTime());
         }
@@ -131,90 +140,81 @@ public class BookingService {
         }
     }
 
-    public Booking updateStatus(Long id, UpdateBookingRequest request) {
+    @Transactional
+    public Booking updateStatus(Long actorId, Long id, UpdateBookingRequest request) {
         Booking booking = bookingRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Booking not found"));
 
         BookingStatus target = request.getStatus();
         BookingStatus currentStatus = booking.getStatus();
+        Long ownerId = booking.getItem().getOwner().getId();
+        Long borrowerId = booking.getBorrower().getId();
+        boolean isOwner = ownerId.equals(actorId);
+        boolean isBorrower = borrowerId.equals(actorId);
         String borrowerUsername = booking.getBorrower().getUsername();
 
-        if (currentStatus == BookingStatus.AWAITING_PAYMENT && target == BookingStatus.PENDING) {
-            // Payment confirmed, now we notify the owner
-            String ownerUsername = booking.getItem().getOwner().getUsername();
-            eventService.publishEvent(new SSE("BOOKING_CREATED", List.of(ownerUsername)));
-        }
-
         if (currentStatus == BookingStatus.PENDING && target == BookingStatus.APPROVED) {
-            // Find the PAYMENT transaction for this booking
-            com.agarly.backend.models.Transaction paymentTx = transactionRepository.findAll().stream()
-                    .filter(t -> t.getBooking() != null && t.getBooking().getId().equals(booking.getId()) &&
-                            t.getType() == com.agarly.backend.models.Enums.TransactionType.PAYMENT &&
-                            t.getStatus() == com.agarly.backend.models.Enums.TransactionStatus.COMPLETED)
-                    .findFirst()
+            if (!isOwner) {
+                throw new AccessDeniedException("Only the item owner can approve a booking");
+            }
+            Transaction paymentTx = transactionRepository
+                    .findFirstByBookingIdAndTypeAndStatus(
+                            booking.getId(),
+                            TransactionType.PAYMENT,
+                            TransactionStatus.COMPLETED)
                     .orElse(null);
 
             if (paymentTx != null) {
                 paymentService.transferMoneyToOwner(paymentTx);
             } else {
-                // If no payment found (maybe free item or error?), we proceed but log it?
-                // Or maybe blocking is required? For now proceed. (TODO)
-                System.out.println(
-                        "Warning: No completed payment found for booking " + booking.getId() + " when approving.");
+                log.warn("No completed payment found for booking {} when approving", booking.getId());
             }
 
             booking.getItem().setBorrower(booking.getBorrower());
-            // Update rental status to RESERVED or wait until start date?
-            // Current flow updates borrower immediately.
             itemRepository.save(booking.getItem());
-            // Notify borrower that booking was approved
             eventService.publishEvent(new SSE("BOOKING_APPROVED", List.of(borrowerUsername)));
-        }
-
-        if (currentStatus == BookingStatus.PENDING && target == BookingStatus.REJECTED) {
-            // Notify borrower that booking was rejected
+        } else if (currentStatus == BookingStatus.PENDING && target == BookingStatus.REJECTED) {
+            if (!isOwner) {
+                throw new AccessDeniedException("Only the item owner can reject a booking");
+            }
             eventService.publishEvent(new SSE("BOOKING_REJECTED", List.of(borrowerUsername)));
 
-            // Handle refund logic here
-            // create a REFUND transaction record for visibility.
-            com.agarly.backend.models.Transaction paymentTx = transactionRepository.findAll().stream()
-                    .filter(t -> t.getBooking() != null && t.getBooking().getId().equals(booking.getId()) &&
-                            t.getType() == com.agarly.backend.models.Enums.TransactionType.PAYMENT &&
-                            t.getStatus() == com.agarly.backend.models.Enums.TransactionStatus.COMPLETED)
-                    .findFirst()
+            Transaction paymentTx = transactionRepository
+                    .findFirstByBookingIdAndTypeAndStatus(
+                            booking.getId(),
+                            TransactionType.PAYMENT,
+                            TransactionStatus.COMPLETED)
                     .orElse(null);
 
-            if (paymentTx != null) {
-                com.agarly.backend.models.Transaction refund = new com.agarly.backend.models.Transaction();
+            if (paymentTx != null && !transactionRepository.existsByBookingIdAndType(
+                    booking.getId(), TransactionType.REFUND)) {
+                Transaction refund = new Transaction();
                 refund.setUser(booking.getBorrower());
                 refund.setAmount(paymentTx.getAmount());
-                refund.setType(com.agarly.backend.models.Enums.TransactionType.REFUND);
-                refund.setStatus(com.agarly.backend.models.Enums.TransactionStatus.COMPLETED); // Assuming instant
-                // wallet refund or
-                // manual process
+                refund.setType(TransactionType.REFUND);
+                refund.setStatus(TransactionStatus.COMPLETED);
                 refund.setDescription("Refund for rejected booking: " + booking.getItem().getTitle());
                 refund.setReferenceNumber("REF-" + System.currentTimeMillis());
                 refund.setBooking(booking);
                 refund.setCreatedAt(java.time.LocalDateTime.now(java.time.ZoneId.of("Africa/Cairo")));
                 transactionRepository.save(refund);
 
-                // Update wallet balance (Refund to wallet credits)
                 User borrower = booking.getBorrower();
                 java.math.BigDecimal currentBalance = borrower.getWalletBalance() != null ? borrower.getWalletBalance()
                         : java.math.BigDecimal.ZERO;
                 borrower.setWalletBalance(currentBalance.add(paymentTx.getAmount()));
                 userRepository.save(borrower);
-                // For now, it's just a record that money should be returned (e.g. via Paymob
-                // portal manually).
             }
-        }
-
-        if (currentStatus == BookingStatus.APPROVED && target == BookingStatus.COMPLETED) {
+        } else if (currentStatus == BookingStatus.APPROVED && target == BookingStatus.COMPLETED) {
+            if (!isOwner && !isBorrower) {
+                throw new AccessDeniedException("Only booking participants can complete a booking");
+            }
             booking.getItem().setBorrower(null);
             itemRepository.save(booking.getItem());
-            // Notify both parties that item was returned
             String ownerUsername = booking.getItem().getOwner().getUsername();
             eventService.publishEvent(new SSE("ITEM_RETURNED", List.of(ownerUsername, borrowerUsername)));
+        } else {
+            throw new IllegalArgumentException("Invalid booking transition: " + currentStatus + " -> " + target);
         }
 
         booking.setStatus(target);

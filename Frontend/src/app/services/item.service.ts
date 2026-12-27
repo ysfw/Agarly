@@ -2,13 +2,14 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Item } from '../models/item.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({
     providedIn: 'root'
 })
 export class ItemService {
     private http = inject(HttpClient);
-    private baseUrl = 'http://localhost:8080/api/items';
+    private baseUrl = `${environment.apiUrl}/api/items`;
 
     create(item: Item): Observable<number> {
         return this.http.post<number>(this.baseUrl, item);
@@ -53,7 +54,7 @@ export class ItemService {
     uploadImage(file: File): Observable<string> {
         const formData = new FormData();
         formData.append('file', file);
-        return this.http.post('http://localhost:8080/api/images/upload', formData, { responseType: 'text' });
+        return this.http.post(`${environment.apiUrl}/api/images/upload`, formData, { responseType: 'text' });
     }
 
     lend(id: number, borrowerEmail: string, dueDate?: string): Observable<void> {

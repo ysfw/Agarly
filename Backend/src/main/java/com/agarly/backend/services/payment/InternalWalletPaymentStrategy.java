@@ -16,9 +16,17 @@ public class InternalWalletPaymentStrategy implements PaymentStrategy {
     @Override
     public PaymentResult initiatePayment(PaymentContext context) {
         User user = context.getUser();
+        if (context.getAmount() <= 0) {
+            return PaymentResult.builder()
+                    .providerName(getProviderName())
+                    .success(false)
+                    .errorMessage("Payment amount must be greater than zero.")
+                    .build();
+        }
         BigDecimal amount = BigDecimal.valueOf(context.getAmount());
 
-        if (user.getWalletBalance().compareTo(amount) < 0) {
+        int updated = userRepository.deductWalletBalance(user.getId(), amount);
+        if (updated == 0) {
             return PaymentResult.builder()
                     .providerName(getProviderName())
                     .success(false)
@@ -26,13 +34,10 @@ public class InternalWalletPaymentStrategy implements PaymentStrategy {
                     .build();
         }
 
-        user.setWalletBalance(user.getWalletBalance().subtract(amount));
-        userRepository.save(user);
-
         return PaymentResult.builder()
                 .providerName(getProviderName())
                 .success(true)
-                .orderId("WALLET-" + System.currentTimeMillis()) // Fake Order ID for tracking
+                .orderId("WALLET-" + System.currentTimeMillis())
                 .build();
     }
 

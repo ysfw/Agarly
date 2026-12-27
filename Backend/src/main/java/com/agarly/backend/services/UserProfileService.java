@@ -20,9 +20,6 @@ public class UserProfileService {
     private BCryptPasswordEncoder PasswordEncoder = new BCryptPasswordEncoder(12);
 
     @Autowired
-    private UserService userService;
-
-    @Autowired
     private UserRepository userRepository;
 
     @Autowired
@@ -32,9 +29,16 @@ public class UserProfileService {
     private ReviewRepository reviewRepository;
 
     public UserProfileDTO getProfile(String username) {
-        User user = userService.findByUsername(username);
+        User user = userRepository.findByUsername(username);
         if (user == null) {
             throw new UserNotFoundException("The user associated with username{" + username + "} is not found");
+        }
+        return getProfile(user);
+    }
+
+    public UserProfileDTO getProfile(User user) {
+        if (user == null) {
+            throw new UserNotFoundException("User profile not found");
         }
 
         // Fetch profile statistics
@@ -60,16 +64,25 @@ public class UserProfileService {
     }
 
     public void updateProfile(String username, UserProfileDTO request) {
-        User user = userService.findByUsername(username);
+        User user = userRepository.findByUsername(username);
         if (user == null) {
             throw new UserNotFoundException("User associated with this username:{'" + username + "'} is not found");
         }
 
-        user.setProfileImageUrl(request.getProfileImageUrl());
+        String imageUrl = request.getProfileImageUrl();
+        if (imageUrl != null && imageUrl.startsWith("data:")) {
+            throw new IllegalArgumentException("Profile image must be uploaded via /api/images/upload");
+        }
+        user.setProfileImageUrl(imageUrl);
         user.setFirstName(request.getFirstName());
         user.setLastName(request.getLastName());
         user.setPhoneNumber(request.getPhoneNumber());
         user.setAddress(request.getAddress());
+        if (user.getProfile() == null) {
+            UserProfile profile = new UserProfile();
+            profile.setUser(user);
+            user.setProfile(profile);
+        }
         user.getProfile().setBio(request.getBio());
         user.getProfile().setCity(request.getCity());
 
@@ -84,10 +97,10 @@ public class UserProfileService {
         String hashedPassword = principal.getPassword();
 
         if (PasswordEncoder.matches(oldPassword, hashedPassword)) {
-            User user = userService.findByUsername(username);
+            User user = userRepository.findByUsername(username);
             // Hash the new password before saving
-            user.setPassword(newPassword);
-            userService.save(user); // the hashing happens inside this
+            user.setPassword(PasswordEncoder.encode(newPassword));
+            userRepository.save(user);
         } else {
             throw new WrongPasswordException("The old password entered is wrong");
         }

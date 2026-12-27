@@ -3,11 +3,9 @@ import { HomeComponent } from './pages/home/home.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { ItemDetailsComponent } from './pages/item-details/item-details.component';
-import { PlaceholderComponent } from './pages/placeholder/placeholder.component';
 import { LoginComponent } from './pages/login/login.component';
 import { RegisterComponent } from './pages/register/register.component';
 import { AdminLoginComponent } from './pages/admin-login/admin-login.component';
-import { AdminDashboardComponent } from './pages/admin-dashboard/admin-dashboard.component';
 import { BookItemComponent } from './pages/book-item/book-item.component';
 import { SettingsComponent } from './pages/settings/settings.component';
 import { SupportComponent } from './pages/support/support.component';
@@ -20,13 +18,12 @@ import { EditProfileComponent } from './pages/edit-profile/edit-profile.componen
 import { SearchResultsComponent } from './pages/search-results/search-results.component';
 import { RequestItemComponent } from './pages/request-item/request-item.component';
 import { VerifyEmailComponent } from './pages/verify-email/verify-email.component';
-import { AuthGuard } from './services/auth-gaurd';
+import { AuthGuard } from './services/auth.guard';
 import { AdminAuthGuard } from './services/admin-auth.guard';
 import { GuestGuard } from './services/guest.guard';
 import { PasswordChange } from './pages/password-change/password-change';
 import { TicketsComponent } from './pages/tickets/tickets';
 import { UserProfileComponent } from './pages/user-profile/user-profile';
-import { UserGuide } from './pages/user-guide/user-guide';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
 
 export const routes: Routes = [
@@ -38,7 +35,7 @@ export const routes: Routes = [
   { path: 'verify-email', component: VerifyEmailComponent }, // No guard - accessible to both logged-in and guests
   { path: 'admin-login', component: AdminLoginComponent, canActivate: [GuestGuard] },
   // Admin routes (should require AdminAuthGuard)
-  { path: 'admin-dashboard', component: AdminDashboardComponent, canActivate: [AdminAuthGuard] },
+  { path: 'admin-dashboard', loadComponent: () => import('./pages/admin-dashboard/admin-dashboard.component').then(m => m.AdminDashboardComponent), canActivate: [AdminAuthGuard] },
   { path: 'item/:id', component: ItemDetailsComponent },
   // Protected routes (require AuthGuard)
   { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard] },
@@ -47,13 +44,12 @@ export const routes: Routes = [
   { path: 'book-item/:id', component: BookItemComponent, canActivate: [AuthGuard] },
   { path: 'settings', component: SettingsComponent, canActivate: [AuthGuard] },
   { path: 'support', component: SupportComponent, canActivate: [AuthGuard] },
-  { path: 'user-guide', component: UserGuide, canActivate: [AuthGuard] },
+  { path: 'user-guide', loadComponent: () => import('./pages/user-guide/user-guide').then(m => m.UserGuide), canActivate: [AuthGuard] },
   { path: 'add-item', component: AddItemComponent, canActivate: [AuthGuard] },
   { path: 'requests', component: RequestsComponent, canActivate: [AuthGuard] },
   { path: 'request/:id', component: RequestDetailsComponent, canActivate: [AuthGuard] },
   { path: 'privacy-safety', component: PrivacySafetyComponent, canActivate: [AuthGuard] },
   { path: 'payment', component: PaymentComponent, canActivate: [AuthGuard] },
-  { path: 'payment-methods', loadComponent: () => import('./pages/payment-methods/payment-methods.component').then(m => m.PaymentMethodsComponent), canActivate: [AuthGuard] },
   { path: 'edit-profile', component: EditProfileComponent, canActivate: [AuthGuard] },
   { path: 'search', component: SearchResultsComponent, canActivate: [AuthGuard] },
   { path: 'request-item', component: RequestItemComponent, canActivate: [AuthGuard] },

@@ -1,317 +1,204 @@
-<div class="min-h-screen w-full bg-gradient-to-br from-slate-50 via-blue-50 to-[#E8EAF6]">
-  <div class="max-w-4xl mx-auto px-6 py-8">
+<div class="min-h-screen w-full bg-surface">
+  <app-navbar-logged-in></app-navbar-logged-in>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
     <!-- Header -->
-    <div class="flex items-center gap-4 mb-8">
-      <button (click)="location.back()"
-        class="w-12 h-12 flex items-center justify-center bg-white hover:bg-[#E8EAF6] rounded-2xl shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-x-1">
-        <lucide-icon [img]="ArrowLeftIcon" class="w-5 h-5 text-[#3949AB]"></lucide-icon>
+    <div class="flex items-center gap-3 mb-8">
+      <button type="button" (click)="location.back()" aria-label="Go back"
+        class="w-10 h-10 flex items-center justify-center bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors">
+        <lucide-icon [img]="ArrowLeftIcon" class="w-4 h-4 text-slate-700"></lucide-icon>
       </button>
       <div>
-        <h1 class="text-3xl font-bold bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] bg-clip-text text-transparent">
-          Checkout</h1>
-        <p class="text-gray-500 text-sm">Secure payment processing</p>
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Checkout</h1>
+        <p class="text-slate-500 text-sm">Select a payment method to confirm your booking</p>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
       <!-- Left Column: Payment Methods -->
-      <div class="lg:col-span-3 space-y-6">
+      <div class="lg:col-span-3 space-y-5">
+        <section class="bg-white border border-slate-200 rounded-xl p-6">
+          <h2 class="text-base font-semibold text-slate-900 mb-4">Payment method</h2>
 
-        <!-- Payment Method Selection -->
-        <div class="bg-white rounded-3xl p-6 shadow-lg shadow-[#E8EAF6]/50">
-          <div class="flex items-center gap-3 mb-6">
-            <div
-              class="w-10 h-10 bg-gradient-to-br from-[#3949AB] to-[#5C6BC0] rounded-xl flex items-center justify-center">
-              <lucide-icon [img]="WalletIcon" class="w-5 h-5 text-white"></lucide-icon>
-            </div>
-            <h2 class="text-xl font-bold text-gray-800">Choose Payment Method</h2>
-          </div>
-
-          <!-- Payment Type Buttons -->
-          <div class="grid grid-cols-2 gap-3 mb-6">
-            <!-- Internal Wallet Option -->
-            <button (click)="selectPaymentMethod('INTERNAL_WALLET')"
-              class="flex flex-col items-center gap-2 p-4 rounded-2xl border-2 transition-all duration-300 col-span-2"
-              [ngClass]="selectedPaymentMethod() === 'INTERNAL_WALLET' 
-                ? 'border-[#3949AB] bg-[#E8EAF6] shadow-lg shadow-[#E8EAF6]' 
-                : 'border-gray-100 hover:border-[#C5CAE9] hover:bg-gray-50'">
-              <lucide-icon [img]="WalletIcon" class="w-8 h-8"
-                [ngClass]="selectedPaymentMethod() === 'INTERNAL_WALLET' ? 'text-[#3949AB]' : 'text-gray-400'"></lucide-icon>
-              <div class="text-center">
-                <span class="block text-sm font-semibold"
-                  [ngClass]="selectedPaymentMethod() === 'INTERNAL_WALLET' ? 'text-[#3949AB]' : 'text-gray-600'">Agarly
-                  Wallet</span>
-                <span class="text-xs text-gray-500">Balance: {{ walletBalance() | currency:'EGP':'symbol-narrow'
-                  }}</span>
+          <div class="grid grid-cols-2 gap-3 mb-5">
+            <!-- Internal Wallet -->
+            <button type="button" (click)="selectPaymentMethod('INTERNAL_WALLET')"
+              class="col-span-2 flex items-center gap-3 p-4 rounded-xl border transition-colors text-left"
+              [ngClass]="selectedPaymentMethod() === 'INTERNAL_WALLET'
+                ? 'border-brand-600 bg-brand-50'
+                : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'">
+              <lucide-icon [img]="WalletIcon" class="w-5 h-5 shrink-0"
+                [ngClass]="selectedPaymentMethod() === 'INTERNAL_WALLET' ? 'text-brand-600' : 'text-slate-400'"></lucide-icon>
+              <div class="flex-1 min-w-0">
+                <span class="block text-sm font-semibold text-slate-900">Agarly wallet</span>
+                <span class="text-xs text-slate-500 tabular-nums">Balance: EGP {{ walletBalance() | number:'1.2-2' }}</span>
               </div>
-            </button>
-            <!-- Card Option -->
-            <button (click)="selectPaymentMethod('CARD')"
-              class="flex flex-col items-center gap-2 p-4 rounded-2xl border-2 transition-all duration-300" [ngClass]="selectedPaymentMethod() === 'CARD' 
-                ? 'border-[#3949AB] bg-[#E8EAF6] shadow-lg shadow-[#E8EAF6]' 
-                : 'border-gray-100 hover:border-[#C5CAE9] hover:bg-gray-50'">
-              <lucide-icon [img]="CreditCardIcon" class="w-8 h-8"
-                [ngClass]="selectedPaymentMethod() === 'CARD' ? 'text-[#3949AB]' : 'text-gray-400'"></lucide-icon>
-              <span class="text-sm font-semibold"
-                [ngClass]="selectedPaymentMethod() === 'CARD' ? 'text-[#3949AB]' : 'text-gray-600'">Card</span>
+              @if (selectedPaymentMethod() === 'INTERNAL_WALLET') {
+              <lucide-icon [img]="CheckIcon" class="w-4 h-4 text-brand-600 shrink-0"></lucide-icon>
+              }
             </button>
 
-            <!-- Vodafone Cash Option -->
-            <button (click)="selectPaymentMethod('WALLET')"
-              class="flex flex-col items-center gap-2 p-4 rounded-2xl border-2 transition-all duration-300" [ngClass]="selectedPaymentMethod() === 'WALLET' 
-                ? 'border-red-500 bg-red-50 shadow-lg shadow-red-100' 
-                : 'border-gray-100 hover:border-red-200 hover:bg-gray-50'">
-              <lucide-icon [img]="SmartphoneIcon" class="w-8 h-8"
-                [ngClass]="selectedPaymentMethod() === 'WALLET' ? 'text-red-600' : 'text-gray-400'"></lucide-icon>
-              <span class="text-sm font-semibold"
-                [ngClass]="selectedPaymentMethod() === 'WALLET' ? 'text-red-600' : 'text-gray-600'">Vodafone Cash</span>
+            <!-- Card (Paymob) -->
+            <button type="button" (click)="selectPaymentMethod('CARD')"
+              class="flex flex-col items-center gap-1.5 p-4 rounded-xl border transition-colors"
+              [ngClass]="selectedPaymentMethod() === 'CARD'
+                ? 'border-brand-600 bg-brand-50 text-brand-700'
+                : 'border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50'">
+              <lucide-icon [img]="CreditCardIcon" class="w-5 h-5"></lucide-icon>
+              <span class="text-sm font-semibold">Card</span>
             </button>
 
-            <!-- Fawry Option -->
-            <button (click)="selectPaymentMethod('FAWRY')"
-              class="flex flex-col items-center gap-2 p-4 rounded-2xl border-2 transition-all duration-300" [ngClass]="selectedPaymentMethod() === 'FAWRY' 
-                ? 'border-orange-500 bg-orange-50 shadow-lg shadow-orange-100' 
-                : 'border-gray-100 hover:border-orange-200 hover:bg-gray-50'">
-              <lucide-icon [img]="StoreIcon" class="w-8 h-8"
-                [ngClass]="selectedPaymentMethod() === 'FAWRY' ? 'text-orange-600' : 'text-gray-400'"></lucide-icon>
-              <span class="text-sm font-semibold"
-                [ngClass]="selectedPaymentMethod() === 'FAWRY' ? 'text-orange-600' : 'text-gray-600'">Fawry</span>
+            <!-- Vodafone Cash -->
+            <button type="button" (click)="selectPaymentMethod('WALLET')"
+              class="flex flex-col items-center gap-1.5 p-4 rounded-xl border transition-colors"
+              [ngClass]="selectedPaymentMethod() === 'WALLET'
+                ? 'border-brand-600 bg-brand-50 text-brand-700'
+                : 'border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50'">
+              <lucide-icon [img]="SmartphoneIcon" class="w-5 h-5"></lucide-icon>
+              <span class="text-sm font-semibold">Vodafone Cash</span>
+            </button>
+
+            <!-- Fawry -->
+            <button type="button" (click)="selectPaymentMethod('FAWRY')"
+              class="col-span-2 flex items-center justify-center gap-2 p-3.5 rounded-xl border transition-colors"
+              [ngClass]="selectedPaymentMethod() === 'FAWRY'
+                ? 'border-brand-600 bg-brand-50 text-brand-700'
+                : 'border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50'">
+              <lucide-icon [img]="StoreIcon" class="w-4 h-4"></lucide-icon>
+              <span class="text-sm font-semibold">Fawry kiosk</span>
             </button>
           </div>
 
-          <!-- Card Payment Section -->
           @if (selectedPaymentMethod() === 'CARD') {
-          <!-- Saved Cards -->
-          @if (savedCards().length > 0) {
-          <div class="space-y-3 mb-4">
-            @for (card of savedCards(); track card.id) {
-            <div (click)="selectCard(card.id)"
-              class="relative flex items-center gap-4 p-4 rounded-2xl border-2 cursor-pointer transition-all duration-300"
-              [ngClass]="selectedCardId() === card.id ? 'border-[#3949AB] bg-[#E8EAF6] shadow-lg shadow-[#E8EAF6]' : 'border-gray-100 hover:border-[#C5CAE9] hover:bg-gray-50'">
-              <div
-                class="w-14 h-10 bg-gradient-to-br from-slate-700 to-slate-900 rounded-lg flex items-center justify-center text-white text-xs font-bold">
-                {{ card.cardType }}
-              </div>
-              <div class="flex-1">
-                <p class="font-semibold text-gray-800">{{ card.displayName }}</p>
-                <p class="text-sm text-gray-500">Expires {{ card.expiryMonth }}/{{ card.expiryYear }}</p>
-              </div>
-              @if (card.isDefault) {
-              <span class="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-full">Default</span>
-              }
-              @if (selectedCardId() === card.id) {
-              <div class="w-8 h-8 bg-[#3949AB] rounded-full flex items-center justify-center">
-                <lucide-icon [img]="CheckIcon" class="w-4 h-4 text-white"></lucide-icon>
-              </div>
-              }
-              <button (click)="removeCard(card.id, $event)"
-                class="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors">
-                <lucide-icon [img]="TrashIcon" class="w-4 h-4"></lucide-icon>
-              </button>
-            </div>
-            }
+          <div class="p-4 bg-surface border border-slate-200 rounded-lg">
+            <p class="text-sm text-slate-700">
+              Card details are entered securely inside the hosted <strong>Paymob</strong> checkout form after clicking Pay.
+            </p>
           </div>
           }
 
-          <!-- Add New Card Button -->
-          <button (click)="toggleAddCard()"
-            class="w-full flex items-center justify-center gap-2 p-4 rounded-2xl border-2 border-dashed transition-all duration-300"
-            [ngClass]="showAddCard() ? 'border-[#7986CB] bg-[#E8EAF6] text-[#3949AB]' : 'border-gray-200 text-gray-500 hover:border-[#9FA8DA] hover:text-[#3949AB] hover:bg-[#E8EAF6]'">
-            <lucide-icon [img]="PlusIcon" class="w-5 h-5"></lucide-icon>
-            <span class="font-semibold">{{ showAddCard() ? 'Cancel' : 'Add New Card' }}</span>
-          </button>
-          }
-
-          <!-- Vodafone Cash Section -->
           @if (selectedPaymentMethod() === 'WALLET') {
-          <div class="p-4 bg-red-50 rounded-2xl border border-red-100">
-            <label class="block text-sm font-semibold text-gray-700 mb-2">Vodafone Cash Phone Number</label>
+          <div class="p-4 bg-surface border border-slate-200 rounded-lg">
+            <label for="wallet-phone" class="block text-sm font-medium text-slate-800 mb-1.5">Vodafone Cash phone number</label>
             <div class="relative">
               <lucide-icon [img]="SmartphoneIcon"
-                class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-red-400"></lucide-icon>
-              <input type="tel" [value]="walletPhoneNumber()" (input)="walletPhoneNumber.set($any($event.target).value)"
+                class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></lucide-icon>
+              <input id="wallet-phone" type="tel" [value]="walletPhoneNumber()"
+                (input)="walletPhoneNumber.set($any($event.target).value)"
                 placeholder="01xxxxxxxxx" maxlength="11"
-                class="w-full pl-14 pr-4 py-4 rounded-xl border-2 border-red-200 focus:border-red-500 focus:ring-4 focus:ring-red-100 outline-none transition-all text-gray-800 font-mono text-lg" />
+                class="w-full pl-11 pr-4 py-2.5 rounded-lg border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none text-sm text-slate-900 tabular-nums" />
             </div>
-            <p class="text-xs text-gray-500 mt-2">You will be redirected to confirm payment on your phone</p>
+            <p class="text-xs text-slate-500 mt-1.5">You will be redirected to confirm payment on your phone.</p>
           </div>
           }
 
-          <!-- Fawry Section -->
           @if (selectedPaymentMethod() === 'FAWRY') {
-          <div class="p-4 bg-orange-50 rounded-2xl border border-orange-100">
-            <p class="text-gray-700">
-              <strong>How it works:</strong> You'll receive a reference number. Go to any Fawry store or use the Fawry
-              app to pay with cash.
+          <div class="p-4 bg-surface border border-slate-200 rounded-lg">
+            <p class="text-sm text-slate-700">
+              You will receive a reference number to pay in cash at any Fawry store or inside the Fawry app.
             </p>
-            <p class="text-xs text-gray-500 mt-2">Payment usually reflects within 24 hours</p>
           </div>
           }
-        </div>
+        </section>
 
-        <!-- New Card Form (Only for CARD method) -->
-        @if (selectedPaymentMethod() === 'CARD' && showAddCard()) {
-        <div class="bg-white rounded-3xl p-6 shadow-lg shadow-[#E8EAF6]/50 animate-fadeIn">
-          <div class="flex items-center gap-3 mb-6">
-            <div
-              class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center">
-              <lucide-icon [img]="CreditCardIcon" class="w-5 h-5 text-white"></lucide-icon>
-            </div>
-            <h2 class="text-xl font-bold text-gray-800">Card Details</h2>
-          </div>
-
-          <div class="space-y-5">
-            <div>
-              <label class="block text-sm font-semibold text-gray-700 mb-2">Card Number</label>
-              <div class="relative">
-                <lucide-icon [img]="CreditCardIcon"
-                  class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
-                <input type="text" [value]="newCard.cardNumber" (input)="onCardNumberInput($event)"
-                  placeholder="1234 5678 9012 3456" maxlength="19"
-                  class="w-full pl-14 pr-4 py-4 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:ring-4 focus:ring-[#E8EAF6] outline-none transition-all text-gray-800 font-mono text-lg" />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-sm font-semibold text-gray-700 mb-2">Cardholder Name</label>
-              <input type="text" [(ngModel)]="newCard.cardName" placeholder="JOHN DOE"
-                class="w-full px-4 py-4 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:ring-4 focus:ring-[#E8EAF6] outline-none transition-all text-gray-800 uppercase tracking-wider" />
-            </div>
-
-            <div class="grid grid-cols-2 gap-4">
-              <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-2">Expiry Date</label>
-                <input type="text" [value]="newCard.expiryDate" (input)="onExpiryInput($event)" placeholder="MM/YY"
-                  maxlength="5"
-                  class="w-full px-4 py-4 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:ring-4 focus:ring-[#E8EAF6] outline-none transition-all text-gray-800 font-mono text-center text-lg" />
-              </div>
-              <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-2">CVV</label>
-                <input type="password" [(ngModel)]="newCard.cvv" placeholder="•••" maxlength="4"
-                  class="w-full px-4 py-4 rounded-xl border-2 border-gray-200 focus:border-[#3949AB] focus:ring-4 focus:ring-[#E8EAF6] outline-none transition-all text-gray-800 font-mono text-center text-lg tracking-widest" />
-              </div>
-            </div>
-
-            <label class="flex items-center gap-3 cursor-pointer group">
-              <input type="checkbox" [(ngModel)]="newCard.saveCard"
-                class="w-5 h-5 rounded border-2 border-gray-300 text-[#3949AB] focus:ring-[#3949AB] cursor-pointer" />
-              <span class="text-gray-600 group-hover:text-gray-800 transition-colors">Save card for future
-                payments</span>
-            </label>
-          </div>
-        </div>
-        }
-
-        <!-- Fawry Reference Display -->
         @if (fawryReference()) {
-        <div class="bg-white rounded-3xl p-6 shadow-lg shadow-orange-100/50 border-2 border-orange-200">
-          <div class="flex items-center gap-3 mb-4">
-            <div
-              class="w-10 h-10 bg-gradient-to-br from-orange-500 to-amber-600 rounded-xl flex items-center justify-center">
-              <lucide-icon [img]="StoreIcon" class="w-5 h-5 text-white"></lucide-icon>
-            </div>
-            <h2 class="text-xl font-bold text-gray-800">Fawry Reference</h2>
+        <section class="bg-white border border-amber-200 rounded-xl p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <lucide-icon [img]="StoreIcon" class="w-5 h-5 text-amber-600"></lucide-icon>
+            <h2 class="text-base font-semibold text-slate-900">Fawry reference</h2>
           </div>
 
-          <div class="bg-orange-50 rounded-xl p-6 text-center mb-4">
-            <p class="text-sm text-gray-500 mb-2">Your payment reference number:</p>
-            <p class="text-4xl font-bold text-orange-600 font-mono tracking-widest">{{ fawryReference() }}</p>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-5 text-center mb-4">
+            <p class="text-xs text-slate-600 mb-1">Your reference number</p>
+            <p class="text-3xl font-bold text-slate-900 tabular-nums tracking-widest">{{ fawryReference() }}</p>
           </div>
 
-          <button (click)="copyFawryReference()"
-            class="w-full py-3 bg-orange-100 hover:bg-orange-200 text-orange-700 rounded-xl font-semibold transition-colors">
-            Copy Reference Number
+          <button type="button" (click)="copyFawryReference()"
+            class="w-full py-2.5 border border-slate-300 text-slate-800 hover:bg-slate-50 rounded-lg text-sm font-semibold transition-colors">
+            Copy reference number
           </button>
-
-          <p class="text-xs text-gray-500 text-center mt-4">
-            Go to any Fawry store and provide this reference number to complete your payment.
-          </p>
-        </div>
+        </section>
         }
 
-        <!-- Paymob Iframe -->
         @if (showPaymobIframe() && paymobIframeUrl()) {
-        <div class="bg-white rounded-3xl p-6 shadow-lg shadow-[#E8EAF6]/50">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="text-xl font-bold text-gray-800">Complete Payment</h2>
-            <button (click)="closeIframe()" class="text-gray-400 hover:text-gray-600">✕</button>
+        <section class="bg-white border border-slate-200 rounded-xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-semibold text-slate-900">Complete card payment</h2>
+            <button type="button" (click)="closeIframe()" aria-label="Close payment frame"
+              class="text-xs font-medium text-slate-500 hover:text-slate-900 px-2 py-1 rounded hover:bg-slate-100">
+              Close
+            </button>
           </div>
-          <iframe [src]="paymobIframeUrl()" class="w-full h-[400px] rounded-xl border-0" allow="payment">
+          <iframe [src]="paymobIframeUrl()" class="w-full h-[460px] rounded-lg border border-slate-200" allow="payment">
           </iframe>
-        </div>
+        </section>
         }
       </div>
 
       <!-- Right Column: Summary -->
-      <div class="lg:col-span-2 space-y-6">
-        <div class="bg-white rounded-3xl p-6 shadow-lg shadow-[#E8EAF6]/50 sticky top-8">
-          <h2 class="text-lg font-bold text-gray-800 mb-5">Order Summary</h2>
+      <aside class="lg:col-span-2 lg:sticky lg:top-6">
+        <div class="bg-white border border-slate-200 rounded-xl p-6">
+          <h2 class="text-base font-semibold text-slate-900 mb-4">Order summary</h2>
 
-          <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-2xl mb-6">
+          <div class="flex items-center gap-3 p-3 bg-surface border border-slate-200 rounded-lg mb-5">
             <img [src]="rentalSummary.itemImage" [alt]="rentalSummary.itemName"
-              class="w-16 h-16 rounded-xl object-cover shadow-md" />
-            <div>
-              <h3 class="font-bold text-gray-800">{{ rentalSummary.itemName }}</h3>
-              <p class="text-sm text-gray-500">{{ rentalSummary.duration }} rental</p>
+              class="w-14 h-14 rounded-md object-cover bg-slate-100 shrink-0" />
+            <div class="min-w-0">
+              <h3 class="text-sm font-semibold text-slate-900 truncate">{{ rentalSummary.itemName }}</h3>
+              <p class="text-xs text-slate-500">{{ rentalSummary.duration }} rental</p>
             </div>
           </div>
 
-          <div class="space-y-3 mb-6">
-            <div class="flex justify-between text-gray-600"><span>Rental Fee</span><span class="font-medium">EGP {{
-                rentalSummary.rentalFee.toFixed(2) }}</span></div>
-            <div class="flex justify-between text-gray-600"><span>Service Fee</span><span class="font-medium">EGP {{
-                rentalSummary.serviceFee.toFixed(2) }}</span></div>
-            <div class="flex justify-between text-gray-600"><span>Security Deposit</span><span class="font-medium">EGP
-                {{ rentalSummary.securityDeposit.toFixed(2) }}</span></div>
-            <div class="h-px bg-gray-200 my-2"></div>
-            <div class="flex justify-between text-xl font-bold text-gray-800">
+          <div class="space-y-2.5 text-sm mb-5">
+            <div class="flex justify-between text-slate-600">
+              <span>Rental fee</span>
+              <span class="font-medium text-slate-900 tabular-nums">EGP {{ rentalSummary.rentalFee.toFixed(2) }}</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Service fee (5%)</span>
+              <span class="font-medium text-slate-900 tabular-nums">EGP {{ rentalSummary.serviceFee.toFixed(2) }}</span>
+            </div>
+            <div class="h-px bg-slate-200 my-2"></div>
+            <div class="flex justify-between text-base font-bold text-slate-900">
               <span>Total</span>
-              <span class="bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] bg-clip-text text-transparent">EGP {{
-                totalAmount().toFixed(2) }}</span>
+              <span class="tabular-nums">EGP {{ totalAmount().toFixed(2) }}</span>
             </div>
           </div>
-
-          <p class="text-xs text-gray-500 mb-6 flex items-center gap-2">
-            <span class="w-2 h-2 bg-emerald-400 rounded-full"></span>
-            Security deposit refunded upon item return
-          </p>
 
           @if (errorMessage()) {
-          <div class="mb-4 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm font-medium">
+          <div class="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-xs font-medium">
             {{ errorMessage() }}
           </div>
           }
 
           @if (successMessage()) {
-          <div
-            class="mb-4 p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-700 text-sm font-medium flex items-center gap-2">
-            <lucide-icon [img]="CheckIcon" class="w-5 h-5"></lucide-icon>
-            {{ successMessage() }}
+          <div class="mb-4 p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-800 text-xs font-medium flex items-center gap-2">
+            <lucide-icon [img]="CheckIcon" class="w-4 h-4 shrink-0"></lucide-icon>
+            <span>{{ successMessage() }}</span>
           </div>
           }
 
-          <button (click)="handleSubmit()"
-            [disabled]="isProcessing() || (selectedPaymentMethod() === 'CARD' && !selectedCardId() && !showAddCard()) || (selectedPaymentMethod() === 'WALLET' && !walletPhoneNumber())"
-            class="w-full py-4 bg-gradient-to-r from-[#3949AB] to-[#5C6BC0] text-white rounded-2xl font-bold text-lg shadow-lg shadow-[#9FA8DA]/50 hover:shadow-xl hover:shadow-[#7986CB]/50 hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-lg flex items-center justify-center gap-2">
+          <button type="button" (click)="handleSubmit()"
+            [disabled]="isProcessing() || (selectedPaymentMethod() === 'WALLET' && !walletPhoneNumber())"
+            class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
             @if (isProcessing()) {
-            <div class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+            <div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
             <span>Processing...</span>
             } @else {
-            <lucide-icon [img]="LockIcon" class="w-5 h-5"></lucide-icon>
-            @if (selectedPaymentMethod() === 'FAWRY') {
-            <span>Get Fawry Reference</span>
-            } @else {
-            <span>Pay EGP {{ totalAmount().toFixed(2) }}</span>
-            }
+            <lucide-icon [img]="LockIcon" class="w-4 h-4"></lucide-icon>
+              @if (selectedPaymentMethod() === 'FAWRY') {
+              <span>Get Fawry reference</span>
+              } @else {
+              <span class="tabular-nums">Pay EGP {{ totalAmount().toFixed(2) }}</span>
+              }
             }
           </button>
 
-          <p class="text-xs text-gray-400 text-center mt-4 flex items-center justify-center gap-1">
+          <p class="text-xs text-slate-400 text-center mt-3 flex items-center justify-center gap-1">
             <lucide-icon [img]="LockIcon" class="w-3 h-3"></lucide-icon>
-            Secured by 256-bit SSL encryption
+            Processed via Paymob Accept
           </p>
         </div>
-      </div>
+      </aside>
     </div>
-  </div>
+  </main>
 </div>

@@ -8,6 +8,9 @@ import { LocationPickerComponent } from '../../components/location-picker/locati
 import { ItemService } from '../../services/item.service';
 import { Item } from '../../models/item.model';
 import { SearchService } from 'src/app/services/search.service';
+import { AuthService } from '../../services/auth.service';
+import { NavbarComponent } from '../../components/navbar/navbar.component';
+import { NavbarLoggedInComponent } from '../../components/navbar-logged-in/navbar-logged-in.component';
 import { ItemCategory } from '../../models/enums/item.category.enum';
 import { SearchCriteria } from '../../models/search.criteria.model';
 import { PriceUnit } from '../../models/enums/price-unit-enum';
@@ -20,7 +23,7 @@ import { ItemRentalStatus } from '../../models/enums/item-rental-status.enum';
 @Component({
   selector: 'app-search-results',
   standalone: true,
-  imports: [CommonModule, FormsModule, LucideAngularModule, ItemCardComponent, LocationPickerComponent],
+  imports: [CommonModule, FormsModule, LucideAngularModule, ItemCardComponent, LocationPickerComponent, NavbarComponent, NavbarLoggedInComponent],
   templateUrl: './search-results.component.html',
   styleUrl: './search-results.component.css'
 })
@@ -39,11 +42,13 @@ export class SearchResultsComponent implements OnInit {
   itemService = inject(ItemService);
   searchService = inject(SearchService);
   modalService = inject(ModalService);
+  auth = inject(AuthService).isLoggedIn;
 
   goBack() {
     this.location.back();
   }
 
+  loading = true;
   showFilters = false;
   isMapOpen = false;
   isNearMeActive = false;
@@ -83,13 +88,36 @@ export class SearchResultsComponent implements OnInit {
   }
 
   loadItems() {
+    this.loading = true;
     this.searchService.search(this.filters).subscribe({
-      next: items => this.items = items ?? [],
-      error: err => {
-        console.log('SearchResults: Error fetching items:', err);
+      next: items => {
+        this.items = items ?? [];
+        this.loading = false;
+      },
+      error: () => {
         this.items = [];
+        this.loading = false;
       }
-    })
+    });
+  }
+
+  resetFilters() {
+    this.filters = {
+      keyword: '',
+      category: undefined,
+      minPrice: undefined,
+      maxPrice: undefined,
+      priceUnit: undefined,
+      latitude: undefined,
+      longitude: undefined,
+      radius: 5,
+      approvalStatus: ItemStatus.APPROVED,
+      rentalStatus: undefined,
+      sortBy: 'newest',
+      sortDirection: 'desc'
+    };
+    this.isNearMeActive = false;
+    this.loadItems();
   }
 
   openMap() {

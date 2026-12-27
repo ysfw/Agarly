@@ -12,14 +12,15 @@ export const authInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, ne
     const modalService = inject(ModalService);
     const router = inject(Router);
 
-    // Get the token from AuthService (try user token first, then admin token)
+    // Get the token from AuthService (prefer admin token on /admin routes)
+    const isAdminRequest = req.url.includes('/admin/');
     const userToken = authService.getToken();
     const adminToken = localStorage.getItem('adminToken');
-    const token = userToken || adminToken;
+    const token = isAdminRequest ? (adminToken || userToken) : (userToken || adminToken);
 
-    // Clone the request and add the Authorization header if token exists
+    // Clone the request and add the Authorization header if not already set
     let authReq = req;
-    if (token) {
+    if (token && !req.headers.has('Authorization')) {
         authReq = req.clone({
             setHeaders: {
                 Authorization: `Bearer ${token}`
@@ -46,10 +47,8 @@ export const authInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, ne
                     const hasUserToken = !!authService.getToken();
 
                     if (hasAdminToken) {
-                        console.log('Logging out admin due to 401');
                         adminService.logout();
                     } else if (hasUserToken) {
-                        console.log('Logging out regular user due to 401');
                         authService.logout();
                     }
                 }
@@ -58,17 +57,7 @@ export const authInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, ne
             // Check for connection refused or network errors (status 0)
             if (error.status === 0 && !isAuthEndpoint) {
                 console.error('Connection refused or network error - Backend is unreachable');
-
-                // Only logout if user is authenticated (to avoid logout loop on login page)
-                if (adminService.isAuthenticated()) {
-                    console.log('Backend unreachable - Logging out admin');
-                    modalService.alert('Cannot connect to server. You will be logged out.', 'Connection Error')
-                        .then(() => adminService.logout());
-                } else if (authService.isAuthenticated()) {
-                    console.log('Backend unreachable - Logging out regular user');
-                    modalService.alert('Cannot connect to server. You will be logged out.', 'Connection Error')
-                        .then(() => authService.logout());
-                }
+                modalService.alert('Cannot connect to server. Please check your connection and try again.', 'Connection Error');
             }
 
             // Re-throw the error so it can still be handled by the calling code
