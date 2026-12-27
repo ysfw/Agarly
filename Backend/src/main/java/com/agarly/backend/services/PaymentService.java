@@ -108,8 +108,11 @@ public class PaymentService {
             tx.setReferenceNumber((result.isSuccess() ? "WALLET-" : "FAILED-") + UUID.randomUUID());
         } else {
             tx.setStatus(TransactionStatus.PENDING);
-            tx.setReferenceNumber(
-                    result.getFawryReference() != null ? result.getFawryReference() : "ORDER-" + orderId);
+            tx.setReferenceNumber("ORDER-" + orderId);
+            if (result.getFawryReference() != null) {
+                tx.setDescription((request.getDescription() != null ? request.getDescription() + " " : "")
+                        + "(Fawry ref: " + result.getFawryReference() + ")");
+            }
         }
 
         if (request.getBookingId() != null) {

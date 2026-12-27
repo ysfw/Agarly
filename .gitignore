@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 Backend/src/main/resources/application-local.properties
+uploads/
 Backend/uploads/
 
 # IDE & build artifacts

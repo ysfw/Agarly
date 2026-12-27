@@ -25,7 +25,7 @@ export class EventService {
       this.initializeSSE();
     });
 
-    if (this.authService.isLoggedIn() && this.authService.getToken()) {
+    if (this.getActiveToken()) {
       this.initializeSSE();
     }
 
@@ -38,8 +38,12 @@ export class EventService {
     return this.eventsSubject.asObservable();
   }
 
+  private getActiveToken(): string | null {
+    return this.authService.getToken() || localStorage.getItem('adminToken');
+  }
+
   public initializeSSE(): void {
-    const token = this.authService.getToken();
+    const token = this.getActiveToken();
     if (this.sseInitialized || !token) {
       return;
     }
@@ -78,8 +82,14 @@ export class EventService {
           this.ngZone.run(() => observer.next(data.payload));
         } else if (data.type === 'ERROR') {
           if (data.error.status === 401) {
-            console.warn('SSE Unauthorized (401). Logging out.');
-            this.ngZone.run(() => this.authService.logout());
+            console.warn('SSE Unauthorized (401). Stopping stream.');
+            this.ngZone.run(() => {
+              if (this.authService.getToken()) {
+                this.authService.logout();
+              } else {
+                this.stopEvents();
+              }
+            });
           } else {
             console.error('SSE Worker Error:', data.error);
             this.ngZone.run(() => observer.error(data.error));
@@ -91,7 +101,7 @@ export class EventService {
         type: 'CONNECT',
         payload: {
           url: this.streamUrl,
-          token: this.authService.getToken()
+          token: this.getActiveToken()
         }
       });
 
