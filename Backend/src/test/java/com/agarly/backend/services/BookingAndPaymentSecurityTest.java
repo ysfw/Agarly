@@ -3,6 +3,7 @@ package com.agarly.backend.services;
 import com.agarly.backend.dtos.UpdateBookingRequest;
 import com.agarly.backend.models.Booking;
 import com.agarly.backend.models.Enums.BookingStatus;
+import com.agarly.backend.models.Enums.PriceUnit;
 import com.agarly.backend.models.Enums.TransactionStatus;
 import com.agarly.backend.models.Enums.TransactionType;
 import com.agarly.backend.models.Item;
@@ -19,6 +20,8 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -118,5 +121,20 @@ class BookingAndPaymentSecurityTest {
 
         assertThrows(AccessDeniedException.class, () -> service.lendItem(5L, stranger, null, stranger));
         assertThrows(AccessDeniedException.class, () -> service.returnItem(5L, stranger));
+    }
+
+    @Test
+    void calculateBookingTotalIncludesFivePercentFeeAndIgnoresClientPrice() {
+        PaymentService service = new PaymentService(null, null, null, null, List.of(), null, null);
+        Item item = new Item();
+        item.setPricePerDay(BigDecimal.valueOf(220));
+        item.setPriceUnit(PriceUnit.DAY);
+
+        Booking booking = new Booking();
+        booking.setItem(item);
+        booking.setStartDate(LocalDate.of(2026, 12, 28));
+        booking.setEndDate(LocalDate.of(2026, 12, 30));
+
+        assertEquals(new BigDecimal("693.00"), service.calculateBookingTotal(booking));
     }
 }

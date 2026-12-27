@@ -5,8 +5,10 @@ import com.agarly.backend.exceptions.PaymentConfigurationException;
 import com.agarly.backend.exceptions.ResourceNotFoundException;
 import com.agarly.backend.models.Booking;
 import com.agarly.backend.models.Enums.BookingStatus;
+import com.agarly.backend.models.Enums.PriceUnit;
 import com.agarly.backend.models.Enums.TransactionStatus;
 import com.agarly.backend.models.Enums.TransactionType;
+import com.agarly.backend.models.Item;
 import com.agarly.backend.models.SSE;
 import com.agarly.backend.models.Transaction;
 import com.agarly.backend.models.User;
@@ -30,8 +32,11 @@ import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -67,9 +72,6 @@ public class PaymentService {
         if (request.getMethod() == null || request.getMethod().isBlank()) {
             throw new IllegalArgumentException("Payment method is required");
         }
-        if (request.getAmount() <= 0) {
-            throw new IllegalArgumentException("Payment amount must be greater than zero");
-        }
 
         String method = request.getMethod().toUpperCase();
         PaymentStrategy strategy = strategyMap.get(method);
@@ -81,6 +83,7 @@ public class PaymentService {
         }
 
         Booking booking = null;
+        BigDecimal amount;
         if (request.getBookingId() != null) {
             booking = bookingRepository.findById(request.getBookingId())
                     .orElseThrow(() -> new ResourceNotFoundException("Booking not found"));
@@ -90,9 +93,15 @@ public class PaymentService {
             if (booking.getStatus() != BookingStatus.AWAITING_PAYMENT) {
                 throw new IllegalArgumentException("Booking is not awaiting payment");
             }
+            // Never trust client-supplied price for bookings; recompute from item rate and duration.
+            amount = calculateBookingTotal(booking);
+        } else {
+            if (request.getAmount() <= 0) {
+                throw new IllegalArgumentException("Payment amount must be greater than zero");
+            }
+            amount = BigDecimal.valueOf(request.getAmount());
         }
 
-        BigDecimal amount = BigDecimal.valueOf(request.getAmount());
         String authToken = null;
         String orderId = null;
         String paymentKey = null;
@@ -105,7 +114,7 @@ public class PaymentService {
 
         PaymentContext context = PaymentContext.builder()
                 .user(user)
-                .amount(request.getAmount())
+                .amount(amount.doubleValue())
                 .phoneNumber(request.getPhoneNumber())
                 .bookingId(request.getBookingId())
                 .description(request.getDescription())
@@ -231,6 +240,24 @@ public class PaymentService {
             markBookingPendingAndNotifyOwner(tx.getBooking());
         }
         return true;
+    }
+
+    BigDecimal calculateBookingTotal(Booking booking) {
+        Item item = booking.getItem();
+        if (item == null || item.getPricePerDay() == null) {
+            throw new IllegalArgumentException("Booking item price is missing");
+        }
+        long units;
+        if (item.getPriceUnit() == PriceUnit.HOUR && booking.getStartTime() != null && booking.getEndTime() != null) {
+            LocalDateTime start = LocalDateTime.of(booking.getStartDate(), booking.getStartTime());
+            LocalDateTime end = LocalDateTime.of(booking.getEndDate(), booking.getEndTime());
+            units = Math.max(1, Duration.between(start, end).toHours());
+        } else {
+            units = Math.max(1, ChronoUnit.DAYS.between(booking.getStartDate(), booking.getEndDate()) + 1);
+        }
+        BigDecimal rentalFee = item.getPricePerDay().multiply(BigDecimal.valueOf(units));
+        BigDecimal serviceFee = rentalFee.multiply(PLATFORM_FEE_RATE).setScale(2, RoundingMode.HALF_UP);
+        return rentalFee.add(serviceFee);
     }
 
     private void markBookingPendingAndNotifyOwner(Booking booking) {
